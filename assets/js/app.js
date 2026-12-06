@@ -1,5 +1,9 @@
 (function () {
   const pageKey = document.body.dataset.page || "home";
+  const personKey = document.body.dataset.person || "";
+  const fellowKey = f => { const match = Object.entries(INVESTIGATOR_PROFILES).find(([k,p]) => (f.orcid && p.orcid === f.orcid) || p.displayName === f.name || p.name === f.name); return match ? match[0] : slug(f.name); };
+  function profileHref(key) { return `profile-${key}.html`; }
+  function profileRecord(key) { const investigator = teamDirectory().find(p=>p.key===key); const fellow = (SITE_DATA.fellowDirectory||[]).find(f=>f.approved===true && fellowKey(f)===key); return {investigator,fellow}; }
   const storageKey = "hacc-language";
   const programPageMap = { keaap: "keaap", zamdapp: "zamdapp", amtrip: "amtrip", trmtrip: "trmtrip" };
   const projectPageMap = Object.fromEntries(SITE_DATA.projects.map((project) => [`project-${project.id}`, project.id]));
@@ -71,6 +75,7 @@
 
   function titleForPage() {
     const copy = i18n();
+    if (pageKey === "profile") { const {investigator:p,fellow:f}=profileRecord(personKey); return `${p?.displayName || p?.name || f?.name || "Researcher"} | ${copy.siteTitle}`; }
     const active = copy.nav.find((item) => item[2] === pageKey);
     if (active && pageKey !== "home") return `${active[0]} | ${copy.siteTitle}`;
     if (programPageMap[pageKey]) {
@@ -129,6 +134,7 @@
 
   function navItemActive(key) {
     if (key === pageKey) return true;
+    if (pageKey === "profile" && key === "team") return true;
     if (key === "projects" && projectPageMap[pageKey]) return true;
     if (key === "programs" && programPageMap[pageKey]) return true;
     return false;
@@ -156,7 +162,8 @@
 
   function renderMain() {
     const main = $("#main");
-    if (pageKey === "home") main.innerHTML = renderHome();
+    if (pageKey === "profile") { main.innerHTML = renderIndividualProfile(); $$("details", main).forEach(d=>d.open=true); }
+    else if (pageKey === "home") main.innerHTML = renderHome();
     else if (pageKey === "about") {
       main.innerHTML = renderAbout();
       bindAboutSpotlight();
@@ -181,7 +188,7 @@
     else if (pageKey === "organization") main.innerHTML = renderOrganization();
     else if (pageKey === "contact") {
       main.innerHTML = renderContact();
-      // No submission endpoint is configured on this static site.
+      bindContactForm();
     } else if (pageKey === "team") { main.innerHTML = renderTeam(); bindTeamDirectory(); }
     else main.innerHTML = renderHome();
   }
@@ -1095,7 +1102,7 @@
     const fields = [[t("Qualifications","Sifa za kitaaluma"),f.qualifications],[t("Research interests","Maslahi ya utafiti"),f.interests],[t("Research project","Mradi wa utafiti"),f.project],[t("Mentors","Washauri"),f.mentors],[t("Publications","Machapisho"),f.publications],[t("Biography","Wasifu"),f.bio]];
     const publications = Array.isArray(f.publicationRecords) ? f.publicationRecords : [];
     const publicationList = publications.length ? `<h4>${t("Selected publications", "Machapisho teule")} (${publications.length})</h4><ol class="fellow-publications">${publications.map(p => `<li><strong>${esc(p.title)}</strong><p>${esc(p.authors)}. ${esc(p.journal)} (${esc(p.year)}).</p>${/^10\.\d{4,9}\/[-.\w;()/:]+$/i.test(p.doi||"") ? `<a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener noreferrer">DOI: ${esc(p.doi)} ↗</a>` : ""}</li>`).join("")}</ol>` : "";
-    return `<article class="fellow-record" data-program="${esc(f.program)}" data-status="${esc(f.status)}" data-cohort="${esc(f.cohort)}"><div class="fellow-portrait"><img src="${esc(image)}" alt="" loading="lazy"></div><div><p class="eyebrow">${esc(f.program)}</p><h3>${esc(f.name)}</h3><p>${esc([f.affiliation,f.country].filter(Boolean).join(" · "))}</p><p>${esc(f.status === "Current fellow" ? t("Current fellow","Mtafiti wa sasa") : f.status === "Alumni" ? t("Alumni","Wahitimu") : t("Status pending","Hali inasubiri"))} · ${t("Cohort","Kundi")}: ${esc(f.cohort||t("pending","inasubiri"))}</p><p>${valid ? `<a href="https://orcid.org/${esc(id)}" target="_blank" rel="noopener noreferrer">ORCID: ${esc(id)} ↗</a>` : `ORCID: ${t("pending","inasubiri")}`}</p><details><summary>${t("View fellow profile","Tazama wasifu")}</summary><dl>${fields.filter(([_,v])=>v).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>${publicationList}</details></div></article>`;
+    return `<article class="fellow-record" data-program="${esc(f.program)}" data-status="${esc(f.status)}" data-cohort="${esc(f.cohort)}"><div class="fellow-portrait"><img src="${esc(image)}" alt="" loading="lazy"></div><div><p class="eyebrow">${esc(f.program)}</p><h3>${esc(f.name)}</h3><p>${esc([f.affiliation,f.country].filter(Boolean).join(" · "))}</p><p>${esc(f.status === "Current fellow" ? t("Current fellow","Mtafiti wa sasa") : f.status === "Alumni" ? t("Alumni","Wahitimu") : t("Status pending","Hali inasubiri"))} · ${t("Cohort","Kundi")}: ${esc(f.cohort||t("pending","inasubiri"))}</p><p>${valid ? `<a href="https://orcid.org/${esc(id)}" target="_blank" rel="noopener noreferrer">ORCID: ${esc(id)} ↗</a>` : `ORCID: ${t("pending","inasubiri")}`}</p><details><summary>${t("View fellow profile","Tazama wasifu")}</summary><dl>${fields.filter(([_,v])=>v).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>${publicationList}</details>${pageKey!=="profile"?`<p><a href="${profileHref(fellowKey(f))}">${t("Individual profile page","Ukurasa wa wasifu")} ↗</a></p>`:""}</div></article>`;
   }
   function bindFellowDirectory() {
     const form = $("#fellows-filter"), search = $("#fellows-search"), cards = $$(".fellow-record"), empty = $("#fellows-empty"), count = $("#fellows-count");
@@ -1306,15 +1313,63 @@
 
   function renderContact() {
     const sw = lang === "sw";
+    const t = (en, kis) => sw ? kis : en;
     const copy = pageCopy("contact");
-    const intro = sw ? "Kwa maswali kuhusu ushirikiano, mafunzo, machapisho au programu." : "For collaboration, training, publication or program-related inquiries.";
-    return `${pageHero({...copy, intro})}
+    const topics = [["General enquiry","Swali la jumla"],["Research collaboration","Ushirikiano wa utafiti"],["AMTRIP fellowship","Mafunzo ya AMTRIP"],["TRMTRIP / TAMTRP fellowship","Mafunzo ya TRMTRIP / TAMTRP"],["Data access enquiry","Ombi la kupata data"],["Biospecimen access enquiry","Ombi la sampuli za kibaolojia"],["Publications","Machapisho"],["Website feedback","Maoni kuhusu tovuti"],["Other","Nyingine"]];
+    return `${pageHero({...copy, intro:t("For collaboration, training, publication or program-related inquiries.","Kwa maswali kuhusu ushirikiano, mafunzo, machapisho au programu.")})}
       <section class="section"><div class="section-inner narrow">
-        <div class="contact-aside" role="note">
-          <h2>${sw ? "Mawasiliano ya muungano" : "Consortium contact"}</h2>
-          <p>${sw ? "Fomu ya mawasiliano haijaunganishwa na huduma ya kutuma ujumbe. Taarifa rasmi za mawasiliano zitaongezwa baada ya kuthibitishwa." : "Online inquiries are not yet enabled. Verified consortium contact details will be added once confirmed."}</p>
-        </div>
+        <h2>${t("Send an enquiry","Tuma swali")}</h2>
+        <p>${t("Fields marked * are required.","Sehemu zenye * ni lazima.")}</p>
+        <form id="consortium-contact" class="contact-form" action="https://formspree.io/f/mdezowbk" method="POST" aria-describedby="contact-privacy">
+          <label for="contact-name">${t("Full name","Jina kamili")} *</label>
+          <input id="contact-name" name="name" autocomplete="name" required maxlength="150">
+          <label for="contact-email">${t("Email address","Barua pepe")} *</label>
+          <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254">
+          <label for="contact-org">${t("Institution or organisation","Taasisi au shirika")}</label>
+          <input id="contact-org" name="institution" autocomplete="organization" maxlength="200">
+          <label for="contact-country">${t("Country","Nchi")}</label>
+          <input id="contact-country" name="country" autocomplete="country-name" maxlength="100">
+          <label for="contact-topic">${t("Nature of enquiry","Aina ya swali")} *</label>
+          <select id="contact-topic" name="topic" required><option value="">${t("Select enquiry type","Chagua aina ya swali")}</option>${topics.map(([en,kis])=>`<option value="${esc(en)}">${esc(t(en,kis))}</option>`).join("")}</select>
+          <label for="contact-message">${t("Message","Ujumbe")} *</label>
+          <textarea id="contact-message" name="message" rows="6" required maxlength="3000" aria-describedby="contact-privacy"></textarea>
+          <input type="hidden" name="_subject" value="KEAAP-ZAMDAPP website enquiry">
+          <div hidden><label for="contact-trap">Leave empty</label><input id="contact-trap" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+          <p id="contact-privacy">${t("Do not submit patient-identifiable information, medical records, confidential research data or specimens. Your enquiry is transmitted through Formspree, a third-party form service, for the purpose of responding to your message.","Usitume taarifa zinazomtambulisha mgonjwa, rekodi za matibabu, data za siri za utafiti au sampuli. Ujumbe wako unatumwa kupitia Formspree, huduma ya nje, kwa madhumuni ya kujibu swali lako.")} <a href="https://formspree.io/legal/privacy-policy/">${t("Formspree privacy policy","Sera ya faragha ya Formspree")}</a>.</p>
+          <label class="checkbox-row" for="contact-consent"><input id="contact-consent" type="checkbox" name="consent" value="yes" required><span>${t("I agree to the use of my submitted information to respond to this enquiry.","Ninakubali taarifa nilizotuma zitumike kujibu swali hili.")} *</span></label>
+          <button type="submit" class="button button-primary">${t("Submit enquiry","Tuma swali")}</button>
+          <p class="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        </form>
       </div></section>`;
+  }
+
+  function bindContactForm() {
+    const form = $("#consortium-contact");
+    if (!form || typeof fetch !== "function") return;
+    const sw = lang === "sw";
+    const button = $("button[type=submit]", form);
+    const status = $(".form-status", form);
+    let sending = false;
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (sending || !form.reportValidity()) return;
+      sending = true;
+      button.disabled = true;
+      status.textContent = sw ? "Inatuma..." : "Sending enquiry...";
+      try {
+        const response = await fetch(form.action, {method:"POST", body:new FormData(form), headers:{Accept:"application/json"}});
+        if (!response.ok) throw new Error("Submission failed");
+        const result = await response.json();
+        if (result.ok !== true) throw new Error("Submission not confirmed");
+        form.reset();
+        status.textContent = sw ? "Asante. Ujumbe wako umepokelewa na huduma ya fomu." : "Thank you. Your enquiry has been accepted by the form service.";
+      } catch (error) {
+        status.textContent = sw ? "Hatukuweza kuthibitisha utumaji. Ujumbe wako umehifadhiwa kwenye fomu; jaribu tena baadaye." : "We could not confirm submission. Your entries remain in the form. Please try again later; a retry may send a duplicate.";
+      } finally {
+        sending = false;
+        button.disabled = false;
+      }
+    });
   }
 
   function renderOrganization() {
@@ -1435,7 +1490,19 @@
     return `<article class="team-profile" data-key="${esc(p.key)}">
       <div class="team-portrait" aria-hidden="true">${p.image && !p.image.endsWith("profile-placeholder.svg") ? `<img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>${esc(initials)}</span>` : esc(initials)}</div>
       <div class="team-profile-info"><h3>${esc(p.displayName || p.name)}</h3>${p.professionalTitle || p.roles.length ? `<p class="team-role">${esc(p.professionalTitle || p.roles.join(" · "))}</p>` : ""}${investigatorMetadata(p)}
-        ${p.assignments.length ? `<ul class="team-memberships" aria-label="${lang === "sw" ? "Vikundi" : "Consortium groups"}">${p.assignments.map(g=>`<li>${esc(g)}</li>`).join("")}</ul>` : ""}${renderExtendedInvestigator(p)}</div></article>`;
+        ${p.assignments.length ? `<ul class="team-memberships" aria-label="${lang === "sw" ? "Vikundi" : "Consortium groups"}">${p.assignments.map(g=>`<li>${esc(g)}</li>`).join("")}</ul>` : ""}${renderExtendedInvestigator(p)}${pageKey!=="profile"?`<p><a href="${profileHref(p.key)}">${lang === "sw" ? "Ukurasa wa wasifu" : "Individual profile page"} ↗</a></p>`:""}</div></article>`;
+  }
+
+  function renderIndividualProfile() {
+    const {investigator:p,fellow:f}=profileRecord(personKey);
+    const sw=lang==="sw", name=p?.displayName || p?.name || f?.name || "Researcher";
+    const title=p?.professionalTitle || p?.roles?.join(" · ") || "";
+    const affiliation=p?.affiliation || f?.affiliation || "";
+    return `${pageHero({eyebrow:sw?"Wasifu wa mtafiti":"Researcher profile",title:name,intro:[title,affiliation,p?.country||f?.country].filter(Boolean).join(" · ")})}
+    <section class="section team-directory"><div class="section-inner"><p><a href="team.html">${sw?"Orodha ya watafiti":"Investigator directory"}</a>${f?` · <a href="training.html?program=${encodeURIComponent(f.program)}#fellows-directory">${esc(f.program)} ${sw?"Watafiti na wahitimu":"Fellows and Alumni"}</a>`:""}</p>
+    ${p?renderDirectoryProfile(p):renderFellowProfile(f)}
+    ${p&&f?`<p>${esc(f.program)} · ${sw?"Kundi":"Cohort"}: ${esc(f.cohort||"pending")} · ${esc(f.status||"Status pending")}</p>`:""}
+    </div></section>`;
   }
 
   function renderExtendedInvestigator(p) {

@@ -2,3 +2,16 @@
 [hidden] { display: none !important; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid #b43628; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+
+/* Contact form: Swiss layout, accessible native controls. */
+.contact-form input:not([type=checkbox]), .contact-form select, .contact-form textarea {
+  box-sizing: border-box; width: 100%; border: 1px solid #777; border-radius: 0;
+  background: #fff; color: #202020; padding: 12px 14px; font: inherit;
+}
+.contact-form .checkbox-row input { width: 18px; height: 18px; flex: 0 0 18px; accent-color: #B43628; }
+.contact-form .checkbox-row { font-weight: 400; }
+.contact-form select:focus-visible, .contact-form input:focus-visible, .contact-form textarea:focus-visible, .contact-form button:focus-visible { outline: 3px solid #B43628; outline-offset: 3px; }
+.contact-form button { justify-self: start; border-radius: 0; }
+.contact-form button:disabled { opacity: .65; cursor: wait; }
+.contact-form .form-status { color: #202020; }
+.contact-form #contact-privacy { font-size: .95rem; }
