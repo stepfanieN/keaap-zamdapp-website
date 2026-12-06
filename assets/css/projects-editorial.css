@@ -29,3 +29,7 @@
 #main .orcid-symbol.pending{background:#e5e3df}
 #main .project-org-note{max-width:85ch;margin:24px auto 0;text-align:center;font-size:var(--type-meta);color:#555}
 @media(max-width:760px){#main .project-filter-panel{grid-template-columns:1fr;padding:16px}#main .project-org-people{grid-template-columns:1fr}#main .project-org-root{padding:16px}}
+
+#main .clinic-facility-photo{margin:0 0 20px;}
+#main .clinic-facility-photo img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;}
+#main .clinic-facility-photo figcaption{font-size:var(--type-caption);color:#555;padding-top:8px;}

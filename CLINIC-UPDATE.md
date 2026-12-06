@@ -1,0 +1,1 @@
+v0.11.11: supplied Zambia Kaposi Sarcoma Clinic photograph; original aspect ratio retained in project detail and homepage image frame; existing facility and gallery references updated. User-supplied facility description. No changes to fellow or investigator records. Browser rendering not verified.

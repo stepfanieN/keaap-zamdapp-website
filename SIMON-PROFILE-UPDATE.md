@@ -1,0 +1,1 @@
+Added Simon Zulu to the AMTRIP Zambia directory based on conversation context. Biography, affiliation, cohort, status, ORCID, publications and independent photo/profile consent remain pending. Display flags enabled at site editor request; confirm consent before public deployment. Original portrait preserved.

@@ -331,10 +331,10 @@
   function renderCountryCard(site) {
     return `
       <article class="card country-card">
-        <div class="home-country-photo" data-country="${esc(slug(site.country))}">
+        ${site.homeImage ? `<figure class="home-country-figure"><div class="home-country-photo" data-country="${esc(slug(site.country))}"><img src="${esc(site.homeImage)}" alt="${esc(site.homeImageAlt)}" loading="lazy"></div><figcaption>${lang === "sw" ? "Kliniki ya Kaposi Sarcoma, Zambia" : "Kaposi Sarcoma Clinic, Zambia"}</figcaption></figure>` : `<div class="home-country-photo" data-country="${esc(slug(site.country))}">
           <svg viewBox="0 0 48 40" width="48" height="40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="44" height="36"/><circle cx="15" cy="12" r="4"/><path d="M3 32l12-12 9 9 8-13 13 16"/></svg>
           <span>${lang === "sw" ? "Picha itaongezwa" : "Photograph to be added"}</span>
-        </div>
+        </div>`}
         <h3>${esc(site.country)}</h3>
         <p>${esc(site.summary)}</p>
         <div class="tag-list">${site.programs.map((item) => `<span>${esc(item)}</span>`).join("")}</div>
@@ -928,6 +928,7 @@
           </div>
         </div>
       </section>
+      ${project.id === "keaap-kshv-reservoirs" ? renderZambiaClinicFeature() : ""}
       ${renderProjectOrganization(project)}
       ${related.length ? `
         <section class="section section-muted">
@@ -967,6 +968,17 @@
     </section>`;
   }
 
+  function renderZambiaClinicFeature() {
+    const sw = lang === "sw";
+    const site = SITE_DATA.sites.find(item => item.country === "Zambia");
+    return `<section class="section section-muted" id="zambia-ks-clinic"><div class="section-inner">
+      ${sectionHeader(sw ? "Kliniki ya Kaposi Sarcoma, Zambia" : "Kaposi Sarcoma Clinic, Zambia")}
+      <figure class="clinic-facility-photo"><img src="${esc(site.homeImage)}" alt="${esc(site.homeImageAlt)}" loading="lazy"><figcaption>${sw ? "Kituo cha utafiti nchini Zambia" : "Zambia research facility"}</figcaption></figure>
+      <p>${sw ? "Kliniki hii inahifadhi sehemu ya Zambia ya Mradi wa 3 wa KEAAP, maabara ya patholojia na friji za kuhifadhi sampuli za kibayolojia." : "The clinic houses the Zambia component of KEAAP Project 3, the pathology laboratory and biospecimen refrigerators."}</p>
+      <div class="project-detail-actions"><a class="button button-secondary" href="project-keaap-kshv-reservoirs.html">KEAAP Project 3</a><a class="button button-secondary" href="pathology.html#biobank">${sw ? "Patholojia na sampuli" : "Pathology and biobanking"}</a><a class="button button-secondary" href="facilities.html#facility-types">${sw ? "Miundombinu" : "Research facilities"}</a></div>
+    </div></section>`;
+  }
+
   function renderFacilities() {
     const copy = pageCopy("facilities");
     return `
@@ -995,6 +1007,7 @@
           <p class="tag">${esc(facility.location)}</p>
           <h3>${esc(facility.name)}</h3>
           <p>${esc(facility.description)}</p>
+          ${facility.image === SITE_DATA.sites.find(item => item.country === "Zambia").homeImage ? `<p><a href="project-keaap-kshv-reservoirs.html#zambia-ks-clinic">${lang === "sw" ? "Mradi wa 3 wa KEAAP" : "KEAAP Project 3 — clinic research facility"}</a></p>` : ""}
           <dl>
             <dt>Equipment</dt><dd>${renderFacilityList(facility.equipment)}</dd>
             <dt>Services</dt><dd>${renderFacilityList(facility.services)}</dd>
@@ -1067,7 +1080,9 @@
     const valid = /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(id) && ((12 - [...raw.slice(0,15)].reduce((sum,d)=>(sum+Number(d))*2,0)%11)%11 === (raw[15]==="X"?10:Number(raw[15])));
     const image = f.photoApproved === true && /^assets\/img\/[\w./-]+\.(jpg|jpeg|png|webp)$/i.test(f.image||"") && !f.image.includes("..") ? f.image : "assets/img/profile-placeholder.svg";
     const fields = [[t("Qualifications","Sifa za kitaaluma"),f.qualifications],[t("Research interests","Maslahi ya utafiti"),f.interests],[t("Research project","Mradi wa utafiti"),f.project],[t("Mentors","Washauri"),f.mentors],[t("Publications","Machapisho"),f.publications],[t("Biography","Wasifu"),f.bio]];
-    return `<article class="fellow-record" data-program="${esc(f.program)}" data-status="${esc(f.status)}" data-cohort="${esc(f.cohort)}"><div class="fellow-portrait"><img src="${esc(image)}" alt="" loading="lazy"></div><div><p class="eyebrow">${esc(f.program)}</p><h3>${esc(f.name)}</h3><p>${esc([f.affiliation,f.country].filter(Boolean).join(" · "))}</p><p>${esc(f.status === "Current fellow" ? t("Current fellow","Mtafiti wa sasa") : f.status === "Alumni" ? t("Alumni","Wahitimu") : t("Status pending","Hali inasubiri"))} · ${t("Cohort","Kundi")}: ${esc(f.cohort||t("pending","inasubiri"))}</p><p>${valid ? `<a href="https://orcid.org/${esc(id)}" target="_blank" rel="noopener noreferrer">ORCID: ${esc(id)} ↗</a>` : `ORCID: ${t("pending","inasubiri")}`}</p><details><summary>${t("View fellow profile","Tazama wasifu")}</summary><dl>${fields.filter(([_,v])=>v).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></details></div></article>`;
+    const publications = Array.isArray(f.publicationRecords) ? f.publicationRecords : [];
+    const publicationList = publications.length ? `<h4>${t("Selected publications", "Machapisho teule")} (${publications.length})</h4><ol class="fellow-publications">${publications.map(p => `<li><strong>${esc(p.title)}</strong><p>${esc(p.authors)}. ${esc(p.journal)} (${esc(p.year)}).</p>${/^10\.\d{4,9}\/[-.\w;()/:]+$/i.test(p.doi||"") ? `<a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener noreferrer">DOI: ${esc(p.doi)} ↗</a>` : ""}</li>`).join("")}</ol>` : "";
+    return `<article class="fellow-record" data-program="${esc(f.program)}" data-status="${esc(f.status)}" data-cohort="${esc(f.cohort)}"><div class="fellow-portrait"><img src="${esc(image)}" alt="" loading="lazy"></div><div><p class="eyebrow">${esc(f.program)}</p><h3>${esc(f.name)}</h3><p>${esc([f.affiliation,f.country].filter(Boolean).join(" · "))}</p><p>${esc(f.status === "Current fellow" ? t("Current fellow","Mtafiti wa sasa") : f.status === "Alumni" ? t("Alumni","Wahitimu") : t("Status pending","Hali inasubiri"))} · ${t("Cohort","Kundi")}: ${esc(f.cohort||t("pending","inasubiri"))}</p><p>${valid ? `<a href="https://orcid.org/${esc(id)}" target="_blank" rel="noopener noreferrer">ORCID: ${esc(id)} ↗</a>` : `ORCID: ${t("pending","inasubiri")}`}</p><details><summary>${t("View fellow profile","Tazama wasifu")}</summary><dl>${fields.filter(([_,v])=>v).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>${publicationList}</details></div></article>`;
   }
   function bindFellowDirectory() {
     const form = $("#fellows-filter"), search = $("#fellows-search"), cards = $$(".fellow-record"), empty = $("#fellows-empty"), count = $("#fellows-count");
@@ -1249,6 +1264,7 @@
               <p class="eyebrow">${esc(label("biobankResearch"))}</p>
               <h2>${esc(copy.biobankTitle)}</h2>
               <p>${esc(copy.biobankText)}</p>
+              <p><a href="project-keaap-kshv-reservoirs.html#zambia-ks-clinic">${lang === "sw" ? "Kliniki ya Kaposi Sarcoma, Zambia" : "Kaposi Sarcoma Clinic, Zambia — pathology and biospecimen storage"}</a></p>
             </div>
             <a class="button button-primary" href="projects.html">${esc(pageCopy("projects").title)}</a>
           </div>

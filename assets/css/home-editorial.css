@@ -131,3 +131,8 @@ body[data-page="home"] .home-country-photo {
   box-sizing:border-box; overflow:hidden; font-size:var(--type-meta, .875rem);
 }
 body[data-page="home"] .home-country-photo img {display:block;width:100%;height:100%;object-fit:cover;}
+
+body[data-page="home"] .home-country-figure {margin:0 0 22px;}
+body[data-page="home"] .home-country-figure .home-country-photo {margin:0;}
+body[data-page="home"] .home-country-figure figcaption {font-size:var(--type-caption);color:#555;padding-top:8px;}
+body[data-page="home"] .home-country-photo[data-country="zambia"] img {object-fit:contain;background:#e8e6e2;}

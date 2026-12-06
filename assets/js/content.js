@@ -126,9 +126,9 @@ const SITE_DATA = {
         caption: "Kaposi Sarcoma Laboratory, UTHs"
       },
       {
-        src: "assets/img/kaposi-sarcoma-research-lab.jpg",
+        src: "assets/img/kaposi-sarcoma-clinic-zambia.webp",
         alt: "Kaposi Sarcoma Clinic, Pathology, Biorepository and Laboratory at University Teaching Hospitals in Zambia",
-        caption: "Kaposi Sarcoma Clinic, Pathology, Biorepository and Laboratory, UTHs"
+        caption: "Kaposi Sarcoma Clinic, Zambia — home to KEAAP Project 3, the pathology laboratory and biospecimen storage."
       }
     ],
     publications: "AMTRIP-related publications and trainee outputs are maintained in the consortium publication database."
@@ -294,9 +294,9 @@ const SITE_DATA = {
     {
       name: "KEAAP / UNZA / UTH Laboratory and Biorepository Facilities",
       location: "University of Zambia and University Teaching Hospitals, Zambia",
-      image: "assets/img/kaposi-sarcoma-research-lab.jpg",
+      image: "assets/img/kaposi-sarcoma-clinic-zambia.webp",
       alt: "Kaposi Sarcoma Clinic, Pathology, Biorepository and Laboratory at University Teaching Hospitals in Zambia",
-      description: "Zambia-based KEAAP/UNZA/UTH infrastructure supports clinical research, immunology and molecular testing workflows, specimen storage, pathology-linked research, and data entry for consortium studies.",
+      description: "Zambia-based KEAAP/UNZA/UTH infrastructure supports clinical research, immunology and molecular testing workflows, specimen storage, pathology-linked research, and data entry for consortium studies. The Kaposi Sarcoma Clinic houses the Zambia component of KEAAP Project 3, the pathology laboratory and biospecimen refrigerators.",
       equipment: ["FACScan for CD4 counts", "high-speed centrifuges", "blood chemistry machine", "real-time PCR machine", "solution-based PCR machines", "three -80°C specimen freezers", "DNA sequencer", "HIV genotyping machine", "two Corbett real-time PCR analyzers", "microscope digital camera", "three computer data-entry workstations"],
       services: ["CD4 testing support", "blood chemistry testing support", "PCR-based molecular workflows", "HIV genotyping support", "specimen processing and storage", "microscopy documentation", "data entry and study documentation"]
     },
@@ -365,6 +365,8 @@ const SITE_DATA = {
   sites: [
     {
       country: "Zambia",
+      homeImage: "assets/img/kaposi-sarcoma-clinic-zambia.webp",
+      homeImageAlt: "Kaposi Sarcoma Clinic building in Zambia",
       institutions: ["University Teaching Hospitals", "Cancer Diseases Hospital", "University of Zambia", "Local research partners"],
       summary: "Zambia-based activities include clinical, pathology, diagnostic, laboratory, epidemiologic, and data-focused research on HIV-associated malignancies.",
       programs: ["KEAAP", "ZAMDAPP", "AMTRIP"],
@@ -435,9 +437,9 @@ const SITE_DATA = {
       caption: "Kaposi Sarcoma Laboratory, UTHs"
     },
     {
-      src: "assets/img/kaposi-sarcoma-research-lab.jpg",
+      src: "assets/img/kaposi-sarcoma-clinic-zambia.webp",
       alt: "Kaposi Sarcoma Clinic, Pathology, Biorepository and Laboratory at University Teaching Hospitals in Zambia",
-      caption: "Kaposi Sarcoma Clinic, Pathology, Biorepository and Laboratory, UTHs"
+      caption: "Kaposi Sarcoma Clinic, Zambia — home to KEAAP Project 3, the pathology laboratory and biospecimen storage."
     }
   ],
   homePillars: [
@@ -806,7 +808,7 @@ const SITE_I18N = {
         images: [
           { src: "assets/img/orci-front.jpg", alt: "Ocean Road Cancer Institute building in Dar es Salaam, Tanzania", caption: "Ocean Road Cancer Institute, Tanzania" },
           { src: "assets/img/uth-main-entrance.jpg", alt: "University Teaching Hospital entrance in Zambia", caption: "University Teaching Hospitals, Zambia" },
-          { src: "assets/img/kaposi-sarcoma-research-lab.jpg", alt: "Kaposi Sarcoma Clinic, Pathology, Biorepository and Laboratory at University Teaching Hospitals in Zambia", caption: "Kaposi Sarcoma Clinic, Pathology, Biorepository and Laboratory, UTHs" }
+          { src: "assets/img/kaposi-sarcoma-clinic-zambia.webp", alt: "Kaposi Sarcoma Clinic, Pathology, Biorepository and Laboratory at University Teaching Hospitals in Zambia", caption: "Kaposi Sarcoma Clinic, Zambia — home to KEAAP Project 3, the pathology laboratory and biospecimen storage." }
         ],
         countryLabel: "Consortium countries",
         heroImage: { src: "assets/img/tamtrp-orci-team.jpg", alt: "TAMTRP and ORCI team members at Ocean Road Cancer Institute", caption: "TAMTRP and ORCI training community" },
@@ -1023,7 +1025,7 @@ const SITE_I18N = {
         images: [
           { src: "assets/img/orci-front.jpg", alt: "Jengo la Ocean Road Cancer Institute Dar es Salaam, Tanzania", caption: "Ocean Road Cancer Institute, Tanzania" },
           { src: "assets/img/uth-main-entrance.jpg", alt: "Mlango wa University Teaching Hospital Zambia", caption: "University Teaching Hospitals, Zambia" },
-          { src: "assets/img/kaposi-sarcoma-research-lab.jpg", alt: "Kliniki ya Kaposi Sarcoma, patholojia, biorepository, na maabara katika University Teaching Hospitals Zambia", caption: "Kaposi Sarcoma Clinic, Pathology, Biorepository and Laboratory, UTHs" }
+          { src: "assets/img/kaposi-sarcoma-clinic-zambia.webp", alt: "Kliniki ya Kaposi Sarcoma, patholojia, biorepository, na maabara katika University Teaching Hospitals Zambia", caption: "Kaposi Sarcoma Clinic, Zambia — home to KEAAP Project 3, the pathology laboratory and biospecimen storage." }
         ],
         countryLabel: "Nchi za muungano",
         heroImage: { src: "assets/img/tamtrp-orci-team.jpg", alt: "Wanachama wa timu ya TAMTRP na ORCI katika Ocean Road Cancer Institute", caption: "Jamii ya mafunzo ya TAMTRP na ORCI" },
@@ -1490,4 +1492,113 @@ const INVESTIGATOR_PROFILES = {
 };
 
 // Confirmed public fellow profiles only. See README for schema.
-SITE_DATA.fellowDirectory = [];
+SITE_DATA.fellowDirectory = [
+  {
+    "name": "Dr Cordelia Maria Himwaze",
+    "program": "AMTRIP",
+    "country": "Zambia",
+    "affiliation": "Office of the State Forensic Pathologist, Lusaka",
+    "status": "",
+    "cohort": "",
+    "orcid": "",
+    "image": "assets/img/cordelia-himwaze.jpg",
+    "approved": true,
+    "photoApproved": true,
+    "qualifications": "Medical degree, Ryazan State Medical University; MMed in Pathology, University of Zambia; clinical fellowship training in forensic pathology, University of Toronto",
+    "interests": "Forensic pathology; medicolegal autopsy research; HIV tissue reservoirs and viral genetics; infectious disease pathology; pathology education and training",
+    "bio": "Dr Cordelia Maria Himwaze is a forensic pathologist in Lusaka, Zambia, affiliated with the Office of the State Forensic Pathologist. Her work encompasses medicolegal autopsies, pathology education and research on infectious diseases, including HIV tissue reservoirs and post-mortem investigations. She contributes to forensic pathology training and research capacity strengthening in Zambia.",
+    "publicationRecords": [
+      {
+        "year": "2025",
+        "title": "Cellular Tropism and Viral Genetics in Appendix Tissue Reservoirs of Subtype C HIV-1–Infected Aviremic Persons",
+        "authors": "Liu Z, Julius P, Yalcin D, Kang G, Himwaze CM, Mucheleng’anga LA, Del Valle L, West JT, Wood C",
+        "journal": "The Journal of Infectious Diseases. 232(1):90–100",
+        "doi": "10.1093/infdis/jiaf201"
+      },
+      {
+        "year": "2024",
+        "title": "Cannabis Use Associates With Reduced Proviral Burden and Inflammatory Cytokine in Tissues From Men With Clade C HIV-1 on Suppressive Antiretroviral Therapy",
+        "authors": "Liu Z, Julius P, Himwaze CM, Mucheleng’anga LA, Chapple AG, West JT, Wood C",
+        "journal": "The Journal of Infectious Diseases. 229(5):1306–1316",
+        "doi": "10.1093/infdis/jiad575"
+      },
+      {
+        "year": "2022",
+        "title": "Cardiac cysticercosis and neurocysticercosis in sudden and unexpected community deaths in Lusaka, Zambia: a descriptive medico-legal post-mortem examination study",
+        "authors": "Himwaze C, Mucheleng’anga LA, Telendiy V, Hamukale A, Tembo J, Kapata N, Ntoumi F, Zumla A",
+        "journal": "International Journal of Infectious Diseases. 115",
+        "doi": "10.1016/j.ijid.2021.11.042"
+      },
+      {
+        "year": "2021",
+        "title": "Forensic exhumations and autopsies in Zambia, Africa",
+        "authors": "Mucheleng’anga L, Telendiy V, Simumba S, Himwaze C",
+        "journal": "Forensic Science International: Reports. 4",
+        "doi": "10.1016/j.fsir.2021.100229"
+      },
+      {
+        "year": "2021",
+        "title": "COVID-19 and Sudden Unexpected Community Deaths in Lusaka, Zambia, Africa - A Medico-Legal Whole-Body Autopsy Case Series",
+        "authors": "Mucheleng’anga LA, Telendiy V, Hamukale A, Shibemba AL, Zumla A, Himwaze CM",
+        "journal": "International Journal of Infectious Diseases. 109",
+        "doi": "10.1016/j.ijid.2021.07.001"
+      },
+      {
+        "year": "2021",
+        "title": "“Medicolegal Masquerade” a ruptured brain arteriovenous malformation mimicking homicide: A case report",
+        "authors": "Nyirenda A, Himwaze C, Mucheleng’anga L",
+        "journal": "Forensic Science International: Reports. 3",
+        "doi": "10.1016/j.fsir.2021.100186"
+      },
+      {
+        "year": "2021",
+        "title": "A case series of child suicides in Lusaka, Zambia",
+        "authors": "Himwaze C, Mucheleng’anga L",
+        "journal": "Forensic Science International: Reports. 3",
+        "doi": "10.1016/j.fsir.2021.100191"
+      },
+      {
+        "year": "2021",
+        "title": "Post-mortem examination of Hospital Inpatient COVID-19 Deaths in Lusaka, Zambia - A Descriptive Whole-body Autopsy Series",
+        "authors": "Himwaze CM, Telendiy V, Maate F, Mupeta S, Chitalu C, Chanda D, Julius P, Mumba C, Marimo C, Hamukale A, et al.",
+        "journal": "International Journal of Infectious Diseases. 108",
+        "doi": "10.1016/j.ijid.2021.06.013"
+      },
+      {
+        "year": "2020",
+        "title": "Prevalence of Human Immunodificency Virus, Hepatitis B, and Hepatitis C viral infections among forensic autopsy cases at the University Teaching Hospital in Lusaka, Zambia",
+        "authors": "Himwaze C, Mucheleng’anga L, Siyumbwa SN, Kaile T, Julius P",
+        "journal": "Forensic Science International: Reports. 2",
+        "doi": "10.1016/j.fsir.2020.100133"
+      },
+      {
+        "year": "2020",
+        "title": "Homicides with marginal injuries, a case series in Zambia",
+        "authors": "Mucheleng’anga L, Himwaze C",
+        "journal": "Forensic Science International: Reports. 2",
+        "doi": "10.1016/j.fsir.2020.100157"
+      },
+      {
+        "year": "2020",
+        "title": "The role of forensic pathology in the COVID-19 pandemic in Zambia",
+        "authors": "Mucheleng’anga L, Himwaze C",
+        "journal": "Forensic Science International: Reports. 2",
+        "doi": "10.1016/j.fsir.2020.100147"
+      }
+    ]
+  },
+  {
+    "name": "Simon Zulu",
+    "program": "AMTRIP",
+    "country": "Zambia",
+    "affiliation": "",
+    "status": "",
+    "cohort": "",
+    "orcid": "",
+    "image": "assets/img/simon-zulu.jpg",
+    "approved": true,
+    "photoApproved": true,
+    "bio": "Profile information pending.",
+    "publicationRecords": []
+  }
+];
