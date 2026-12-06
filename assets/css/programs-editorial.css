@@ -49,3 +49,6 @@
 #main .program-jump a:hover {text-decoration:underline}
 @media(max-width:1000px){#main .grid.four {grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){#main .section-inner{padding-left:20px;padding-right:20px}#main .program-panel,#main .detail-layout,#main .split-intro,#main .program-image-feature,#main .grid.two,#main .grid.three,#main .grid.four,#main .theme-grid{grid-template-columns:1fr}#main .feature-band{flex-direction:column;align-items:start}#main .program-panel{scroll-margin-top:150px}#main .grid{gap:24px}}
+
+/* AMTRIP meeting: retain the full original group photograph. */
+#main .amtrip-meeting-feature .site-image-card img {height:auto;aspect-ratio:auto;object-fit:contain;}

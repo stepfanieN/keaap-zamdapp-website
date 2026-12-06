@@ -727,6 +727,19 @@
           <div class="grid three">${page.pathways.map((item) => renderInfoCard(item.title, item.text)).join("")}</div>
         </div>
       </section>
+      <section class="section section-muted" aria-labelledby="amtrip-meeting-heading">
+        <div class="section-inner program-image-feature amtrip-meeting-feature">
+          <figure class="site-image-card">
+            <img src="assets/img/amtrip-fellowship-meeting.webp" alt="${esc(lang === "sw" ? "Picha ya pamoja ya washiriki wa AMTRIP Zambia" : "Group photograph of AMTRIP Zambia meeting participants")}" width="2048" height="1536" loading="lazy" decoding="async">
+            <figcaption>${esc(lang === "sw" ? "Mkutano wa wafadhiliwa wa AMTRIP Zambia" : "AMTRIP Zambia fellowship meeting")}</figcaption>
+          </figure>
+          <div>
+            <p class="eyebrow">${esc(lang === "sw" ? "Jumuiya ya AMTRIP" : "AMTRIP Community")}</p>
+            <h2 id="amtrip-meeting-heading">${esc(lang === "sw" ? "Mkutano wa wafadhiliwa na Profesa Charles Wood" : "Fellowship meeting with Professor Charles Wood")}</h2>
+            <p>${esc(lang === "sw" ? "AMTRIP Zambia: mafunzo ya utafiti, ushauri na ushirikiano wa kisayansi." : "AMTRIP Zambia: research training, mentorship and scientific collaboration.")}</p>
+          </div>
+        </div>
+      </section>
       ${renderImageGallery(page.facilities, "Zambia Facilities and Training Sites", page.facilitiesIntro, "section-muted amtrip-facilities-section")}
       <section class="section">
         <div class="section-inner">
