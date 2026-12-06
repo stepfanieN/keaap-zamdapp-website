@@ -25,7 +25,7 @@
 #main .org-person-details,#main .investigator-meta{display:grid;gap:4px;overflow-wrap:anywhere}
 #main .investigator-meta{font-size:var(--type-meta);color:#555}
 #main .investigator-orcid{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-#main .orcid-symbol{background:#a6ce39;border-radius:50%;color:#202020;padding:2px 4px;font-size:var(--type-caption);font-weight:bold}
+#main .orcid-symbol{background:#a6ce39;border-radius:50%;color:#202020;padding:0;font-size:var(--type-caption);font-weight:bold}
 #main .orcid-symbol.pending{background:#e5e3df}
 #main .project-org-note{max-width:85ch;margin:24px auto 0;text-align:center;font-size:var(--type-meta);color:#555}
 @media(max-width:760px){#main .project-filter-panel{grid-template-columns:1fr;padding:16px}#main .project-org-people{grid-template-columns:1fr}#main .project-org-root{padding:16px}}

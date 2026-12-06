@@ -2543,7 +2543,7 @@ body[data-page="projects"] .page-hero .section-inner {
 /* Shared investigator metadata: organization and team profiles. */
 .investigator-meta {display:grid;gap:3px;min-width:0;color:#555;font-size:var(--type-meta);line-height:1.4;overflow-wrap:anywhere}
 .investigator-orcid {display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:5px;font-size:var(--type-meta);color:#555}
-.orcid-symbol {display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:#A6CE39;color:#202020;font-weight:700;font-size:var(--type-icon);flex:none}
+.orcid-symbol {display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;min-width:28px;min-height:28px;box-sizing:border-box;padding:0;white-space:nowrap;overflow-wrap:normal;word-break:normal;line-height:1;border-radius:50%;background:#A6CE39;color:#202020;font-weight:700;font-size:var(--type-icon);flex:none}
 .orcid-symbol.pending {background:#E5E3DF;color:#555}
 .investigator-orcid a {color:#202020;text-decoration:underline;text-underline-offset:3px}
 .investigator-orcid a:focus-visible {outline:2px solid #B43628;outline-offset:3px}
