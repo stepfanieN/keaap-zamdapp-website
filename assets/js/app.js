@@ -1358,7 +1358,7 @@
     return `
       <li class="org-person">
         <div class="org-portrait" aria-hidden="true">${image && !image.endsWith("profile-placeholder.svg") ? `<img src="${esc(image)}" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="org-portrait-fallback" hidden>${placeholder}</div>` : placeholder}</div>
-        <div class="org-person-details"><strong>${esc(person.name)}</strong>
+        <div class="org-person-details"><strong>${esc(investigatorProfile(person).displayName || person.name)}</strong>
         ${collective ? (details ? `<span>${esc(details)}</span>` : "") : `${person.role ? `<span>${esc(person.role)}</span>` : ""}${investigatorMetadata(person)}`}</div>
       </li>
     `;
@@ -1405,8 +1405,23 @@
     const initials = p.name.split(/\s+/).map(v=>v[0]).slice(0,3).join("").toUpperCase();
     return `<article class="team-profile" data-key="${esc(p.key)}">
       <div class="team-portrait" aria-hidden="true">${p.image && !p.image.endsWith("profile-placeholder.svg") ? `<img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>${esc(initials)}</span>` : esc(initials)}</div>
-      <div class="team-profile-info"><h3>${esc(p.name)}</h3>${p.roles.length ? `<p class="team-role">${esc(p.roles.join(" · "))}</p>` : ""}${investigatorMetadata(p)}
-        ${p.assignments.length ? `<ul class="team-memberships" aria-label="${lang === "sw" ? "Vikundi" : "Consortium groups"}">${p.assignments.map(g=>`<li>${esc(g)}</li>`).join("")}</ul>` : ""}</div></article>`;
+      <div class="team-profile-info"><h3>${esc(p.displayName || p.name)}</h3>${p.professionalTitle || p.roles.length ? `<p class="team-role">${esc(p.professionalTitle || p.roles.join(" · "))}</p>` : ""}${investigatorMetadata(p)}
+        ${p.assignments.length ? `<ul class="team-memberships" aria-label="${lang === "sw" ? "Vikundi" : "Consortium groups"}">${p.assignments.map(g=>`<li>${esc(g)}</li>`).join("")}</ul>` : ""}${renderExtendedInvestigator(p)}</div></article>`;
+  }
+
+  function renderExtendedInvestigator(p) {
+    if (!p.biography && !p.interests?.length && !p.publications?.length) return "";
+    const sw = lang === "sw";
+    const items = (p.publications || []).filter(x => x.journal);
+    const other = (p.publications || []).filter(x => !x.journal);
+    const citation = x => `<li><strong>${esc(x.title)}</strong><span>${esc(x.authors)}</span><span><i>${esc(x.journal)}</i>${esc([x.year, x.volume ? x.volume + (x.issue ? `(${x.issue})` : "") : "", x.pages].filter(Boolean).join(" · ") ? " · " + [x.year, x.volume ? x.volume + (x.issue ? `(${x.issue})` : "") : "", x.pages].filter(Boolean).join(" · ") : "")}</span>${x.type !== "Journal article" ? `<span>${esc(x.type)}</span>` : ""}</li>`;
+    return `<details class="team-extended"><summary>${sw ? "Wasifu kamili" : "View full profile"}</summary><div class="team-extended-body" lang="en">
+      ${p.qualifications ? `<p class="team-qualifications">${esc(p.qualifications)}</p>` : ""}
+      ${p.biography ? `<h4>Biography</h4><p>${esc(p.biography)}</p>` : ""}
+      ${p.interests?.length ? `<h4>Research interests</h4><ul class="team-interests">${p.interests.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      ${items.length ? `<h4>Publications and conference abstracts (${items.length})</h4><p class="team-citation-note">Bibliographic details supplied by the investigator; author lists may be incomplete.</p><ol class="team-citations">${items.map(citation).join("")}</ol>` : ""}
+      ${other.length ? `<h4>Other research outputs</h4><p class="team-citation-note">Publication status not confirmed.</p><ol class="team-citations">${other.map(citation).join("")}</ol>` : ""}
+      </div></details>`;
   }
 
   function bindTeamDirectory() {
@@ -1420,7 +1435,7 @@
       const group = form.elements.group.value;
       let count = 0;
       records.forEach(p=>{
-        const hay = normalize([p.name,p.affiliation,p.country,p.orcid,...p.roles,...p.assignments].join(" "));
+        const hay = normalize([p.name,p.displayName,p.professionalTitle,p.affiliation,p.country,p.orcid,...p.roles,...p.assignments,...(p.interests || [])].join(" "));
         const match = query.every(q=>hay.includes(q)) && (!country || p.country === country) && (!group || p.assignments.includes(group));
         cards.get(p.key).hidden = !match;
         if (match) count++;

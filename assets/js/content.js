@@ -1231,9 +1231,213 @@ const INVESTIGATOR_PROFILES = {
     "name": "Stepfanie Siyumbwa",
     "affiliation": "University Teaching Hospitals",
     "country": "Zambia",
-    "orcid": "",
-    "image": ""
-  },
+    "orcid": "0000-0003-2726-1748",
+    "image": "assets/img/stepfanie-siyumbwa.webp",
+    "displayName": "Stepfanie Namatama Siyumbwa",
+    "professionalTitle": "Biostatistician and Co-Director, Data Management and Integration Core",
+    "qualifications": "MPH (Biostatistics), Master of Applied Science (Research), BSc (Biotechnology)",
+    "biography": "Stepfanie Namatama Siyumbwa is a biostatistician and global health researcher serving as Co-Director of the KEAAP Data Management and Integration Core in Zambia. She holds a Master of Public Health with a concentration in Biostatistics from the University of Nebraska Medical Center and a Master of Applied Science by Research from UCSI University. Her research focuses on HIV-associated malignancies, cancer epidemiology, survival analysis and health disparities in sub-Saharan Africa. She combines expertise in quantitative methods, clinical research, digital pathology and research data infrastructure. As a Fogarty AMTRIP fellow, she is committed to research capacity strengthening, mentorship and evidence-based cancer care.",
+    "interests": [
+        "HIV-associated cancer epidemiology",
+        "Social determinants of cancer risk and outcomes",
+        "Implementation science and integrated HIV–cancer care",
+        "Digital pathology and research informatics",
+        "Biostatistics and research data management",
+        "Global health and research capacity strengthening"
+    ],
+    "publications": [
+        {
+            "authors": "Lidenge, Salum J; Rukoijo, Siime; Mbezi, Mariam; Kibanga, Wema A; Tarimo, Queen G; Ngowi, John R; Siyumbwa, Stepfanie N; Mlole, Angela T; Munema, Asafu; Kweyamba, Brenda B",
+            "title": "Absence of tissue evidence for Kaposi sarcoma-associated herpesvirus in osteosarcomna from a KSHV-endemic African setting",
+            "journal": "Infectious Agents and Cancer",
+            "year": "2026",
+            "volume": "",
+            "issue": "",
+            "pages": "",
+            "type": "Journal article"
+        },
+        {
+            "authors": "Kibanga, Wema; Lai, Chia Yu; Julius, Peter; Kang, Guobin; Siyumbwa, Stepfanie N; Himwaze, Cordelia; Mucheleng’anga, Luchenga A; West, John T; Wood, Charles; Tso, For Yue",
+            "title": "Presence of Kaposi Sarcoma-Associated Herpesvirus tissue reservoirs in seronegative postmortem cases from Zambia",
+            "journal": "The Journal of Infectious Diseases",
+            "year": "2026",
+            "volume": "",
+            "issue": "",
+            "pages": "jiag560",
+            "type": "Journal article"
+        },
+        {
+            "authors": "Siyumbwa, Stepfanie N; Julius, Peter; Nkhata, Tabitha; Chilyabanyama, Obvious N; Mengist, Abraham; Haynatzki, Gleb; Wood, Charles",
+            "title": "Ocular Surface Squamous Neoplasia (OSSN) Risk Factors in Lusaka, Zambia: The Role of HIV and Socioeconomic Status",
+            "journal": "",
+            "year": "2025",
+            "volume": "",
+            "issue": "",
+            "pages": "",
+            "type": "Research output (publication status unconfirmed)"
+        },
+        {
+            "authors": "Kugel, Ken; Julius, Peter; Siyumbwa, Stepfanie N; Maate, Fred; Moonga, Phyllis; Kang, Guobin; Kaile, Trevor; West, John T; Wood, Charles; Fernando, Samodha",
+            "title": "Abstract C013: Uncovering bacterial taxa associated with ocular surface squamous neoplasia (OSSN) through 16s rRNA gene sequencing",
+            "journal": "Cancer Epidemiology, Biomarkers & Prevention",
+            "year": "2025",
+            "volume": "34",
+            "issue": "9_Supplement",
+            "pages": "C013-C013",
+            "type": "Conference abstract"
+        },
+        {
+            "authors": "Morapelo, Amogelang; Julius, Peter D; Munachonga, Elijah M; Siyumbwa, Stepfanie N; Moonga, Phyllis",
+            "title": "Accuracy of diagnosing early ocular surface squamous neoplasia using methylene blue in Zambia",
+            "journal": "African Vision and Eye Health",
+            "year": "2024",
+            "volume": "83",
+            "issue": "1",
+            "pages": "897",
+            "type": "Journal article"
+        },
+        {
+            "authors": "Kibanga, Wema; Julius, Peter; Siyumbwa, Stepfanie",
+            "title": "Impact of HIV-1 Infection on Kaposi Sarcoma-Associated Herpesvirus Tissue and Cellular Reservoirs: A Postmortem Study",
+            "journal": "",
+            "year": "2024",
+            "volume": "",
+            "issue": "",
+            "pages": "",
+            "type": "Research output (publication status unconfirmed)"
+        },
+        {
+            "authors": "Balachandran, Abbirami; Choi, Sy Bing; Beata, Morak-Młodawska; Małgorzata, Jeleń; Froemming, Gabriele RA; Lavilla Jr, Charlie A; Billacura, Merell P; Siyumbwa, Stepfanie N; Okechukwu, Patrick N",
+            "title": "Antioxidant, wound healing potential and in silico assessment of naringin, eicosane and octacosane",
+            "journal": "Molecules",
+            "year": "2023",
+            "volume": "28",
+            "issue": "3",
+            "pages": "1043",
+            "type": "Journal article"
+        },
+        {
+            "authors": "Balachandran, Abbirami; Siyumbwa, Stepfanie N; Froemming, Gabriele RA; Beata, Morak-Młodawska; Małgorzata, Jeleń; Lavilla Jr, Charlie A; Billacura, Merell P; Okechukwu, Patrick N",
+            "title": "In vitro antioxidant and fibroblast migration activities of fractions eluded from dichloromethane leaf extract of Marantodes pumilum",
+            "journal": "Life",
+            "year": "2023",
+            "volume": "13",
+            "issue": "6",
+            "pages": "1409",
+            "type": "Journal article"
+        },
+        {
+            "authors": "Julius, Peter; Siyumbwa, Stepfanie N; Maate, Fred; Moonga, Phyllis; Kang, Guobin; Kaile, Trevor; West, John T; Wood, Charles; Angeletti, Peter C",
+            "title": "Yes-associated protein-1 overexpression in ocular surface squamous neoplasia; a potential diagnostic marker and therapeutic target",
+            "journal": "Frontiers in Oncology",
+            "year": "2023",
+            "volume": "13",
+            "issue": "",
+            "pages": "1213426",
+            "type": "Journal article"
+        },
+        {
+            "authors": "Julius, Peter; Kang, Guobin; Siyumbwa, Stepfanie; Musumali, Jane; Tso, For Yue; Ngalamika, Owen; Kaile, Trevor; Maate, Fred; Moonga, Phyllis; West, John T",
+            "title": "Co-infection and co-localization of Kaposi sarcoma-associated herpesvirus and Epstein-Barr virus in HIV-associated Kaposi sarcoma: a case report",
+            "journal": "Frontiers in Cellular and Infection Microbiology",
+            "year": "2023",
+            "volume": "13",
+            "issue": "",
+            "pages": "1270935",
+            "type": "Journal article"
+        },
+        {
+            "authors": "Musumali, Jane; Julius, Peter; Siyumbwa, Stepfanie N; Yalcin, Dicle; Kang, Guobin; Munsaka, Sody; West, John T; Wood, Charles",
+            "title": "Systematic post-mortem analysis of brain tissue from an HIV-1 subtype C viremic decedent revealed a paucity of infection and pathology",
+            "journal": "Journal of neurovirology",
+            "year": "2022",
+            "volume": "28",
+            "issue": "4",
+            "pages": "527-536",
+            "type": "Journal article"
+        },
+        {
+            "authors": "Julius, Peter; Siyumbwa, Stepfanie N; Moonga, Phyllis; Maate, Fred; Kaile, Trevor; Haynatski, Gleb; Minhas, Veenu; Snow, Jazmine; Peterson, Kerstin; Gihozo, Patience",
+            "title": "Epstein–barr virus, but not human papillomavirus, is associated with preinvasive and invasive ocular surface squamous neoplasias in Zambian patients",
+            "journal": "Frontiers in oncology",
+            "year": "2022",
+            "volume": "12",
+            "issue": "",
+            "pages": "864066",
+            "type": "Journal article"
+        },
+        {
+            "authors": "Maate, Fred; Julius, Peter; Siyumbwa, Stepfanie; Pinder, Leeya; Kaile, Trevor; Mwanahamuntu, Mulindi; Parham, Groesbeck",
+            "title": "High-risk human papillomavirus-associated vulvar neoplasia among women living with human immunodeficiency virus in Zambia",
+            "journal": "African Journal of Laboratory Medicine",
+            "year": "2022",
+            "volume": "11",
+            "issue": "1",
+            "pages": "1563",
+            "type": "Journal article"
+        },
+        {
+            "authors": "Shilika, Edgar P; Mwale, Maurice; Siyumbwa, Stepfanie N; Julius, Peter",
+            "title": "Kristen rat sarcoma viral oncogene mutations in colorectal carcinomas at the university teaching hospital in Lusaka, Zambia",
+            "journal": "Medical Journal of Zambia",
+            "year": "2022",
+            "volume": "49",
+            "issue": "2",
+            "pages": "128-137",
+            "type": "Journal article"
+        },
+        {
+            "authors": "Julius, Peter; Siyumbwa, Stepfanie N; Moonga, Phyllis; Maate, Fred; Kaile, Trevor; Kang, Guobin; West, John T; Wood, Charles; Angeletti, Peter C",
+            "title": "Clinical and pathologic presentation of primary ocular surface tumors among Zambians",
+            "journal": "Ocular oncology and pathology",
+            "year": "2021",
+            "volume": "7",
+            "issue": "2",
+            "pages": "108-120",
+            "type": "Journal article"
+        },
+        {
+            "authors": "Amadi, Beatrice; Zyambo, Kanekwa; Chandwe, Kanta; Besa, Ellen; Mulenga, Chola; Mwakamui, Simutanyi; Siyumbwa, Stepfanie; Croft, Sophie; Banda, Rose; Chipunza, Miyoba",
+            "title": "Adaptation of the small intestine to microbial enteropathogens in Zambian children with stunting",
+            "journal": "Nature Microbiology",
+            "year": "2021",
+            "volume": "6",
+            "issue": "4",
+            "pages": "445-454",
+            "type": "Journal article"
+        },
+        {
+            "authors": "Siyumbwa, Stepfanie; Ekeuku, Sophia; Amini, Farahnaz; Emerald, Naw; Sharma, Deepali; Okechukwu, Patrick",
+            "title": "Wound healing and antibacterial activities of 2-Pentadecanone in streptozotocin-induced Type 2 diabetic rats.",
+            "journal": "Pharmacognosy Magazine",
+            "year": "2019",
+            "volume": "15",
+            "issue": "62",
+            "pages": "71-71",
+            "type": "Journal article"
+        },
+        {
+            "authors": "Ogechi Ekeuku, Sophia; Nwabueze Okechukwu, Patrick; Akyirem Akowoah, Gabriel; Swee Sen, Teo; Namatama Siyumbwa, Stepfanie; Ruth Anisah Froemming, Gabriele",
+            "title": "Plasma glucose lowering activity of palmatine and its effect on liver, kidney and antioxidant enzymes parameters in STZ induced diabetic rat model",
+            "journal": "Current Bioactive Compounds",
+            "year": "2015",
+            "volume": "11",
+            "issue": "4",
+            "pages": "256-263",
+            "type": "Journal article"
+        },
+        {
+            "authors": "Okechukwu, Patrick; Siyumbwa, Stepfanie; Nomishan, Ngizan",
+            "title": "In vivo Anti‐ulcer and Antioxidant Enzyme Effect of Partially Purified Leaf Extract from Labisia Pumila in Indomethacin‐Induced Ulcer Animal Model (LB585)",
+            "journal": "The FASEB Journal",
+            "year": "2014",
+            "volume": "28",
+            "issue": "",
+            "pages": "LB585",
+            "type": "Conference abstract"
+        }
+    ]
+},
   "chacha-mwita": {
     "name": "Chacha Mwita",
     "affiliation": "Ocean Road Cancer Institute",
