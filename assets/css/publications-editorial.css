@@ -1,0 +1,25 @@
+/* Swiss v0.8: publication index, page-scoped */
+body[data-page="publications"] #main{--ink:#202020;--muted:#555;--navy:#202020;--copper:#b43628;--heading:var(--font-swiss);--shadow:none;background:#fff;color:#202020;font-family:var(--font-swiss)}
+body[data-page="publications"] .page-hero{background:white;border-bottom:1px solid #d8d8d8}
+body[data-page="publications"] .page-hero h1{font-size:var(--type-h1);line-height:1.08;letter-spacing:-.045em}
+body[data-page="publications"] .eyebrow{color:#b43628}
+#publication-filter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:16px;background:#f2f1ee;padding:24px;border:0;border-top:2px solid #202020;border-radius:0;box-shadow:none;align-items:end}
+#publication-filter label:first-child{grid-column:1/-1}
+#publication-filter label{min-width:0;display:grid;gap:8px;font-size:var(--type-meta);color:#202020}
+#publication-filter input,#publication-filter select,#publication-filter button{min-height:44px;width:100%;min-width:0;border:1px solid #aaa;border-radius:0;background:white;color:#202020;padding:10px;font:inherit}
+#publication-filter button{background:#202020;color:white;cursor:pointer}
+#publication-count{color:#555;font-size:var(--type-control);margin:20px 0}
+.editorial-citation{display:grid;grid-template-columns:90px minmax(0,1fr);gap:24px;padding:28px 0;border-top:1px solid #ccc;background:white;box-shadow:none;border-radius:0;min-width:0}
+.editorial-citation .citation-year{font-size:var(--type-h2);font-weight:700;letter-spacing:-.04em;color:#202020;border-left:3px solid #b43628;padding-left:12px;align-self:start}
+.editorial-citation .citation-body{min-width:0;display:grid;gap:10px;overflow-wrap:anywhere}
+.editorial-citation h2{font-size:var(--type-subheading);line-height:1.35;letter-spacing:-.015em;margin:0;color:#202020}
+.editorial-citation p{margin:0;color:#555;line-height:1.55}
+.editorial-citation .citation-tags{font-size:var(--type-caption);color:#b43628;font-weight:600}
+.editorial-citation .citation-journal{font-style:italic;color:#202020}
+.citation-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}
+.citation-actions a,.citation-actions button{font-size:var(--type-meta);color:#b43628;background:transparent;border:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left;overflow-wrap:anywhere}
+.editorial-citation .citation-pending{font-size:var(--type-meta)}
+.publication-directory [hidden]{display:none!important}
+.publication-directory :focus-visible{outline:2px solid #b43628;outline-offset:3px}
+@media(max-width:900px){#publication-filter{grid-template-columns:repeat(2,minmax(0,1fr))}#publication-filter button{grid-column:1/-1}}
+@media(max-width:520px){#publication-filter{grid-template-columns:1fr;padding:16px}.editorial-citation{grid-template-columns:1fr;gap:12px;padding:22px 0}.editorial-citation .citation-year{font-size:var(--type-subheading)}}

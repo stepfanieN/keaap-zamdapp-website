@@ -24,7 +24,7 @@ const SITE_DATA = {
       summary: "ZAMDAPP strengthens Zambia-led research capacity for HIV-associated malignancies, diagnostics, pathology, viral oncology, and research infrastructure.",
       description: "ZAMDAPP is an NIH/NCI-supported collaborative program focused on strengthening Zambia-led research capacity for AIDS-associated malignancies. The program supports research, training, diagnostics, pathology, viral oncology, biostatistics, epidemiology, and laboratory capacity for cancer research in Zambia.",
       focus: ["Kaposi sarcoma", "Ocular surface squamous neoplasia", "HIV-associated malignancies", "Pathology and diagnostics", "Viral oncology", "Cancer genomics and molecular research", "Biostatistics and epidemiology", "Research training and mentorship"],
-      projectIds: ["zamdapp-ks-art", "zamdapp-ossn-pathology"]
+      projectIds: ["zamdapp-ks-art", "zamdapp-ossn-pathology", "pot-pathology"]
     },
     {
       id: "amtrip",
@@ -259,7 +259,7 @@ const SITE_DATA = {
     {
       id: "pot-pathology",
       title: "POT / Pathology Research Section",
-      program: "Pathology/POT",
+      program: "ZAMDAPP",
       countries: ["Zambia", "Tanzania", "United States"],
       theme: "Pathology",
       status: "Active",
@@ -609,15 +609,6 @@ const SITE_DATA = {
         ]
       },
       {
-        title: "Project 1: Early KS, staging, and care",
-        type: "Project",
-        people: [
-          { name: "Crispin Kahesa", affiliation: "ORCI" },
-          { name: "Susan Msadabwe", affiliation: "CDH" },
-          { name: "Mike Hagensee", affiliation: "LSU" }
-        ]
-      },
-      {
         title: "Project 2: KS immune response",
         type: "Project",
         people: [
@@ -755,6 +746,7 @@ const SITE_I18N = {
       moreInformation: "More Information",
       projectStatus: "Status",
       projectArea: "Research area",
+      homeResearchProjects: "Research projects",
       regionalTrainingInitiatives: "Regional training initiatives",
       zamdappIncludesTraining: "Includes regional training initiatives, including AMTRIP Zambia and TRMTRIP/TAMTRP Tanzania."
     },
@@ -780,7 +772,7 @@ const SITE_I18N = {
         impactIntro: "",
         trainingTitle: "Training the next generation of African cancer researchers",
         trainingText: "The consortium supports fellows, students, clinicians, scientists, and data teams through mentorship, research methods training, laboratory and pathology capacity strengthening, data management support, and collaborative research projects.",
-        publicationsTitle: "Selected publications and outputs",
+        publicationsTitle: "Latest publications",
         contactTitle: "Collaborate with the consortium",
         contactText: "Inquiries about research collaboration, training, publications, and institutional partnerships can be directed through the contact page.",
         contactPrimary: ["Contact Us", "contact.html"],
@@ -971,6 +963,7 @@ const SITE_I18N = {
       moreInformation: "Maelezo zaidi",
       projectStatus: "Hali",
       projectArea: "Eneo la utafiti",
+      homeResearchProjects: "Miradi ya utafiti",
       regionalTrainingInitiatives: "Mipango ya mafunzo ya kikanda",
       zamdappIncludesTraining: "Inajumuisha mipango ya mafunzo ya kikanda, ikiwemo AMTRIP Zambia na TRMTRIP/TAMTRP Tanzania."
     },
@@ -996,7 +989,7 @@ const SITE_I18N = {
         impactIntro: "",
         trainingTitle: "Kufundisha kizazi kijacho cha watafiti wa saratani Afrika",
         trainingText: "Muungano unasaidia watafiti, wanafunzi, wahudumu wa kliniki, wanasayansi, na timu za data kupitia ushauri, mafunzo ya mbinu za utafiti, kuimarisha maabara na patholojia, msaada wa usimamizi wa data, na miradi shirikishi ya utafiti.",
-        publicationsTitle: "Machapisho na matokeo yaliyochaguliwa",
+        publicationsTitle: "Machapisho ya hivi karibuni",
         contactTitle: "Shirikiana na muungano",
         contactText: "Maswali kuhusu ushirikiano wa utafiti, mafunzo, machapisho, na ushirikiano wa taasisi yanaweza kutumwa kupitia ukurasa wa mawasiliano.",
         contactPrimary: ["Wasiliana Nasi", "contact.html"],
@@ -1112,3 +1105,185 @@ const SITE_I18N = {
     }
   }
 };
+
+// Shared investigator metadata. Add verified ORCID IDs or https://orcid.org/ URLs here.
+const INVESTIGATOR_PROFILES = {
+  "charles-wood": {
+    "name": "Charles Wood",
+    "affiliation": "LSU Health New Orleans",
+    "country": "United States",
+    "orcid": "",
+    "image": ""
+  },
+  "owen-ngalamika": {
+    "name": "Owen Ngalamika",
+    "affiliation": "University Teaching Hospitals",
+    "country": "Zambia",
+    "orcid": "",
+    "image": ""
+  },
+  "julius-mwaiselage": {
+    "name": "Julius Mwaiselage",
+    "affiliation": "Ocean Road Cancer Institute",
+    "country": "Tanzania",
+    "orcid": "",
+    "image": ""
+  },
+  "salum-lidenge": {
+    "name": "Salum Lidenge",
+    "affiliation": "Ocean Road Cancer Institute, Dar es Salaam, Tanzania",
+    "country": "Tanzania",
+    "orcid": "",
+    "image": ""
+  },
+  "irwin-kabinje": {
+    "name": "Irwin Kabinje",
+    "affiliation": "Zambia Administrative Core",
+    "country": "Zambia",
+    "orcid": "",
+    "image": ""
+  },
+  "augusto-ochoa": {
+    "name": "Augusto Ochoa",
+    "affiliation": "Department of Interdisciplinary Oncology, LSU Health New Orleans",
+    "country": "United States",
+    "orcid": "",
+    "image": ""
+  },
+  "mary-mayige": {
+    "name": "Mary Mayige",
+    "affiliation": "Tanzania National Institute for Medical Research",
+    "country": "Tanzania",
+    "orcid": "",
+    "image": ""
+  },
+  "andrea-pembe": {
+    "name": "Andrea Pembe",
+    "affiliation": "Muhimbili University of Health and Allied Sciences (MUHAS)",
+    "country": "Tanzania",
+    "orcid": "",
+    "image": ""
+  },
+  "khamza-maunda": {
+    "name": "Khamza Maunda",
+    "affiliation": "Ocean Road Cancer Institute (ORCI)",
+    "country": "Tanzania",
+    "orcid": "",
+    "image": ""
+  },
+  "nicolas-mwale": {
+    "name": "Nicolas Mwale",
+    "affiliation": "Assistant Dean, University of Zambia School of Medicine",
+    "country": "Zambia",
+    "orcid": "",
+    "image": ""
+  },
+  "victoria-seewaldt": {
+    "name": "Victoria Seewaldt",
+    "affiliation": "Department of Population Sciences, City of Hope",
+    "country": "United States",
+    "orcid": "",
+    "image": ""
+  },
+  "william-bertrand": {
+    "name": "William Bertrand",
+    "affiliation": "School of Public Health, Tulane University",
+    "country": "United States",
+    "orcid": "",
+    "image": ""
+  },
+  "aaron-mujajati": {
+    "name": "Aaron Mujajati",
+    "affiliation": "Consultant Internal Medicine Physician, University of Zambia School of Medicine",
+    "country": "Zambia",
+    "orcid": "",
+    "image": ""
+  },
+  "john-west": {
+    "name": "John West",
+    "affiliation": "LSU Health New Orleans",
+    "country": "United States",
+    "orcid": "",
+    "image": ""
+  },
+  "catherine-chunda-liyoka": {
+    "name": "Catherine Chunda-Liyoka",
+    "affiliation": "University Teaching Hospitals",
+    "country": "Zambia",
+    "orcid": "",
+    "image": ""
+  },
+  "john-ngowi": {
+    "name": "John Ngowi",
+    "affiliation": "Ocean Road Cancer Institute",
+    "country": "Tanzania",
+    "orcid": "",
+    "image": ""
+  },
+  "tekeda-ferguson": {
+    "name": "Tekeda Ferguson",
+    "affiliation": "LSU Health New Orleans",
+    "country": "United States",
+    "orcid": "",
+    "image": ""
+  },
+  "stepfanie-siyumbwa": {
+    "name": "Stepfanie Siyumbwa",
+    "affiliation": "University Teaching Hospitals",
+    "country": "Zambia",
+    "orcid": "",
+    "image": ""
+  },
+  "chacha-mwita": {
+    "name": "Chacha Mwita",
+    "affiliation": "Ocean Road Cancer Institute",
+    "country": "Tanzania",
+    "orcid": "",
+    "image": ""
+  },
+  "chipepo-kankasa": {
+    "name": "Chipepo Kankasa",
+    "affiliation": "University Teaching Hospitals",
+    "country": "Zambia",
+    "orcid": "",
+    "image": ""
+  },
+  "susan-msadabwe": {
+    "name": "Susan Msadabwe",
+    "affiliation": "Cancer Diseases Hospital",
+    "country": "Zambia",
+    "orcid": "",
+    "image": ""
+  },
+  "mike-hagensee": {
+    "name": "Mike Hagensee",
+    "affiliation": "LSU Health New Orleans",
+    "country": "United States",
+    "orcid": "",
+    "image": ""
+  },
+  "peter-julius": {
+    "name": "Peter Julius",
+    "affiliation": "University Teaching Hospitals",
+    "country": "Zambia",
+    "orcid": "",
+    "image": ""
+  },
+  "for-yue-tso": {
+    "name": "For Yue Tso",
+    "affiliation": "LSU Health New Orleans",
+    "country": "United States",
+    "orcid": "",
+    "image": ""
+  },
+  "angela-mlole": {
+    "name": "Angela Mlole",
+    "affiliation": "Ocean Road Cancer Institute",
+    "country": "Tanzania",
+    "orcid": "",
+    "image": ""
+  }
+};
+
+// Confirmed public fellow profiles only. See README for schema.
+SITE_DATA.fellowDirectory = [];

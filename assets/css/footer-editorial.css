@@ -1,0 +1,28 @@
+/* Swiss Edition v0.10: shared footer, independent of page-specific palettes. */
+#site-footer.swiss-footer{background:#202020;color:#e6e6e6;border-top:0;font-family:var(--font-swiss);font-size:var(--type-control);line-height:1.55}
+.swiss-footer .footer-wrap{max-width:1320px;margin:0 auto;padding-inline:clamp(20px,4vw,48px)}
+.swiss-footer .footer-partners{background:#fff;color:#202020;border-top:1px solid #d8d8d8;padding:30px 0 36px}
+.swiss-footer .footer-section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+#site-footer.swiss-footer .footer-partners h2{color:#202020;border-left:3px solid #b43628;padding-left:12px;font-size:var(--type-subheading);margin:0}
+#site-footer.swiss-footer .footer-partners a{color:#9b2e22}
+.swiss-footer .footer-logo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-top:1px solid #d8d8d8;padding-top:22px}
+.swiss-footer .footer-logo{min-width:0;display:flex;align-items:center;justify-content:center;padding:8px 14px;min-height:96px}
+.swiss-footer .footer-logo img{width:100%;height:76px;object-fit:contain}
+#site-footer.swiss-footer .footer-inner{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);padding-block:44px 32px}
+#site-footer.swiss-footer h2{font-size:var(--type-body);color:#fff;margin:0 0 12px;font-weight:700;letter-spacing:0}
+#site-footer.swiss-footer p{margin:8px 0 0;color:inherit;font-size:inherit}
+#site-footer.swiss-footer ul{list-style:none;margin:0;padding:0}
+.swiss-footer li+li{margin-top:8px}
+#site-footer.swiss-footer a{color:inherit;text-decoration:none;overflow-wrap:anywhere}
+#site-footer.swiss-footer a:hover{text-decoration:underline;text-underline-offset:4px}
+#site-footer.swiss-footer a:focus-visible{outline:2px solid #f2a294;outline-offset:4px}
+.swiss-footer .footer-brand{border-left:3px solid #b43628;padding-left:16px;align-self:start}
+.swiss-footer .footer-brand strong{font-size:var(--type-subheading);letter-spacing:-.04em;color:white}
+#site-footer.swiss-footer .footer-brand .footer-title{font-weight:600;color:#fff}
+.swiss-footer .footer-funding{border-top:1px solid #555;padding-block:24px 28px}
+.swiss-footer .footer-funding ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px!important}
+.swiss-footer .footer-funding li{margin:0;display:flex;flex-direction:column;gap:3px;overflow-wrap:anywhere}
+.swiss-footer .footer-funding li span{font-size:var(--type-meta);color:#ddd}
+.swiss-footer .footer-bottom{border-top:1px solid #555;padding-block:18px 24px;display:flex;justify-content:space-between;gap:16px;font-size:var(--type-meta);flex-wrap:wrap}
+@media(max-width:900px){#site-footer.swiss-footer .footer-inner{grid-template-columns:repeat(2,minmax(0,1fr))}.swiss-footer .footer-funding ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){#site-footer.swiss-footer .footer-inner{grid-template-columns:1fr}.swiss-footer .footer-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.swiss-footer .footer-logo img{height:60px}.swiss-footer .footer-funding ul{grid-template-columns:1fr}}

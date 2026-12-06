@@ -1,0 +1,32 @@
+/* v0.11.1: shared typography contract; load after all page styles. */
+html { font-size:100%; }
+body { font-family:var(--font-swiss); font-size:var(--type-body); line-height:1.6; }
+body #main, body #site-header, body #site-footer {font-family:var(--font-swiss); --heading:var(--font-swiss);}
+#main :is(h1,h2,h3,h4,h5,h6) {font-family:var(--font-swiss);font-weight:700;overflow-wrap:anywhere;}
+#main h1 {font-size:var(--type-h1)!important;line-height:1.12!important;letter-spacing:-.035em!important;}
+body[data-page="home"] #main .hero-content h1 {font-size:var(--type-hero)!important;}
+#main h2 {font-size:var(--type-h2)!important;line-height:1.22!important;letter-spacing:-.025em!important;}
+#main :is(h3,h4,h5,h6) {font-size:var(--type-subheading)!important;line-height:1.3!important;letter-spacing:-.015em!important;}
+#main :is(.card h2,.detail-aside h2,.notice h2,.filter-intro h2,.editorial-citation h2) {font-size:var(--type-subheading)!important;line-height:1.35!important;}
+#main :is(.org-person-details>strong,.team-profile-info h3,.fellow-record h3,.fellows-template h3) {font-size:var(--type-name)!important;font-weight:700;line-height:1.3;}
+#main :is(.lead,.section-header p,.hero-content p:not(.eyebrow),.card p:not(.eyebrow):not(.tag),.program-panel .lead,.facility-list li,.citation-authors,.citation-journal) {font-size:var(--type-body)!important;line-height:1.6;}
+#main :is(.eyebrow,.tag,.tag-list span,.citation-tags,.team-memberships li,figcaption,.citation-pending) {font-size:var(--type-caption)!important;line-height:1.45;}
+#main :is(.investigator-meta,.investigator-meta span,.investigator-orcid,.investigator-orcid a,.org-person-details>span,.team-role,.project-org-placeholder p,.project-org-note) {font-size:var(--type-meta)!important;line-height:1.45;}
+#main .orcid-symbol {font-size:var(--type-icon)!important;line-height:1;}
+#main :is(.org-portrait,.team-portrait) {font-size:var(--type-initials)!important;line-height:1.2;}
+#main .citation-year {font-size:var(--type-subheading)!important;line-height:1.3;}
+#main :is(label,button,.button,input,select,textarea,.citation-actions a,.org-jump a) {font-family:var(--font-swiss);font-size:var(--type-control)!important;line-height:1.4;}
+#main :is(input,select,textarea) {font-size:var(--type-body)!important;}
+#site-header.swiss-header .brand strong {font-size:var(--type-brand)!important;font-weight:700;line-height:1.15;}
+#site-header.swiss-header .brand small {font-size:var(--type-meta)!important;line-height:1.4;}
+#site-header.swiss-header :is(.header-utility-inner,.language-toggle button) {font-size:var(--type-caption)!important;}
+#site-header.swiss-header :is(.nav-link,.nav-group-toggle) {font-family:var(--font-swiss);font-size:var(--type-control)!important;line-height:1.4;}
+#site-header.swiss-header .nav-panel .nav-link {font-weight:400;}
+#site-footer.swiss-footer {font-size:var(--type-meta);line-height:1.55;}
+#site-footer.swiss-footer h2 {font-size:var(--type-body)!important;font-weight:700;line-height:1.3;}
+#site-footer.swiss-footer .footer-partners h2 {font-size:var(--type-subheading)!important;}
+#site-footer.swiss-footer .footer-brand strong {font-size:var(--type-subheading)!important;}
+#site-footer.swiss-footer :is(.footer-funding li span,.footer-bottom) {font-size:var(--type-caption)!important;}
+
+/* Preserve programme wordmarks and directory section hierarchy. */
+#main :is(.home-program-grid h3,.org-group-title) {font-size:var(--type-h2)!important;}

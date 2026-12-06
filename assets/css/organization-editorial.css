@@ -1,0 +1,47 @@
+/* Swiss v0.4. Organization content only; approved masthead untouched. */
+body[data-page="organization"] #main {background:#fff;color:#202020;font-family:var(--font-swiss);--ink:#202020;--muted:#555;--navy:#202020;--copper:#b43628;--line:#d8d8d8;--soft:#f2f1ee;--heading:var(--font-swiss);--shadow:none;--max:1320px}
+body[data-page="organization"] #main .section-inner {max-width:1320px;padding-left:32px;padding-right:32px}
+body[data-page="organization"] #main .page-hero {background:#fff;border-bottom:1px solid #d8d8d8}
+body[data-page="organization"] #main .page-hero .section-inner {padding-top:clamp(36px,5vw,70px);padding-bottom:clamp(32px,4vw,56px)}
+body[data-page="organization"] #main .eyebrow {color:#b43628;letter-spacing:.1em;font-weight:700;font-size:var(--type-caption)}
+body[data-page="organization"] #main h1 {font-size:var(--type-h1);letter-spacing:-.045em;line-height:1.08;font-weight:700}
+body[data-page="organization"] #main .lead {line-height:1.65;color:#555;max-width:75ch}
+body[data-page="organization"] #main .section {padding:clamp(32px,4vw,60px) 0}
+body[data-page="organization"] #main h2 {font-size:var(--type-h2);letter-spacing:-.025em;line-height:1.2;margin:0}
+body[data-page="organization"] #main .org-chart-heading {display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+body[data-page="organization"] #main .org-chart-heading a,.org-jump a {color:#b43628;font-weight:600;text-decoration:none;font-size:var(--type-control)}
+body[data-page="organization"] #main .organization-chart-figure {border:1px solid #d8d8d8;border-radius:0;box-shadow:none;margin:0;background:#fff;padding:clamp(12px,3vw,32px)}
+body[data-page="organization"] #main .organization-chart-figure img {width:100%;height:auto;max-width:900px;max-height:none;margin:auto;object-fit:contain}
+body[data-page="organization"] #main .organization-directory-section {border-top:1px solid #d8d8d8;background:#f2f1ee}
+body[data-page="organization"] #main .section-header {align-items:start;gap:24px}
+.org-jump {display:flex;flex-wrap:wrap;gap:8px 24px;padding:16px 0;border-top:1px solid #d8d8d8;border-bottom:1px solid #d8d8d8;margin-bottom:40px}
+.org-jump a:hover,.org-chart-heading a:hover {text-decoration:underline}
+.org-group {scroll-margin-top:260px;margin:0 0 48px}
+.org-group:last-child {margin-bottom:0}
+.org-group-title {font-size:var(--type-h2);font-weight:700;line-height:1.2;margin:0 0 22px;padding-left:13px;border-left:3px solid #b43628;letter-spacing:-.02em}
+body[data-page="organization"] #main .organization-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+body[data-page="organization"] #main .org-leadership {grid-template-columns:1fr}
+body[data-page="organization"] #main .org-governance {grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-page="organization"] #main .organization-card {background:transparent;border:0;border-top:2px solid #202020;border-radius:0;box-shadow:none;padding:20px 0 0;min-width:0;transform:none;gap:12px}
+body[data-page="organization"] #main .organization-card:hover {transform:none;box-shadow:none}
+body[data-page="organization"] #main .organization-card .tag {display:none}
+body[data-page="organization"] #main .organization-card h4 {font-size:var(--type-subheading);line-height:1.3;margin:0 0 4px;letter-spacing:-.015em;overflow-wrap:anywhere}
+body[data-page="organization"] #main .organization-card li {border-top:1px solid #d8d8d8;padding:10px 0;gap:3px;overflow-wrap:anywhere}
+body[data-page="organization"] #main .organization-card strong {font-weight:600;color:#202020}
+body[data-page="organization"] #main .organization-card span {color:#555;font-size:var(--type-meta)}
+body[data-page="organization"] #main .org-leadership ul {grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+body[data-page="organization"] #main a:focus-visible {outline:2px solid #b43628;outline-offset:4px}
+@media(max-width:760px){body[data-page="organization"] #main .section-inner{padding-left:20px;padding-right:20px}body[data-page="organization"] #main .section-header,body[data-page="organization"] #main .organization-grid,body[data-page="organization"] #main .org-leadership ul{grid-template-columns:1fr;gap:20px}.org-group{scroll-margin-top:155px}.org-group-title{font-size:var(--type-subheading)}.org-jump{gap:12px 18px}}
+
+/* v0.4.1: individual portrait slots, with neutral initials until headshots are supplied. */
+body[data-page="organization"] #main .organization-card li.org-person {display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:14px;padding:14px 0;min-height:104px}
+body[data-page="organization"] #main .org-portrait {width:76px;aspect-ratio:1;display:grid;place-items:center;position:relative;background:#e5e3df;border:1px solid #d8d8d8;color:#202020;font-size:var(--type-subheading);font-weight:600;letter-spacing:-.035em;overflow:hidden}
+body[data-page="organization"] #main .org-portrait img {width:100%;height:100%;object-fit:cover;object-position:center 30%;border-radius:0}
+body[data-page="organization"] #main .org-portrait-fallback {place-items:center;width:100%;height:100%;display:grid}
+body[data-page="organization"] #main .org-portrait [hidden] {display:none!important}
+body[data-page="organization"] #main .org-person-details {display:grid;gap:5px;min-width:0}
+body[data-page="organization"] #main .org-person-details strong {line-height:1.3}
+body[data-page="organization"] #main .org-leadership li.org-person {grid-template-columns:100px minmax(0,1fr);min-height:128px}
+body[data-page="organization"] #main .org-leadership .org-portrait {width:100px;font-size:var(--type-h2)}
+@media(max-width:1050px) and (min-width:761px){body[data-page="organization"] #main .org-leadership li.org-person{grid-template-columns:76px minmax(0,1fr)}body[data-page="organization"] #main .org-leadership .org-portrait{width:76px}}
+@media(max-width:760px){body[data-page="organization"] #main .org-leadership li.org-person{grid-template-columns:76px minmax(0,1fr);min-height:104px}body[data-page="organization"] #main .org-leadership .org-portrait{width:76px;font-size:var(--type-subheading)}}

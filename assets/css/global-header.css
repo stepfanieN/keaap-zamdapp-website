@@ -1,0 +1,63 @@
+/* Swiss v0.2: isolated shared masthead and navigation */
+.site-header.swiss-header{background:#fff;color:#202020;border-bottom:3px solid #b43628;backdrop-filter:none;font-family:var(--font-swiss);position:sticky;top:0;z-index:50}
+.swiss-header .header-utility{background:#f2f1ee;border-bottom:1px solid #deddd9}
+.swiss-header .header-utility-inner{max-width:1320px;margin:auto;padding:3px 32px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:var(--type-caption);color:#555}
+.swiss-header .language-toggle{display:flex;gap:2px;border:0;background:transparent;padding:0;border-radius:0;grid-column:auto}
+.swiss-header .language-toggle button{color:#202020;background:transparent;border-radius:0;min-width:38px;padding:6px;font-size:var(--type-caption)}
+.swiss-header .language-toggle button[aria-pressed=true]{background:#202020;color:#fff}
+.swiss-header .header-inner{display:grid;grid-template-columns:1fr;max-width:1320px;margin:auto;padding:18px 32px 0;gap:18px;position:relative}
+.swiss-header .brand{display:block;width:fit-content;color:#202020;text-decoration:none;min-width:0}
+.swiss-header .brand::before{content:"";display:block;width:32px;height:3px;background:#b43628;margin-bottom:8px}
+.swiss-header .brand strong{font-size:var(--type-h2);line-height:1.12;letter-spacing:-.045em;color:#202020;max-width:none;font-weight:700}
+.swiss-header .brand small{display:block;color:#555;font-size:var(--type-meta);line-height:1.4;margin-top:4px}
+.swiss-header .primary-nav{position:static;display:flex;flex-direction:row;align-items:stretch;justify-content:flex-start;gap:0;border:0;border-top:1px solid #d8d8d8;border-radius:0;padding:0;background:#fff;box-shadow:none;max-height:none;overflow:visible}
+.swiss-header .nav-link,.swiss-header .nav-group-toggle{font:600 var(--type-control)/1.3 var(--font-swiss);color:#202020;background:none;border:0;border-radius:0;text-decoration:none;padding:14px 15px;white-space:nowrap;display:flex;align-items:center;gap:8px;cursor:pointer;min-height:46px}
+.swiss-header .primary-nav>.nav-link:first-child{padding-left:0;padding-right:20px}
+.swiss-header .nav-link:hover,.swiss-header .nav-group-toggle:hover,.swiss-header .is-active{color:#b43628;background:none}
+.swiss-header .primary-nav>.nav-link.is-active,.swiss-header .nav-group-toggle.is-active{box-shadow:none;border:0}
+.swiss-header .nav-group{position:relative}
+.swiss-header .nav-chevron{height:7px;width:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-top:-4px}
+.swiss-header [aria-expanded=true] .nav-chevron{transform:rotate(225deg);margin-top:3px}
+.swiss-header .nav-panel{position:absolute;top:100%;left:0;min-width:230px;background:#fff;border:1px solid #d8d8d8;border-top:3px solid #b43628;padding:5px 0;z-index:2}
+.swiss-header .nav-panel[hidden]{display:none!important}
+.swiss-header .nav-panel .nav-link{white-space:normal;min-height:42px;padding:10px 16px;border:0;box-shadow:none}
+.swiss-header .nav-panel .nav-link:hover,.swiss-header .nav-panel .is-active{background:#f2f1ee;color:#b43628}
+.swiss-header .nav-toggle{display:none;border:1px solid #aaa;border-radius:0;background:white;color:#202020}
+.swiss-header .nav-toggle span:not(.sr-only){background:#202020}
+.swiss-header :focus-visible{outline:2px solid #b43628;outline-offset:3px}
+@media(max-width:850px){
+ .swiss-header .header-inner{grid-template-columns:minmax(0,1fr) auto;padding:15px 20px;gap:12px;align-items:center}
+ .swiss-header .header-utility-inner{padding:3px 20px}
+ .swiss-header .nav-toggle{display:block}
+ .swiss-header .primary-nav{display:none;grid-column:1/-1;flex-direction:column;max-height: min(60vh,520px);overflow:auto;align-items:stretch}
+ .swiss-header .primary-nav.is-open{display:flex}
+ .swiss-header .nav-group-toggle,.swiss-header .nav-link,.swiss-header .primary-nav>.nav-link:first-child{width:100%;padding:12px 10px;justify-content:space-between;border-bottom:1px solid #e5e5e5}
+ .swiss-header .nav-panel{position:static;border:0;border-left:2px solid #b43628;margin:0 0 6px 10px;background:#f7f7f6}
+ .swiss-header .nav-panel .nav-link{padding-left:14px;justify-content:flex-start}
+ .swiss-header .brand small{font-size:var(--type-caption)}
+}
+
+/* v0.2.1: active navigation marker, preserving the masthead separator */
+.swiss-header .primary-nav .nav-link.is-active,.swiss-header .primary-nav .nav-group-toggle.is-active{position:relative;box-shadow:none;border-bottom-color:transparent;color:#b43628}
+.swiss-header .primary-nav .nav-link.is-active::before,.swiss-header .primary-nav .nav-group-toggle.is-active::before{content:"";position:absolute;left:5px;top:50%;transform:translateY(-50%);width:3px;height:20px;background:#b43628;pointer-events:none}
+.swiss-header .primary-nav>.nav-link:first-child.is-active{padding-left:15px}
+@media(max-width:850px){.swiss-header .primary-nav .nav-link.is-active,.swiss-header .primary-nav .nav-group-toggle.is-active{padding-left:16px}}
+
+/* v0.2.2: full-width, in-flow disclosure panels */
+.swiss-header .nav-group-toggle[aria-expanded=true]{color:#b43628}
+.swiss-header .nav-panel:not([hidden]){display:block;background:#f2f1ee;border:0;border-radius:0;box-shadow:none;padding:12px 14px;margin:0 0 14px;min-width:0;}
+.swiss-header .nav-panel:not([hidden])::before{content:"";display:block;height:2px;background:#b43628;margin:0 0 4px}
+.swiss-header .nav-panel .nav-link{display:flex;justify-content:space-between;align-items:center;min-height:42px;padding:10px 0;gap:14px;font-weight:400;}
+.swiss-header .nav-panel .nav-link::after{content:"\2197";color:#b43628;font-size:var(--type-meta);flex:none;}
+.swiss-header .nav-panel .nav-link:hover,.swiss-header .nav-panel .nav-link:focus-visible{background:#e8e7e4;color:#b43628}
+.swiss-header .primary-nav .nav-panel .nav-link.is-active{padding-left:12px}
+.swiss-header .primary-nav .nav-panel .nav-link.is-active::before{left:0}
+@media(min-width:851px){
+ .swiss-header .primary-nav{flex-wrap:wrap;align-content:flex-start;}
+ .swiss-header .nav-group{display:contents;}
+ .swiss-header .nav-panel:not([hidden]){position:static;order:1;flex:0 0 100%;width:100%;}
+}
+@media(max-width:850px){
+ .swiss-header .nav-panel:not([hidden]){position:static;margin:0 0 8px;padding:10px 12px;}
+ .swiss-header .nav-panel .nav-link{justify-content:space-between;}
+}
