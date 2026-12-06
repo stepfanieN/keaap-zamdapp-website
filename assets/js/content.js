@@ -1602,3 +1602,17 @@ SITE_DATA.fellowDirectory = [
     "publicationRecords": []
   }
 ];
+
+// Reuse the approved investigator profile for AMTRIP membership.
+{
+  const p = INVESTIGATOR_PROFILES["stepfanie-siyumbwa"];
+  SITE_DATA.fellowDirectory.push({
+    name: p.displayName, program: "AMTRIP", country: p.country,
+    affiliation: p.affiliation, status: "", cohort: "", orcid: p.orcid,
+    image: p.image, approved: true, photoApproved: true,
+    qualifications: p.qualifications, interests: p.interests.join("; "),
+    bio: p.biography, publicationRecords: p.publications.map(r => ({...r,
+      journal: [r.journal, r.volume, r.issue ? "Issue " + r.issue : "", r.pages, r.type === "Journal article" ? "" : r.type].filter(Boolean).join("; ")
+    }))
+  });
+}
