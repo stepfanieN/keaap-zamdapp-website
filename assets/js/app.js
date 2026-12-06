@@ -238,8 +238,8 @@
           </div>
         </div>
         <figure class="home-hero-photo">
-          <img width="1881" height="1084" fetchpriority="high" src="${esc(pageCopy("about").heroImage.src)}" alt="${esc(pageCopy("about").heroImage.alt)}">
-          <figcaption>${esc(pageCopy("about").heroImage.caption)}</figcaption>
+          <img width="949" height="556" fetchpriority="high" src="assets/img/consortium-research-hero.webp" alt="${esc(lang === "sw" ? "Mchoro wa dunia, vifaa vya maabara na riboni zenye rangi za Zambia, Tanzania na Marekani" : "Illustrated globe, laboratory equipment and ribbons in the national colours of Zambia, Tanzania and the United States")}">
+          <figcaption>${esc(lang === "sw" ? "Ushirikiano wa mabara katika utafiti wa saratani zinazohusiana na VVU na mafunzo." : "A transcontinental partnership for HIV-associated cancer research and training.")}</figcaption>
         </figure>
       </section>
       <section class="section section-compact home-mission">
