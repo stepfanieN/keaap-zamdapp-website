@@ -62,6 +62,21 @@ async function main() {
             if (state.focus !== lang) record(errors,phase,'language control loses keyboard focus');
             if (state.csp || state.form || state.embed) record(errors,phase,'CSP violation or active submission/embed');
             if ((await context.cookies()).length) record(errors,phase,'unexpected site cookie');
+            if (await page.locator('main .project-card > p').count()) record(errors,phase,'repeated project summary on listing card');
+            if (file.startsWith('project-')) {
+              if (await page.locator('main .project-organization').count() !== 1 ||
+                  !(await page.locator('main .project-org-people > li').count()))
+                record(errors,phase,'missing or duplicate project organization chart');
+              if (await page.locator('main .project-detail-main > p').count() !== 1)
+                record(errors,phase,'missing or duplicate project overview');
+            }
+            if (file === 'projects.html' && lang === 'en') {
+              const search = page.locator('#project-search');
+              await search.fill('metabolomics');
+              if (!await page.locator('#keaap-kshv-immune').isVisible())
+                record(errors,phase,'project search no longer matches scientific description');
+              await search.fill('');
+            }
             if (file === 'index.html') {
               // Exercise the interactive network and main navigation by keyboard only.
               const site = page.locator('[data-country-node="Tanzania"]');

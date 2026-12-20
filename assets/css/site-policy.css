@@ -153,3 +153,9 @@ body,#main,body[data-page] #main{background:#fff;--heading:var(--discovery-serif
  #main .cs-community-feature .cs-community-link {min-height:0;}
  #main .cs-hero-copy h1.discovery-title {font-size:clamp(2rem,7.7vw,2.75rem)!important;}
 }
+
+/* v0.15.1 editorial cleanup: compact documented group-level project charts. */
+#main .project-org-group { display:flex; flex-direction:column; gap:12px; align-items:flex-start; min-width:0; max-width:440px; width:100%; justify-self:center; background:#fff; border-top:2px solid var(--blue); padding:20px; overflow-wrap:anywhere; }
+#main .project-org-group strong { font-family:var(--font-swiss); font-size:var(--type-body); color:var(--ink); }
+#main .project-org-group a { color:var(--blue-dark); font-family:var(--font-swiss); min-height:44px; display:inline-flex; align-items:center; gap:8px; }
+#main .project-card-footer {margin-top:auto;}
