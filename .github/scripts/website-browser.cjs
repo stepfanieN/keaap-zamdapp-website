@@ -82,6 +82,15 @@ async function main() {
               await search.fill('');
             }
             if (file === 'index.html') {
+              const editorial = await page.evaluate(() => {
+                const cards=[...document.querySelectorAll('.cs-publication-grid .cs-publication')];
+                const metrics=[...document.querySelectorAll('.cs-metric-grid .cs-metric')];
+                return {cards:cards.length,metrics:metrics.length,
+                  feature:getComputedStyle(cards[0]).backgroundImage.includes('publication-feature.webp'),
+                  overflow:[...cards,...metrics].some(n=>n.scrollWidth>n.clientWidth+2)};
+              });
+              if(editorial.cards!==2 || editorial.metrics!==4 || !editorial.feature || editorial.overflow)
+                record(errors,phase,'homepage editorial publications or metric layout regression');
               // All three countries stay compact and keyboard/touch accessible.
               const countryNav = await page.locator('#research-network .cs-node').evaluateAll(nodes => ({
                 targets: nodes.length,
