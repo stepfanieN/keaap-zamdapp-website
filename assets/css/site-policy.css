@@ -39,3 +39,5 @@
 #main .button-secondary:hover { color: #202020; background: #f2f1ee; }
 #main .orcid-symbol:not(.pending) { color: #202020; }
 #main .cs-hero .eyebrow, #main .cta-band .eyebrow { color: #ffd3c9; }
+/* Organization cards apply a more-specific color to every span. */
+body[data-page="organization"] #main .organization-card .orcid-symbol:not(.pending) { color: #202020; }

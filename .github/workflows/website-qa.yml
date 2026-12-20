@@ -80,6 +80,7 @@ jobs:
                   for key in ("Strict-Transport-Security","Content-Security-Policy","X-Content-Type-Options","X-Frame-Options","Referrer-Policy","Permissions-Policy","Access-Control-Allow-Origin"):
                       print("Live response header:",key,"present" if key in response.headers else "absent")
                   print("Live CORS wildcard:",response.headers.get("Access-Control-Allow-Origin")=="*")
+                  print("Live Set-Cookie header present:", "Set-Cookie" in response.headers)
           except Exception:
               print("Live header inspection unavailable in runner; verify at deployed host.")
           PYCODE
@@ -103,11 +104,17 @@ jobs:
           persist-credentials: false
       - name: Install pinned test packages
         run: |
-          npm install --prefix "$RUNNER_TEMP/website-qa" --ignore-scripts --save-exact --no-fund --no-audit playwright@1.66.0 axe-core@4.14.1
+          npm install --prefix "$RUNNER_TEMP/website-qa" --ignore-scripts --save-exact --no-fund --no-audit playwright@1.66.1 axe-core@4.14.1
           npm audit --prefix "$RUNNER_TEMP/website-qa" --audit-level=high --json > "$RUNNER_TEMP/website-dependency-audit.json" || {
             echo "Dependency audit failed or reported high/critical vulnerabilities; review privately."
             exit 1
           }
+          python3 - "$RUNNER_TEMP/website-dependency-audit.json" <<'PYCODE'
+          import json, sys
+          result = json.load(open(sys.argv[1]))
+          counts = result["metadata"]["vulnerabilities"]
+          print("Test dependency vulnerability counts:", {level: counts.get(level,0) for level in ("info","low","moderate","high","critical")})
+          PYCODE
           "$RUNNER_TEMP/website-qa/node_modules/.bin/playwright" install --with-deps chromium
       - name: Test local website in English and Kiswahili
         run: |
