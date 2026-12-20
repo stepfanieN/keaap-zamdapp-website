@@ -1,0 +1,14 @@
+/* v0.14: maintain the established Connected Science typography and palette. */
+#site-footer.swiss-footer .footer-policy-nav{border-top:1px solid #555;padding-block:18px}
+#site-footer.swiss-footer .footer-policy-nav ul{display:flex;flex-wrap:wrap;gap:8px 24px}
+#site-footer.swiss-footer .footer-policy-nav li{margin:0;min-width:0}
+#site-footer.swiss-footer .footer-policy-nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:4px}
+#main .policy-section .section-inner{max-width:940px}
+#main .policy-copy section+section{margin-top:2rem;padding-top:1.5rem;border-top:1px solid #dedede}
+#main .policy-copy section h2{margin:0 0 .75rem}
+#main .policy-copy p{margin:.5rem 0 0;max-width:76ch}
+#main .policy-copy a,#main .contact-privacy-notice a{text-decoration:underline;text-underline-offset:3px}
+#main .contact-privacy-notice{border-left:3px solid #b43628;padding:12px 16px;background:#f6f4f2;line-height:1.55;margin:0 0 8px}
+#main .contact-privacy-notice p{margin:0}
+#main .contact-form [hidden]{display:none!important}
+@media(max-width:550px){#site-footer.swiss-footer .footer-policy-nav ul{display:grid;grid-template-columns:1fr;gap:12px}}

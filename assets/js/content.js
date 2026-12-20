@@ -171,11 +171,6 @@ const SITE_DATA = {
       { title: "Institutional collaboration", text: "TAMTRP strengthens collaboration among ORCI, MUHAS, LSU Health New Orleans, and other local and international partners." },
       { title: "Research infrastructure", text: "The program supports infrastructure for diagnostics, data systems, biobanking, genomics, epidemiology, and translational cancer research." }
     ],
-    teamImage: {
-      src: "assets/img/tamtrp-orci-team.jpg",
-      alt: "TAMTRP and ORCI team members at Ocean Road Cancer Institute",
-      caption: "TAMTRP and ORCI team members"
-    },
     publications: "TAMTRP-related publications and trainee outputs are maintained in the consortium publication database."
   },
   projects: [
@@ -520,12 +515,6 @@ const SITE_DATA = {
       }
     ]
   },
-  fellows: [
-    { name: "Fellow Name Placeholder", country: "Zambia", program: "AMTRIP", period: "2026-present", area: "Pathology, diagnostics, and HIV-associated cancer research", bio: "Short public bio placeholder for team review.", output: "Publication or project output placeholder", role: "Current role placeholder" },
-    { name: "Fellow Name Placeholder", country: "Tanzania", program: "TRMTRIP/TAMTRP", period: "2026-present", area: "Oncology, epidemiology, and implementation science", bio: "Short public bio placeholder for team review.", output: "Conference abstract placeholder", role: "Current role placeholder" },
-    { name: "Student Trainee Placeholder", country: "Zambia", program: "ZAMDAPP", period: "2025-present", area: "Student-led research and data quality", bio: "Short public bio placeholder for team review.", output: "Student project placeholder", role: "Training role placeholder" },
-    { name: "Alumni Placeholder", country: "Zambia", program: "AMTRIP", period: "2024-2025", area: "Clinical outcomes and mentorship", bio: "Alumni public bio placeholder.", output: "Selected output placeholder", role: "Approved current role placeholder" }
-  ],
   teamGovernance: {
     institutions: [
       "Ocean Road Cancer Institute (ORCI), Tanzania",
@@ -676,7 +665,7 @@ const SITE_I18N = {
     langName: "English",
     altLangName: "Kiswahili",
     reviewNote: "",
-    siteTitle: "KEAAP-ZAMDAPP HIV-Associated Cancer Research Consortium",
+    siteTitle: "HIV-Associated Cancer Research Consortium",
     shortTitle: "HIV Cancer Research Consortium",
     tagline: "A collaborative research and training platform strengthening HIV-associated cancer research, pathology, diagnostics, biostatistics, and training capacity across Zambia, Tanzania, and U.S. partner institutions.",
     nav: [
@@ -710,7 +699,6 @@ const SITE_I18N = {
       topic: "Topic",
       clear: "Clear filters",
       noResults: "No records match the current filters.",
-      placeholder: "Item",
       profileAlt: "Profile image",
       siteAlt: "Research site image",
       exportCitation: "Export citation",
@@ -739,7 +727,7 @@ const SITE_I18N = {
       coreFunctions: "Core functions",
       subsections: "Subsections",
       publicContact: "Contact details",
-      publicContactText: "Please use the inquiry form for collaboration, training, publication, and program-related questions.",
+      publicContactText: "Online enquiries are temporarily unavailable.",
       biobankResearch: "Biobank / tissue research",
       searchProjects: "Search projects",
       projectFilters: "Explore the portfolio",
@@ -776,7 +764,7 @@ const SITE_I18N = {
         trainingText: "The consortium supports fellows, students, clinicians, scientists, and data teams through mentorship, research methods training, laboratory and pathology capacity strengthening, data management support, and collaborative research projects.",
         publicationsTitle: "Latest publications",
         contactTitle: "Collaborate with the consortium",
-        contactText: "Inquiries about research collaboration, training, publications, and institutional partnerships can be directed through the contact page.",
+        contactText: "The contact page provides information on the availability of online enquiries.",
         contactPrimary: ["Contact Us", "contact.html"],
         contactSecondary: ["View Sites", "sites.html"]
       },
@@ -811,17 +799,18 @@ const SITE_I18N = {
           { src: "assets/img/kaposi-sarcoma-clinic-zambia.webp", alt: "Kaposi Sarcoma Clinic, Pathology, Biorepository and Laboratory at University Teaching Hospitals in Zambia", caption: "Kaposi Sarcoma Clinic, Zambia — home to KEAAP Project 3, the pathology laboratory and biospecimen storage." }
         ],
         countryLabel: "Consortium countries",
-        heroImage: { src: "assets/img/tamtrp-orci-team.jpg", alt: "TAMTRP and ORCI team members at Ocean Road Cancer Institute", caption: "TAMTRP and ORCI training community" },
+        heroImage: { src: "assets/img/consortium-research-hero.png", alt: "Illustrated globe and laboratory equipment representing international research collaboration", caption: "International research collaboration", fit: "illustration" },
         spotlightPrompt: "Highlight for more",
         spotlightInstruction: "Choose a partnership story",
         spotlights: [
           {
             label: "Full Consortium",
-            title: "Full consortium story",
-            text: "Placeholder for an approved full-consortium story connecting Zambia, Tanzania, and United States partners through HIV-associated cancer research, training, pathology, data systems, and institutional collaboration.",
-            src: "assets/img/tamtrp-orci-team.jpg",
-            alt: "TAMTRP and ORCI team members at Ocean Road Cancer Institute",
-            caption: "Full consortium story placeholder"
+            title: "One consortium, shared expertise",
+            text: "Collaborating institutions connect clinical and laboratory research, pathology, diagnostics, data systems and mentorship to strengthen locally led HIV-associated cancer research.",
+            src: "assets/img/consortium-research-hero.png",
+            alt: "Illustrated globe and laboratory equipment representing international research collaboration",
+            caption: "International research collaboration",
+            fit: "illustration"
           },
           {
             label: "Zambia",
@@ -927,7 +916,6 @@ const SITE_I18N = {
       topic: "Mada",
       clear: "Futa vichujio",
       noResults: "Hakuna rekodi zinazolingana na vichujio hivi.",
-      placeholder: "Kipengee",
       profileAlt: "Picha ya wasifu",
       siteAlt: "Picha ya eneo la utafiti",
       exportCitation: "Hamisha nukuu",
@@ -956,7 +944,7 @@ const SITE_I18N = {
       coreFunctions: "Majukumu ya kitengo",
       subsections: "Sehemu ndogo",
       publicContact: "Maelezo ya mawasiliano",
-      publicContactText: "Tafadhali tumia fomu ya maulizo kwa maswali kuhusu ushirikiano, mafunzo, machapisho, na programu.",
+      publicContactText: "Huduma ya mawasiliano mtandaoni haipatikani kwa sasa.",
       biobankResearch: "Biobank / utafiti wa tishu",
       searchProjects: "Tafuta miradi",
       projectFilters: "Chunguza orodha ya miradi",
@@ -1028,17 +1016,18 @@ const SITE_I18N = {
           { src: "assets/img/kaposi-sarcoma-clinic-zambia.webp", alt: "Kliniki ya Kaposi Sarcoma, patholojia, biorepository, na maabara katika University Teaching Hospitals Zambia", caption: "Kaposi Sarcoma Clinic, Zambia — home to KEAAP Project 3, the pathology laboratory and biospecimen storage." }
         ],
         countryLabel: "Nchi za muungano",
-        heroImage: { src: "assets/img/tamtrp-orci-team.jpg", alt: "Wanachama wa timu ya TAMTRP na ORCI katika Ocean Road Cancer Institute", caption: "Jamii ya mafunzo ya TAMTRP na ORCI" },
+        heroImage: { src: "assets/img/consortium-research-hero.png", alt: "Mchoro wa dunia na vifaa vya maabara unaowakilisha ushirikiano wa kimataifa wa utafiti", caption: "Ushirikiano wa kimataifa wa utafiti", fit: "illustration" },
         spotlightPrompt: "Chagua ili kuona zaidi",
         spotlightInstruction: "Chagua simulizi ya ushirikiano",
         spotlights: [
           {
             label: "Muungano Mzima",
-            title: "Simulizi ya muungano mzima",
-            text: "Nafasi ya kuweka simulizi iliyoidhinishwa ya muungano mzima inayounganisha washirika wa Zambia, Tanzania, na Marekani kupitia utafiti wa saratani zinazohusiana na VVU, mafunzo, patholojia, mifumo ya data, na ushirikiano wa taasisi.",
-            src: "assets/img/tamtrp-orci-team.jpg",
-            alt: "Wanachama wa timu ya TAMTRP na ORCI katika Ocean Road Cancer Institute",
-            caption: "Nafasi ya simulizi ya muungano mzima"
+            title: "Muungano mmoja, utaalamu wa pamoja",
+            text: "Taasisi washirika huunganisha utafiti wa kliniki na maabara, patholojia, uchunguzi, mifumo ya data na ushauri ili kuimarisha utafiti wa saratani zinazohusiana na VVU unaoongozwa na watafiti wa ndani.",
+            src: "assets/img/consortium-research-hero.png",
+            alt: "Mchoro wa dunia na vifaa vya maabara unaowakilisha ushirikiano wa kimataifa wa utafiti",
+            caption: "Ushirikiano wa kimataifa wa utafiti",
+            fit: "illustration"
           },
           {
             label: "Zambia",
@@ -1097,7 +1086,7 @@ const SITE_I18N = {
       organization: { eyebrow: "Muundo", title: "Muundo wa Muungano", intro: "Muundo wa muungano unaunganisha wachunguzi wakuu, timu za miradi, uongozi wa vitengo, kamati ya uongozi, na jopo la ushauri wa nje.", directoryTitle: "Orodha ya Muundo", directoryIntro: "Orodha ya vikundi vya uongozi, ushauri, vitengo, na miradi vinavyoonyeshwa katika chati ya muundo." },
       publications: { eyebrow: "Machapisho", title: "Hifadhidata ya machapisho", intro: "Tafuta na chuja matokeo ya kisayansi kwa programu, mwaka, mada, na nchi. Nukuu zinajumuisha maelezo ya DOI, PMID, na PMCID." },
       news: { eyebrow: "Habari", title: "Habari na Taarifa", intro: "Taarifa kuhusu warsha za mafunzo, mafanikio ya watafiti, machapisho, mawasilisho ya mikutano, ushirikiano mpya, na hatua za programu." },
-      contact: { eyebrow: "Mawasiliano", title: "Wasiliana na muungano", intro: "Kwa maswali kuhusu ushirikiano, mafunzo, machapisho, au programu, tafadhali wasiliana na timu ya muungano kupitia fomu hapa chini.", formTitle: "Swali kuhusu programu", consent: "Ninakubali kuwasiliana nami kuhusu swali hili.", success: "Asante. Timu ya muungano itapitia swali lako." },
+      contact: { eyebrow: "Mawasiliano", title: "Wasiliana na muungano", intro: "Huduma ya mawasiliano mtandaoni haipatikani kwa sasa.", formTitle: "Swali kuhusu programu", consent: "Ninakubali kuwasiliana nami kuhusu swali hili.", success: "Asante. Timu ya muungano itapitia swali lako." },
       "data-core": { eyebrow: "Kitengo", title: "Kitengo cha Usimamizi wa Data na Biostatistiki", intro: "Kitengo hiki kinaunga mkono utafiti wa ubora kupitia ujenzi wa hifadhidata, mifumo ya REDCap, udhibiti wa ubora wa data, uchambuzi wa takwimu, ripoti zinazoweza kurudiwa, ufuatiliaji wa utafiti, na msaada wa machapisho na ruzuku.", note: "Kitengo hiki kinaunga mkono mtiririko wa tafiti, ulinganishaji wa data, mipango ya uchambuzi, na ripoti katika programu za muungano." },
       pathology: { eyebrow: "Patholojia / POT", title: "Patholojia na Utafiti wa Uchunguzi", intro: "Sehemu ya patholojia inaunga mkono kuimarisha uchunguzi na utafiti wa saratani zinazohusiana na VVU na maambukizi, ikijumuisha mapitio ya patholojia, utafiti wa tishu, uainishaji wa uchunguzi, na utafiti wa translational.", biobankTitle: "Uwezo wa Biobank na Utafiti wa Tishu", biobankText: "Muungano unaimarisha mifumo ya kimaadili na yenye ubora ya utafiti wa tishu inayosaidia patholojia, uchunguzi, viral oncology, na utafiti wa saratani." }
     },
@@ -1140,10 +1129,32 @@ const INVESTIGATOR_PROFILES = {
   },
   "irwin-kabinje": {
     "name": "Irwin Kabinje",
-    "affiliation": "Zambia Administrative Core",
+    "displayName": "Irwin Kabinje Mawani",
+    "affiliation": "University Teaching Hospitals / Cancer Diseases Hospital (UTH/CDH)",
     "country": "Zambia",
-    "orcid": "",
-    "image": ""
+    "orcid": "0009-0007-5563-0981",
+    "image": "assets/img/irwin-kabinje-mawani.webp",
+    "professionalTitle": "Study Coordinator, KEAAP Program",
+    "qualifications": "BSc in Public Health, University of Lusaka (2020)",
+    "biography": "Irwin Kabinje Mawani is a public health professional and Study Coordinator for the KEAAP Program at UTH/CDH in Zambia, a role he has held since October 2023. He coordinates multi-country research studies, supervises data collection and reporting, supports ethical clearance processes, manages study logistics and budgets, and trains research staff. His previous experience includes health promotion, community health programmes, disease prevention, COVID-19 surveillance and outbreak response. He has training in Good Clinical Practice, human subjects protection, monitoring and evaluation, and biostatistics.",
+    "interests": [
+      "Research coordination and study implementation",
+      "Monitoring and evaluation",
+      "Public health data analysis (SPSS, Stata and SmartCare)",
+      "Research ethics and regulatory compliance",
+      "Health promotion and disease prevention",
+      "Stakeholder engagement and community mobilisation"
+    ],
+    "publications": [
+      {
+        "authors": "Mawani, I.K. et al.",
+        "title": "Assessment of Non-Communicable Diseases Awareness Among Pupils with Hearing Impairment at Munali High School in Lusaka, Zambia",
+        "journal": "",
+        "year": "",
+        "type": "Research output listed in CV (bibliographic details unverified)",
+        "url": "https://www.researchgate.net/publication/341741491_Assessment_of_Non_Communicable_Diseases_Awareness_Among_Pupils_with_hearing_impairment_at_Munali_High_School_in_Lusaka_Zambia"
+      }
+    ]
   },
   "augusto-ochoa": {
     "name": "Augusto Ochoa",
@@ -1598,7 +1609,7 @@ SITE_DATA.fellowDirectory = [
     "image": "assets/img/simon-zulu.jpg",
     "approved": true,
     "photoApproved": true,
-    "bio": "Profile information pending.",
+    "bio": "",
     "publicationRecords": []
   }
 ];
@@ -1616,3 +1627,253 @@ SITE_DATA.fellowDirectory = [
     }))
   });
 }
+
+// Public website policy text. Institutional approval required before launch.
+const SITE_POLICIES = {
+  "privacy": {
+    "en": {
+      "title": "Privacy Policy",
+      "intro": "How this website handles personal information and how to contact us about privacy.",
+      "sections": [
+        [
+          "Scope",
+          "This notice concerns the public consortium website. It does not govern clinical care, research participant records, REDCap systems, biobanks or individual research studies. Those activities have their own arrangements and approvals."
+        ],
+        [
+          "Information submitted through this site",
+          "The online enquiry form is temporarily disabled. This website does not currently collect enquiry information through a form. Do not send HIV status, patient identifiers, medical records, research datasets, specimens or other confidential information through public website channels."
+        ],
+        [
+          "Services and transfers",
+          "The site is hosted on GitHub Pages; GitHub may process technical request information such as IP addresses and browser details, including outside your country. Its privacy notice provides further details. The website itself does not operate a patient database."
+        ],
+        [
+          "Preferences and analytics",
+          "The site saves an English or Kiswahili language preference using browser local storage. The website does not load its own advertising or analytics scripts. Fonts are served with the site. External websites have their own privacy practices. You can clear your language preference in your browser settings."
+        ],
+        [
+          "Access, retention and requests",
+          "For information about earlier enquiries, access, retention, corrections or privacy concerns, use the relevant institution’s approved privacy process. Do not disclose confidential health or research information in an initial enquiry."
+        ],
+        [
+          "Contact",
+          "The website contact page indicates whether online enquiries are available. For a privacy concern, use the relevant institution’s approved privacy process."
+        ]
+      ]
+    },
+    "sw": {
+      "title": "Sera ya faragha",
+      "intro": "Jinsi tovuti hii inavyoshughulikia taarifa binafsi na namna ya kuwasiliana nasi kuhusu faragha.",
+      "sections": [
+        [
+          "Wigo",
+          "Taarifa hii inahusu tovuti ya umma ya muungano. Haihusu huduma za kliniki, kumbukumbu za washiriki wa utafiti, mifumo ya REDCap, hifadhi za sampuli au tafiti binafsi. Shughuli hizo zina taratibu na idhini zake."
+        ],
+        [
+          "Taarifa zinazotumwa kupitia tovuti hii",
+          "Fomu ya mawasiliano mtandaoni imezimwa kwa muda. Kwa sasa tovuti hii haikusanyi taarifa za maswali kupitia fomu. Usitume hali ya VVU, taarifa zinazomtambulisha mgonjwa, rekodi za matibabu, seti za data za utafiti, sampuli au taarifa nyingine za siri kupitia njia za mawasiliano za umma za tovuti."
+        ],
+        [
+          "Huduma na uhamishaji wa taarifa",
+          "Tovuti inahifadhiwa kwenye GitHub Pages; GitHub inaweza kuchakata taarifa za kiufundi kama anwani za IP na maelezo ya kivinjari, ikiwemo nje ya nchi yako. Sera yake ya faragha ina maelezo zaidi. Tovuti yenyewe haina kanzidata ya wagonjwa."
+        ],
+        [
+          "Mapendeleo na takwimu za matumizi",
+          "Tovuti huhifadhi chaguo la Kiingereza au Kiswahili kwenye hifadhi ya ndani ya kivinjari. Tovuti haipakii misimbo ya matangazo au ufuatiliaji wa takwimu. Fonti hutolewa pamoja na tovuti. Tovuti za nje zina taratibu zao za faragha. Unaweza kufuta chaguo la lugha katika mipangilio ya kivinjari."
+        ],
+        [
+          "Ufikiaji, uhifadhi na maombi",
+          "Kwa taarifa kuhusu maswali ya awali, ufikiaji, uhifadhi, marekebisho au wasiwasi kuhusu faragha, tumia utaratibu ulioidhinishwa wa faragha wa taasisi husika. Usitoe taarifa za siri za afya au utafiti katika ombi la kwanza."
+        ],
+        [
+          "Mawasiliano",
+          "Ukurasa wa mawasiliano unaonyesha kama huduma ya maswali mtandaoni inapatikana. Kwa wasiwasi kuhusu faragha, tumia utaratibu ulioidhinishwa wa faragha wa taasisi husika."
+        ]
+      ]
+    }
+  },
+  "terms": {
+    "en": {
+      "title": "Terms of Use",
+      "intro": "Responsible use of the consortium's public research information.",
+      "sections": [
+        [
+          "Public information",
+          "The site presents research, training, institutional and publication information for general informational purposes. Information may change as projects and collaborations develop. Verify important details using the linked primary sources or through the relevant institution."
+        ],
+        [
+          "Acceptable use",
+          "Use the site lawfully. Do not attempt to disrupt the service, impersonate a consortium representative, gain unauthorized access, submit harmful or unsolicited material, or collect personal information for harassment or misuse."
+        ],
+        [
+          "Research access",
+          "The descriptions of studies, data cores and biobanks do not constitute permission to access data, samples or research participants. Access is subject to applicable ethical, regulatory and institutional approval and appropriate agreements."
+        ],
+        [
+          "External links and content",
+          "Links to journals, institutions and services are provided as references. Their content, access rules and privacy practices are determined by those providers."
+        ],
+        [
+          "Reuse and questions",
+          "See Copyright and Permissions for information about reuse. For corrections and suspected security issues, use the relevant institution’s approved contact process; do not send credentials or confidential material."
+        ]
+      ]
+    },
+    "sw": {
+      "title": "Masharti ya matumizi",
+      "intro": "Matumizi ya kuwajibika ya taarifa za umma za utafiti za muungano.",
+      "sections": [
+        [
+          "Taarifa za umma",
+          "Tovuti inatoa taarifa za utafiti, mafunzo, taasisi na machapisho kwa madhumuni ya taarifa za jumla. Taarifa zinaweza kubadilika kadri miradi na ushirikiano unavyoendelea. Hakiki taarifa muhimu kwa kutumia vyanzo vya msingi au taasisi husika."
+        ],
+        [
+          "Matumizi yanayokubalika",
+          "Tumia tovuti kwa mujibu wa sheria. Usijaribu kuvuruga huduma, kujifanya mwakilishi wa muungano, kupata ufikiaji usioidhinishwa, kutuma maudhui hatarishi au yasiyoombwa, au kukusanya taarifa binafsi kwa unyanyasaji au matumizi mabaya."
+        ],
+        [
+          "Ufikiaji wa utafiti",
+          "Maelezo ya tafiti, vitengo vya data na hifadhi za sampuli hayatoi ruhusa ya kupata data, sampuli au washiriki wa utafiti. Ufikiaji unategemea idhini za kimaadili, kisheria na kitaasisi pamoja na makubaliano husika."
+        ],
+        [
+          "Viungo vya nje na maudhui",
+          "Viungo vya majarida, taasisi na huduma vinatolewa kama marejeleo. Maudhui, masharti ya ufikiaji na taratibu za faragha huamuliwa na watoa huduma hao."
+        ],
+        [
+          "Matumizi tena na maswali",
+          "Tazama Hakimiliki na ruhusa kwa maelezo ya matumizi tena. Kwa marekebisho na matatizo yanayoshukiwa ya usalama, tumia njia iliyoidhinishwa ya mawasiliano ya taasisi husika; usitume taarifa za kuingia kwenye mifumo au nyenzo za siri."
+        ]
+      ]
+    }
+  },
+  "research-disclaimer": {
+    "en": {
+      "title": "Research and Medical Disclaimer",
+      "intro": "Distinguishing scientific information from individual medical advice.",
+      "sections": [
+        [
+          "Research information",
+          "The material on this website describes scientific research and training relating to HIV-associated cancers. It is intended to inform readers about the consortium and its work. It is not a clinical guideline or a substitute for an individualized assessment."
+        ],
+        [
+          "Medical care",
+          "This site do not provide diagnosis, treatment, emergency assistance or patient referrals. Discuss health concerns and treatment decisions with qualified healthcare professionals. For an emergency, seek local emergency medical care."
+        ],
+        [
+          "Research participation and evidence",
+          "Information about research projects does not establish eligibility for a study, promise clinical benefit or imply that a treatment is approved or effective. Scientific findings should be interpreted in the context of study design, evidence and limitations."
+        ],
+        [
+          "Data and specimens",
+          "Use the appropriate institutional process for any request involving research data, biological samples or participant information. Never send these materials through public website channels."
+        ]
+      ]
+    },
+    "sw": {
+      "title": "Kanusho la utafiti na matibabu",
+      "intro": "Kutofautisha taarifa za kisayansi na ushauri wa matibabu kwa mtu binafsi.",
+      "sections": [
+        [
+          "Taarifa za utafiti",
+          "Maudhui ya tovuti hii yanaeleza utafiti wa kisayansi na mafunzo kuhusu saratani zinazohusiana na VVU. Lengo ni kuwafahamisha wasomaji kuhusu muungano na kazi zake. Si mwongozo wa kliniki wala mbadala wa tathmini ya mtu binafsi."
+        ],
+        [
+          "Huduma za matibabu",
+          "Tovuti hii haitoi uchunguzi wa ugonjwa, matibabu, msaada wa dharura au rufaa za wagonjwa. Jadili masuala ya afya na maamuzi ya matibabu na wataalamu wa afya wenye sifa. Katika dharura, tafuta huduma za matibabu za dharura katika eneo lako."
+        ],
+        [
+          "Ushiriki wa utafiti na ushahidi",
+          "Taarifa kuhusu miradi ya utafiti hazithibitishi ustahiki wa kushiriki, haziahidi manufaa ya kliniki wala kuashiria kuwa matibabu yameidhinishwa au yana ufanisi. Matokeo ya kisayansi yanapaswa kufasiriwa kwa kuzingatia muundo wa utafiti, ushahidi na mapungufu."
+        ],
+        [
+          "Data na sampuli",
+          "Tumia utaratibu wa taasisi husika kwa ombi lolote linalohusu data za utafiti, sampuli za kibaolojia au taarifa za washiriki. Usitume nyenzo hizi kupitia njia za mawasiliano za umma za tovuti."
+        ]
+      ]
+    }
+  },
+  "accessibility": {
+    "en": {
+      "title": "Accessibility Statement",
+      "intro": "Our aim is to make consortium information available to as many people as possible.",
+      "sections": [
+        [
+          "Our approach",
+          "The website is designed with responsive layouts, labeled controls, text alternatives for informative images, keyboard access and English and Kiswahili content. Primary page content is also available without JavaScript."
+        ],
+        [
+          "Accessibility target",
+          "We aim to meet WCAG 2.2 Level AA. This is a target, not a certification or claim of complete conformance. Some linked third-party publications and services may have their own accessibility limitations."
+        ],
+        [
+          "Feedback and alternative formats",
+          "Online website enquiries are temporarily unavailable. For accessibility feedback or a request for an alternative format, use the relevant institution’s approved contact process. Identify the page or feature and, if helpful, the browser or assistive technology without including sensitive information."
+        ]
+      ]
+    },
+    "sw": {
+      "title": "Taarifa ya ufikivu",
+      "intro": "Lengo letu ni kufanya taarifa za muungano zipatikane kwa watu wengi iwezekanavyo.",
+      "sections": [
+        [
+          "Mbinu yetu",
+          "Tovuti imeundwa kwa mpangilio unaobadilika kulingana na kifaa, vidhibiti vyenye lebo, maelezo ya maandishi kwa picha zenye taarifa, matumizi ya kibodi na maudhui ya Kiingereza na Kiswahili. Maudhui makuu ya kurasa pia yanapatikana bila JavaScript."
+        ],
+        [
+          "Lengo la ufikivu",
+          "Tunalenga kufikia WCAG 2.2 kiwango AA. Hili ni lengo, si uthibitisho au dai la kufuata kikamilifu masharti yote. Baadhi ya machapisho na huduma za nje zinaweza kuwa na mapungufu yao ya ufikivu."
+        ],
+        [
+          "Maoni na miundo mbadala",
+          "Huduma ya mawasiliano ya tovuti mtandaoni haipatikani kwa sasa. Kwa maoni kuhusu ufikivu au ombi la muundo mbadala, tumia njia iliyoidhinishwa ya mawasiliano ya taasisi husika. Taja ukurasa au kipengele na, ikifaa, kivinjari au teknolojia saidizi bila kujumuisha taarifa nyeti."
+        ]
+      ]
+    }
+  },
+  "copyright": {
+    "en": {
+      "title": "Copyright and Permissions",
+      "intro": "Respecting the rights of contributors, institutions and publishers.",
+      "sections": [
+        [
+          "Website content",
+          "Rights in text, photographs, graphics, logos and other materials may belong to the consortium, participating institutions, individual contributors or third parties. Inclusion on the site is not a general license to reproduce or redistribute all materials."
+        ],
+        [
+          "Research publications",
+          "Publication rights and open-access licences are determined by the publisher or rights holder. Consult the linked article and its licence before reusing figures, tables or full text. Citation and linking to original publications are encouraged."
+        ],
+        [
+          "Photographs, names and logos",
+          "Photographs and institutional logos must not be reused in ways that imply consent, partnership or endorsement where none exists. Contact the relevant owner or rights holder for permission."
+        ],
+        [
+          "Permission and correction requests",
+          "For permission to reuse site material or to report a rights or attribution concern, use the relevant rights holder’s approved contact process. Identify the material and your intended use."
+        ]
+      ]
+    },
+    "sw": {
+      "title": "Hakimiliki na ruhusa",
+      "intro": "Kuheshimu haki za wachangiaji, taasisi na wachapishaji.",
+      "sections": [
+        [
+          "Maudhui ya tovuti",
+          "Haki za maandishi, picha, michoro, nembo na nyenzo nyingine zinaweza kuwa za muungano, taasisi zinazoshiriki, wachangiaji binafsi au wahusika wengine. Kuwekwa kwenye tovuti si leseni ya jumla ya kunakili au kusambaza tena nyenzo zote."
+        ],
+        [
+          "Machapisho ya utafiti",
+          "Haki za machapisho na leseni za ufikiaji wazi huamuliwa na mchapishaji au mwenye haki. Angalia makala husika na leseni yake kabla ya kutumia tena michoro, majedwali au maandishi kamili. Kunukuu na kuweka viungo vya machapisho asilia kunahimizwa."
+        ],
+        [
+          "Picha, majina na nembo",
+          "Picha na nembo za taasisi hazipaswi kutumika tena kwa namna inayoashiria ridhaa, ushirikiano au uungwaji mkono pasipo idhini husika. Wasiliana na mwenye haki kwa ruhusa."
+        ],
+        [
+          "Maombi ya ruhusa na marekebisho",
+          "Kwa ruhusa ya kutumia tena nyenzo za tovuti au kuwasilisha wasiwasi kuhusu haki au utambuzi wa chanzo, tumia njia iliyoidhinishwa ya mawasiliano ya mwenye haki. Taja nyenzo na matumizi yaliyokusudiwa."
+        ]
+      ]
+    }
+  }
+};
