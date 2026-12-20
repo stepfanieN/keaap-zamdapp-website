@@ -81,6 +81,17 @@ async function main() {
               await search.fill('');
             }
             if (file === 'index.html') {
+              // All three countries stay compact and keyboard/touch accessible.
+              const countryNav = await page.locator('#research-network .cs-node').evaluateAll(nodes => ({
+                targets: nodes.length,
+                minHeight: Math.min(...nodes.map(n => n.getBoundingClientRect().height)),
+                minWidth: Math.min(...nodes.map(n => n.getBoundingClientRect().width)),
+                overflow: nodes.some(n => n.scrollWidth > n.clientWidth + 2),
+                navHeight: nodes[0]?.parentElement.getBoundingClientRect().height
+              }));
+              if (countryNav.targets !== 3 || countryNav.minHeight < 44 ||
+                  countryNav.minWidth < 44 || countryNav.overflow || countryNav.navHeight > 76)
+                record(errors,phase,'country navigation is not compact or accessible');
               // Exercise the interactive network and main navigation by keyboard only.
               const site = page.locator('[data-country-node="Tanzania"]');
               await site.focus();
