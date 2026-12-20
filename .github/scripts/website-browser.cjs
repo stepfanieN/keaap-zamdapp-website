@@ -61,6 +61,28 @@ async function main() {
             if (state.focus !== lang) record(errors,phase,'language control loses keyboard focus');
             if (state.csp || state.form || state.embed) record(errors,phase,'CSP violation or active submission/embed');
             if ((await context.cookies()).length) record(errors,phase,'unexpected site cookie');
+            if (file === 'index.html') {
+              // Exercise the interactive network and main navigation by keyboard only.
+              const site = page.locator('[data-country-node="Tanzania"]');
+              await site.focus();
+              await page.keyboard.press('Enter');
+              if (await site.getAttribute('aria-current') !== 'true' ||
+                  !await page.locator('[data-country-panel="Tanzania"]').isVisible())
+                record(errors,phase,'network selection not keyboard operable');
+              const skip = page.locator('.skip-link');
+              await skip.focus();
+              await page.keyboard.press('Enter');
+              if (await page.evaluate(()=>document.activeElement?.id) !== 'main')
+                record(errors,phase,'skip link does not move keyboard focus');
+              const mobile = page.locator('.nav-toggle');
+              if (await mobile.isVisible()) {
+                await mobile.focus();
+                await page.keyboard.press('Enter');
+                if (await mobile.getAttribute('aria-expanded') !== 'true') record(errors,phase,'mobile menu not keyboard operable');
+                await page.keyboard.press('Escape');
+                if (await mobile.getAttribute('aria-expanded') !== 'false') record(errors,phase,'mobile menu does not close with Escape');
+              }
+            }
             if (await page.locator('main').count() !== 1) record(errors,phase,'missing or ambiguous main landmark');
             const width = await page.evaluate(() => ({
               viewport:document.documentElement.clientWidth, content:document.documentElement.scrollWidth
