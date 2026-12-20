@@ -62,6 +62,9 @@ async function main() {
             if (state.focus !== lang) record(errors,phase,'language control loses keyboard focus');
             if (state.csp || state.form || state.embed) record(errors,phase,'CSP violation or active submission/embed');
             if ((await context.cookies()).length) record(errors,phase,'unexpected site cookie');
+            const copy = await page.locator('main').innerText();
+            if (/presented here as a public research summary|public project summary|public-facing research activities|muhtasari wa utafiti kwa umma/i.test(copy))
+              record(errors,phase,'unnecessary public-summary narrative');
             if (await page.locator('main .project-card > p').count()) record(errors,phase,'repeated project summary on listing card');
             if (file.startsWith('project-')) {
               if (await page.locator('main .project-organization').count() !== 1 ||

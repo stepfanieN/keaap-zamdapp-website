@@ -328,7 +328,7 @@ const SITE_DATA = {
     {
       type: "Clinical Research",
       title: "Study coordination and clinical workflows",
-      description: "Support for recruitment workflows, clinical data collection, study documentation, referral coordination, and trainee participation in public-facing research activities."
+      description: "Support for recruitment workflows, clinical data collection, study documentation, referral coordination, and trainee participation in research activities."
     },
     {
       type: "Pathology",
@@ -779,7 +779,7 @@ const SITE_I18N = {
         thesisTitle: "A partnership built around place, people, and research capacity",
         thesisText: "The consortium brings together African and U.S. investigators, clinicians, pathologists, laboratory scientists, data teams, and trainees working across institutions where HIV-associated cancers remain a major public-health concern.",
         placeTitle: "Research grounded in collaborating institutions",
-        placeText: "Zambia and Tanzania are not presented as field sites at the edge of the work. They are institutional centers of clinical care, pathology, diagnostics, training, data systems, and locally led cancer research.",
+        placeText: "Zambia and Tanzania are institutional centers of clinical care, pathology, diagnostics, training, data systems, and locally led cancer research.",
         valuesTitle: "Core values",
         valuesIntro: "These principles shape how the consortium approaches collaboration, training, data, tissue research, publication, and public communication.",
         values: ["Scientific rigor", "Equity in collaboration", "Local leadership", "Capacity strengthening", "Ethical research", "Data quality", "Sustainable training", "Public health impact"],
@@ -996,7 +996,7 @@ const SITE_I18N = {
         thesisTitle: "Ushirikiano unaojengwa katika maeneo, watu, na uwezo wa utafiti",
         thesisText: "Muungano unawaleta pamoja wachunguzi wa Afrika na Marekani, madaktari, wataalamu wa patholojia, wanasayansi wa maabara, timu za data, na washiriki wa mafunzo wanaofanya kazi katika taasisi ambako saratani zinazohusiana na VVU zinaendelea kuwa suala muhimu la afya ya umma.",
         placeTitle: "Utafiti unaotegemea taasisi shirikishi",
-        placeText: "Zambia na Tanzania haziwasilishwi kama maeneo ya pembeni ya kazi. Ni vituo vya taasisi kwa huduma za kliniki, patholojia, uchunguzi, mafunzo, mifumo ya data, na utafiti wa saratani unaoongozwa ndani.",
+        placeText: "Zambia na Tanzania ni vituo vya taasisi kwa huduma za kliniki, patholojia, uchunguzi, mafunzo, mifumo ya data, na utafiti wa saratani unaoongozwa ndani.",
         valuesTitle: "Maadili ya msingi",
         valuesIntro: "Kanuni hizi zinaongoza namna muungano unavyoshughulikia ushirikiano, mafunzo, data, utafiti wa tishu, machapisho, na mawasiliano kwa umma.",
         values: ["Umakini wa kisayansi", "Usawa katika ushirikiano", "Uongozi wa ndani", "Kuimarisha uwezo", "Utafiti wa kimaadili", "Ubora wa data", "Mafunzo endelevu", "Athari kwa afya ya umma"],
