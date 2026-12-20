@@ -234,7 +234,7 @@
         <div class="section-inner narrow">
           ${reviewBanner()}
           <h1>${esc(copy.title)}</h1>
-          <p class="lead">${esc(copy.intro)}</p>
+          ${copy.intro ? `<p class="lead">${esc(copy.intro)}</p>` : ""}
         </div>
       </section>
     `;
@@ -274,7 +274,7 @@
         ${nodes.map(([country,pos])=>`<a class="cs-node cs-node-${pos}" data-country-node="${esc(country)}" href="${countryHref(country)}" aria-controls="country-portfolio"><span class="cs-node-name">${esc(countryName(country))}</span><span aria-hidden="true">↗</span></a>`).join("")}
       </div><div class="cs-network-panel" id="country-portfolio" hidden aria-label="${sw ? "Shughuli za utafiti" : "Research portfolio"}">
         <p class="sr-only" id="network-selection" role="status" aria-live="polite">${esc(countryName(selectedCountry))}</p>
-        ${SITE_DATA.sites.map(site=>`<div class="cs-portfolio-panel" data-country-panel="${esc(site.country)}" ${site.country!==selectedCountry?'hidden':''}><p class="cs-portfolio-summary">${esc(countrySummary(site))} <a class="cs-text-link" href="${countryHref(site.country)}">${sw?"Maelezo ya nchi":"View country"} ↗</a></p><div class="cs-portfolio-links">${anchors.map((id,i)=>`<a href="${countryHref(site.country)}#${id}">${esc(labelList[i])}<span aria-hidden="true">→</span></a>`).join("")}</div></div>`).join("")}
+        ${SITE_DATA.sites.map(site=>`<div class="cs-portfolio-panel" data-country-panel="${esc(site.country)}" ${site.country!==selectedCountry?'hidden':''}><p class="cs-portfolio-summary"><a class="cs-text-link" href="${countryHref(site.country)}">${esc(countryName(site.country))} ↗</a></p><div class="cs-portfolio-links">${anchors.map((id,i)=>`<a href="${countryHref(site.country)}#${id}">${esc(labelList[i])}<span aria-hidden="true">→</span></a>`).join("")}</div></div>`).join("")}
       </div></div>
     </div></section>`;
   }
@@ -306,7 +306,7 @@
     const linkRow=(href,title,detail="",extra="")=>`<li><a href="${safeHref(href)}">${esc(title)} <span aria-hidden="true">→</span></a>${detail?`<p lang="en">${esc(detail)}</p>`:""}${extra?`<p class="cs-caption" lang="en">${esc(extra)}</p>`:""}</li>`;
     const section=(id,title,html)=>`<section id="${id}" class="cs-section"><div class="cs-wrap"><div class="cs-heading"><h2>${esc(title)}</h2></div>${html}</div></section>`;
     return `<div class="cs-country-page"><section class="cs-country-hero"><div class="cs-wrap"><p class="cs-caption"><a href="index.html#research-network">${sw?"Mtandao wa utafiti":"Research network"}</a></p>${reviewBanner()}<h1>${esc(countryName(country))}</h1><p>${esc(countrySummary(site))}</p><nav class="cs-country-jump" aria-label="${sw?"Sehemu za ukurasa":"On this page"}">${["programs","projects","people","institutions"].map((id,i)=>`<a href="#${id}">${esc(labels[i])}</a>`).join("")}</nav></div></section>
-      ${section("programs",labels[0],rows(programs,p=>linkRow(p.page,p.name,p.summary,p.countries.map(countryName).join(" · "))))}
+      ${section("programs",labels[0],rows(programs,p=>linkRow(p.page,p.name,p.fullName,p.countries.map(countryName).join(" · "))))}
       ${section("projects",labels[1],rows(projects,p=>linkRow(projectPageHref(p),p.title,"",p.countries.map(countryName).join(" · "))))}
       ${section("people",labels[2],mergedPeople.size?rows([...mergedPeople],([key,p])=>linkRow(profileHref(key),p.name,p.detail,p.affiliation)):`<p>${sw?"Hakuna wasifu uliorodheshwa kwa sasa.":"No profiles currently listed for this country."}</p>`)}
       ${section("institutions",labels[3],`<div class="cs-institution-grid"><div><h3>${sw?"Taasisi washirika":"Partner institutions"}</h3>${rows(site.institutions,name=>`<li lang="en">${esc(name)}</li>`)}<a class="cs-text-link" href="sites.html#site-${slugCountry(country)}">${sw?"Maelezo ya maeneo":"View site details"} →</a></div><div><h3>${sw?"Miundombinu ya utafiti":"Research facilities"}</h3>${rows(facilities,f=>`<li lang="en"><strong>${esc(f.name)}</strong><p>${esc(f.location)}</p></li>`)}<a class="cs-text-link" href="facilities.html">${sw?"Maelezo ya miundombinu":"View facility details"} →</a></div></div>`)}
@@ -327,10 +327,10 @@
       <section class="cs-section cs-metrics"><div class="cs-wrap"><div class="cs-heading"><h2>${esc(copy.impactTitle)}</h2></div><div class="cs-metric-grid">${values.map((value,i)=>`<div class="cs-metric"><strong>${value}</strong><h3>${esc(metricLabels[i])}</h3></div>`).join("")}</div></div></section>
       <section class="cs-section cs-themes"><div class="cs-wrap"><div class="cs-heading"><h2>${esc(copy.themeTitle)}</h2></div>${renderHomeThemeDomains()}</div></section>
       <section class="cs-section cs-community" aria-label="${sw?"Ushirikiano na maendeleo ya watafiti":"People, training and collaboration"}"><div class="cs-wrap cs-community-grid">
-        <article class="cs-community-feature"><a class="cs-community-link" href="team.html"><div><h2>${sw?"Watu wanaoendeleza sayansi":"The people behind the science"}</h2><p>${sw?"Watafiti na wahitimu kutoka taasisi washirika.":"Investigators, researchers and fellows across our partner institutions."}</p></div><span class="cs-community-action">${sw?"Fahamu timu":"Meet the team"} <span aria-hidden="true">→</span></span></a></article>
+        <article class="cs-community-feature"><a class="cs-community-link" href="team.html"><div><h2>${sw?"Watu wanaoendeleza sayansi":"The people behind the science"}</h2></div><span class="cs-community-action">${sw?"Fahamu timu":"Meet the team"} <span aria-hidden="true">→</span></span></a></article>
         <div class="cs-community-pathways">
-          <article><a class="cs-community-link" href="training.html"><div><h2>${sw?"Kujenga kizazi kijacho":"Building the next generation"}</h2><p>${sw?"Ufadhili wa mafunzo na ushauri kwa watafiti wanaochipukia.":"Fellowships and mentorship for emerging researchers."}</p></div><span class="cs-community-action">${sw?"Chunguza mafunzo":"Explore training"} <span aria-hidden="true">→</span></span></a></article>
-          <article><a class="cs-community-link" href="contact.html"><div><h2>${sw?"Shirikiana nasi":"Collaborate with us"}</h2><p>${sw?"Wasiliana nasi kuhusu utafiti na ushirikiano.":"Connect with our team about research and partnership opportunities."}</p></div><span class="cs-community-action">${sw?"Wasiliana nasi":"Get in touch"} <span aria-hidden="true">→</span></span></a></article>
+          <article><a class="cs-community-link" href="training.html"><div><h2>${sw?"Kujenga kizazi kijacho":"Building the next generation"}</h2></div><span class="cs-community-action">${sw?"Chunguza mafunzo":"Explore training"} <span aria-hidden="true">→</span></span></a></article>
+          <article><a class="cs-community-link" href="contact.html"><div><h2>${sw?"Shirikiana nasi":"Collaborate with us"}</h2></div><span class="cs-community-action">${sw?"Wasiliana nasi":"Get in touch"} <span aria-hidden="true">→</span></span></a></article>
         </div>
       </div></section>
     </div>`;
@@ -387,7 +387,7 @@
       </section>
       <section class="section about-values-section">
         <div class="section-inner">
-          ${sectionHeader(copy.valuesTitle, copy.valuesIntro)}
+          ${sectionHeader(copy.valuesTitle)}
           <div class="about-values-grid">
             ${copy.valueDetails.map(renderAboutValue).join("")}
           </div>
@@ -395,7 +395,7 @@
       </section>
       <section class="section section-muted about-work-section">
         <div class="section-inner">
-          ${sectionHeader(copy.workTitle, copy.workIntro)}
+          ${sectionHeader(copy.workTitle)}
           <div class="about-work-list">
             ${copy.sections.map(renderAboutWorkItem).join("")}
           </div>
@@ -416,7 +416,7 @@
             <p class="lead">${esc(copy.intro)}</p>
             ${spotlights.length ? `
               <div class="about-highlight-panel">
-                <p class="about-highlight-kicker">${esc(copy.spotlightPrompt || copy.countryLabel)}</p>
+                
                 <div class="about-country-row" aria-label="${esc(copy.spotlightInstruction || copy.countryLabel)}">
                   ${spotlights.map((item, index) => `
                     <button class="about-spotlight-button ${index === 0 ? "is-active" : ""}" type="button" data-about-spotlight="${index}" aria-pressed="${index === 0 ? "true" : "false"}">
@@ -515,7 +515,7 @@
         <span aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
         <div>
           <h3>${esc(title)}</h3>
-          <p>${esc(text)}</p>
+          ${index === 2 ? `<a class="cs-text-link" href="training.html">${lang === "sw" ? "Mafunzo na ushauri" : "Training and mentorship"} <span aria-hidden="true">↗</span></a>` : `<p>${esc(text)}</p>`}
         </div>
       </article>
     `;
@@ -614,7 +614,7 @@
   function renderPrograms() {
     const copy = pageCopy("programs");
     return `
-      ${pageHero(copy)}
+      ${pageHero({...copy, intro:""})}
       <section class="section">
         <div class="section-inner">
           <nav class="program-jump" aria-label="${esc(pageCopy("programs").title)}">${topLevelPrograms().map(program => `<a href="#${esc(program.id)}">${esc(program.name)} ↓</a>`).join("")}</nav>
@@ -625,16 +625,16 @@
         <div class="section-inner">
           ${sectionHeader(label("crossCutting"))}
           <div class="grid three">
-            ${renderInfoCard("Data Management and Biostatistics Core", pageCopy("data-core").intro, "data-core.html")}
-            ${renderInfoCard("Pathology / POT", pageCopy("pathology").intro, "pathology.html")}
-            ${renderInfoCard(pageCopy("facilities").title, pageCopy("facilities").intro, "facilities.html")}
-            ${renderInfoCard(pageCopy("pathology").biobankTitle, pageCopy("pathology").biobankText, "pathology.html#biobank")}
+            ${renderInfoCard("Data Management and Biostatistics Core", "", "data-core.html")}
+            ${renderInfoCard("Pathology / POT", "", "pathology.html")}
+            ${renderInfoCard(pageCopy("facilities").title, "", "facilities.html")}
+            ${renderInfoCard(pageCopy("pathology").biobankTitle, "", "pathology.html#biobank")}
           </div>
         </div>
       </section>
       <section class="section">
         <div class="section-inner">
-          ${sectionHeader("Project sub-pages")}
+          ${sectionHeader(lang === "sw" ? "Miradi ya utafiti" : "Research projects")}
           <div class="grid three">${SITE_DATA.projects.map(renderProjectCard).join("")}</div>
         </div>
       </section>
@@ -680,7 +680,7 @@
     const page = SITE_DATA.amtripPage;
     const projects = SITE_DATA.projects.filter((project) => program.projectIds.includes(project.id));
     return `
-      ${pageHero({ eyebrow: "ZAMDAPP sub-program", title: program.name, intro: page.intro })}
+      ${pageHero({ eyebrow: "ZAMDAPP sub-program", title: program.name, intro: "" })}
       <section class="breadcrumb-band">
         <div class="section-inner">
           <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -714,7 +714,7 @@
       </section>
       <section class="section">
         <div class="section-inner">
-          ${sectionHeader("Training Plan", "AMTRIP combines degree pathways, focused technical training, and short-course learning for Zambia-based cancer research capacity building.")}
+          ${sectionHeader("Training Plan")}
           <div class="grid four">${page.trainingPlan.map((item) => renderInfoCard(item.title, item.text)).join("")}</div>
         </div>
       </section>
@@ -732,20 +732,20 @@
           </figure>
           <div>
             <h2 id="amtrip-meeting-heading">${esc(lang === "sw" ? "Mkutano wa wafadhiliwa na Profesa Charles Wood" : "Fellowship meeting with Professor Charles Wood")}</h2>
-            <p>${esc(lang === "sw" ? "AMTRIP Zambia: mafunzo ya utafiti, ushauri na ushirikiano wa kisayansi." : "AMTRIP Zambia: research training, mentorship and scientific collaboration.")}</p>
+            
           </div>
         </div>
       </section>
-      ${renderImageGallery(page.facilities, "Zambia Facilities and Training Sites", page.facilitiesIntro, "section-muted amtrip-facilities-section")}
+      ${renderImageGallery(page.facilities, "Zambia Facilities and Training Sites", "", "section-muted amtrip-facilities-section")}
       <section class="section">
         <div class="section-inner">
-          ${sectionHeader("Recent Training Activities", "Recent training activities include research methods, ethics and regulatory preparation, scientific communication, pathology education, and implementation science.")}
+          ${sectionHeader("Recent Training Activities")}
           <div class="grid three">${page.recentTraining.map((item) => renderInfoCard(item.title, item.text)).join("")}</div>
         </div>
       </section>
       <section class="section section-muted">
         <div class="section-inner">
-          ${sectionHeader("Partners and Collaborations", "AMTRIP is presented as a collaborative training initiative within the ZAMDAPP ecosystem.")}
+          ${sectionHeader("Partners and Collaborations")}
           ${renderThemeGrid(page.partners)}
         </div>
       </section>
@@ -762,13 +762,13 @@
       </section>
       <section class="section section-muted">
         <div class="section-inner">
-          ${sectionHeader("Capacity and Sustainability", "AMTRIP supports collaborative research capacity, workforce development, and sustainable research infrastructure in Zambia.")}
+          ${sectionHeader("Capacity and Sustainability")}
           <div class="grid three">${page.outcomes.map((item) => renderInfoCard(item.title, item.text)).join("")}</div>
         </div>
       </section>
       <section class="section">
         <div class="section-inner">
-          ${sectionHeader("Publications and Outputs", page.publications)}
+          ${sectionHeader(lang === "sw" ? "Machapisho na matokeo" : "Publications and Outputs")}
           <div class="grid three">${projects.map(renderProjectCard).join("")}</div>
           <div class="section-action"><a class="button button-primary" href="publications.html">${esc(pageCopy("publications").title)}</a></div>
         </div>
@@ -781,7 +781,7 @@
     const page = SITE_DATA.tamtrpPage;
     const projects = SITE_DATA.projects.filter((project) => program.projectIds.includes(project.id));
     return `
-      ${pageHero({ eyebrow: "ZAMDAPP sub-program", title: program.name, intro: page.intro })}
+      ${pageHero({ eyebrow: "ZAMDAPP sub-program", title: program.name, intro: "" })}
       <section class="breadcrumb-band">
         <div class="section-inner">
           <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -809,7 +809,7 @@
       </section>
       <section class="section section-muted">
         <div class="section-inner">
-          ${sectionHeader("Short-Term Goals", "TAMTRP focuses on strengthening ORCI research infrastructure and mentored Tanzania-led cancer research training.")}
+          ${sectionHeader("Short-Term Goals")}
           <div class="grid two">${page.shortTermGoals.map((item) => renderInfoCard(item.title, item.text)).join("")}</div>
         </div>
       </section>
@@ -821,31 +821,26 @@
       </section>
       <section class="section section-muted">
         <div class="section-inner">
-          ${sectionHeader("Training Plan", "The program combines long-term degree training, medium-term technical training, and short-course workshops for Tanzanian trainees and collaborating teams.")}
+          ${sectionHeader("Training Plan")}
           <div class="grid four">${page.trainingPlan.map((item) => renderInfoCard(item.title, item.text)).join("")}</div>
         </div>
       </section>
       <section class="section">
         <div class="section-inner">
-          ${sectionHeader("Training Tracks", "Training areas span clinical research, public health, laboratory science, cancer genomics, data systems, and translational research.")}
+          ${sectionHeader("Training Tracks")}
           <div class="grid four">${page.trainingTracks.map((item) => renderInfoCard(item.title, item.text)).join("")}</div>
         </div>
       </section>
-      <section class="section section-muted">
-        <div class="section-inner">
-          ${sectionHeader("TAMTRP Training Community", "The Tanzania training program brings together ORCI teams, trainees, mentors, and collaborating partners to strengthen cancer research capacity.")}
-        </div>
-      </section>
       <section class="section">
         <div class="section-inner">
-          ${sectionHeader("Progress Highlights", "Selected progress highlights from the Tanzania training program include degree training, medium-term placements, workshop activity, and responsible conduct of research training.")}
+          ${sectionHeader("Progress Highlights")}
           <div class="grid four">${page.progress.map((item) => renderInfoCard(item.title, item.text)).join("")}</div>
         </div>
       </section>
-      ${renderTanzaniaImageGallery("ORCI Tanzania Campus", "Ocean Road Cancer Institute anchors Tanzania-based oncology, pathology, training, and translational research collaboration within the consortium.", "section-muted tanzania-gallery-section")}
+      ${renderTanzaniaImageGallery("ORCI Tanzania Campus", "", "section-muted tanzania-gallery-section")}
       <section class="section">
         <div class="section-inner">
-          ${sectionHeader("Partners and Collaborations", "TAMTRP is presented as a collaborative training initiative within the ZAMDAPP ecosystem.")}
+          ${sectionHeader("Partners and Collaborations")}
           ${renderThemeGrid(page.partners)}
         </div>
       </section>
@@ -862,13 +857,13 @@
       </section>
       <section class="section">
         <div class="section-inner">
-          ${sectionHeader("Capacity and Sustainability", "TAMTRP supports trainee-led research capacity, institutional collaboration, and research infrastructure in Tanzania.")}
+          ${sectionHeader("Capacity and Sustainability")}
           <div class="grid three">${page.sustainability.map((item) => renderInfoCard(item.title, item.text)).join("")}</div>
         </div>
       </section>
       <section class="section section-muted">
         <div class="section-inner">
-          ${sectionHeader("Publications and Outputs", page.publications)}
+          ${sectionHeader(lang === "sw" ? "Machapisho na matokeo" : "Publications and Outputs")}
           <div class="grid three">${projects.map(renderProjectCard).join("")}</div>
           <div class="section-action"><a class="button button-primary" href="publications.html">${esc(pageCopy("publications").title)}</a></div>
         </div>
@@ -879,7 +874,7 @@
   function renderProjects() {
     const copy = pageCopy("projects");
     return `
-      ${pageHero(copy)}
+      ${pageHero({...copy, intro:""})}
       <section class="section project-portfolio-section">
         <div class="section-inner">
           ${renderFilterBar("projects")}
@@ -896,7 +891,7 @@
     const program = SITE_DATA.programs.find((item) => item.name === project.program || item.id === project.program.toLowerCase());
     const related = SITE_DATA.projects.filter((item) => item.id !== project.id && (item.program === project.program || item.theme === project.theme)).slice(0, 3);
     return `
-      ${pageHero({ eyebrow: project.program, title: project.title, intro: project.description })}
+      ${pageHero({ eyebrow: project.program, title: project.title, intro: "" })}
       <section class="breadcrumb-band">
         <div class="section-inner">
           <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -923,7 +918,7 @@
             </dl>
           </aside>
           <div class="project-detail-main">
-            ${sectionHeader("Public Project Summary")}
+            ${sectionHeader(lang === "sw" ? "Muhtasari wa utafiti" : "Research overview")}
             <p>${esc(project.description)}</p>
             ${project.detail ? `<p>${esc(project.detail)}</p>` : ""}
             <div class="project-detail-actions">
@@ -938,7 +933,7 @@
       ${related.length ? `
         <section class="section section-muted">
           <div class="section-inner">
-            ${sectionHeader("Related Project Sub-pages")}
+            ${sectionHeader(lang === "sw" ? "Miradi inayohusiana" : "Related projects")}
             <div class="grid three">${related.map(renderProjectCard).join("")}</div>
           </div>
         </section>
@@ -956,7 +951,15 @@
     };
     const source = SITE_DATA.organizationChart.sections.find(section => section.title === sourceTitles[project.id]);
     const people = source ? source.people : [];
-    if (!people.length) return "";
+    const groupLabels = {
+      "Consortium investigators": sw ? "Watafiti wa muungano" : "Consortium investigators",
+      "Program mentors": sw ? "Washauri wa programu" : "Program mentors",
+      "Pathology collaborators": sw ? "Washirika wa patholojia" : "Pathology collaborators",
+      "Pathology and tissue research collaborators": sw ? "Washirika wa patholojia na utafiti wa tishu" : "Pathology and tissue research collaborators"
+    };
+    const documentedGroup = groupLabels[project.leads] || project.leads;
+    const directoryHref = project.program === "AMTRIP" || project.program === "TRMTRIP/TAMTRP"
+      ? "training.html?program=" + encodeURIComponent(project.program) + "#fellows-directory" : "team.html";
     return `<section class="section section-muted project-organization" aria-labelledby="project-org-title">
       <div class="section-inner">
         <div class="section-header"><h2 id="project-org-title">${sw ? "Muundo wa mradi" : "Project Organization"}</h2></div>
@@ -965,10 +968,10 @@
           <div class="project-org-connector" aria-hidden="true"></div>
           <div class="project-org-members">
             <h3>${sw ? "Timu ya mradi" : "Project team"}</h3>
-            <ul class="project-org-people">${people.map(renderOrganizationPerson).join("")}</ul>
+            <ul class="project-org-people">${people.length ? people.map(renderOrganizationPerson).join("") : `<li class="project-org-group"><strong>${esc(documentedGroup)}</strong><a href="${safeHref(directoryHref)}">${sw ? "Orodha ya watafiti" : "Researcher directory"} <span aria-hidden="true">↗</span></a></li>`}</ul>
           </div>
         </div>
-        <p class="project-org-note">${sw ? "Mistari inaonyesha uhusiano na mradi, si muundo wa uongozi." : "The connector indicates project membership, not a reporting line."}</p>
+        <p class="project-org-note">${people.length ? (sw ? "Mistari inaonyesha uhusiano na mradi, si muundo wa uongozi." : "The connector indicates project membership, not a reporting line.") : (sw ? "Muundo unaonyesha kundi lililorekodiwa, si mahusiano ya uongozi." : "The chart shows the documented contributor group, not reporting relationships.")}</p>
       </div>
     </section>`;
   }
@@ -987,7 +990,7 @@
   function renderFacilities() {
     const copy = pageCopy("facilities");
     return `
-      ${pageHero(copy)}
+      ${pageHero({...copy, intro:""})}
       <div class="section-inner"><nav class="infra-jump" aria-label="${lang === "sw" ? "Miundombinu" : "Infrastructure"}"><a href="#facility-types">${esc(copy.typesTitle)} ↓</a><a href="#facility-services">${esc(copy.servicesTitle)} ↓</a><a href="pathology.html">${lang === "sw" ? "Patholojia" : "Pathology"} ↗</a><a href="data-core.html">${lang === "sw" ? "Takwimu na biostatistiki" : "Data and biostatistics"} ↗</a></nav></div>
       <section class="section" id="facility-types">
         <div class="section-inner">
@@ -1040,7 +1043,7 @@
     const copy = pageCopy("home");
     const sw = lang === "sw";
     return `
-      ${pageHero(pageCopy("sites"))}
+      ${pageHero({...pageCopy("sites"), intro:""})}
       <div class="section-inner"><nav class="infra-jump" aria-label="${sw ? "Maeneo ya utafiti" : "Research sites"}">
         ${SITE_DATA.sites.map(site => `<a href="#site-${slug(site.country)}">${esc(site.country)} ↓</a>`).join("")}
         <a href="#partner-institutions">${sw ? "Taasisi washirika" : "Partner institutions"} ↓</a>
@@ -1058,8 +1061,8 @@
           <div class="section-action"><h3>${sw ? "Taasisi na vitengo vingine vya ushirikiano" : "Additional collaborating institutions and academic units"}</h3>${renderThemeGrid(SITE_DATA.teamGovernance.institutions.filter(name => !name.startsWith("Ocean Road Cancer Institute")))}</div>
         </div>
       </section>
-      ${renderZambiaImageGallery("Zambia Research and Training Sites", "University Teaching Hospitals and Kaposi sarcoma research and training spaces support Zambia-based clinical, laboratory, pathology, and training activities.")}
-      ${renderTanzaniaImageGallery("ORCI Tanzania Campus", "Ocean Road Cancer Institute anchors Tanzania-based oncology, pathology, training, and translational research collaboration within the consortium.", "tanzania-gallery-section")}
+      ${renderZambiaImageGallery("Zambia Research and Training Sites")}
+      ${renderTanzaniaImageGallery("ORCI Tanzania Campus", "", "tanzania-gallery-section")}
     `;
   }
 
@@ -1106,14 +1109,14 @@
   function renderTraining() {
     const copy = pageCopy("training");
     return `
-      ${pageHero(copy)}
+      ${pageHero({...copy, intro:""})}
       <section class="section">
         <div class="section-inner">
           ${sectionHeader("Training community")}
           <div class="grid three">
             ${renderInfoCard("Fellows and trainees", "Training activities support emerging investigators and technical teams working in HIV-associated cancer research, pathology, diagnostics, epidemiology, and data systems.")}
             ${renderInfoCard("Mentorship and workshops", "Mentorship, short courses, and workshops support scientific writing, research methods, ethics, biostatistics, bioinformatics, pathology, and laboratory methods.")}
-            ${renderInfoCard("Research outputs", "Trainee-associated publications and scholarly outputs are maintained in the consortium publication database.", "publications.html")}
+            ${renderInfoCard(lang === "sw" ? "Machapisho" : "Research publications", "", "publications.html")}
           </div>
         </div>
       </section>
@@ -1143,7 +1146,7 @@
     const t = (en, sw) => lang === "sw" ? sw : en;
     const ordered = SITE_DATA.publications.map((pub, index) => ({pub, index})).sort((a,b) => Number(b.pub.year)-Number(a.pub.year));
     return `
-      ${pageHero(pageCopy("publications"))}
+      ${pageHero({...pageCopy("publications"), intro:""})}
       <section class="section publication-directory">
         <div class="section-inner">
           ${renderFilterBar("publications")}
@@ -1181,7 +1184,7 @@
     return `
       <section class="section section-muted" id="zamdapp-information">
         <div class="section-inner">
-          ${sectionHeader(label("zamdappInformation"), label("zamdappInformationIntro"))}
+          ${sectionHeader(label("zamdappInformation"))}
           <div class="grid three">
             ${SITE_DATA.zamdappCategories.map((category) => renderInfoCard(category.title, category.shortDescription, "publications.html")).join("")}
           </div>
@@ -1190,11 +1193,11 @@
     `;
   }
 
-  function renderZambiaImageGallery(title = "Zambia Research Site", intro = "University Teaching Hospitals, Cancer Diseases Hospital, and University of Zambia partners support Zambia-based consortium research, training, pathology, diagnostics, and data-focused activities.", className = "section-muted zambia-gallery-section") {
+  function renderZambiaImageGallery(title = "Zambia Research Site", intro = "", className = "section-muted zambia-gallery-section") {
     return renderImageGallery(SITE_DATA.zambiaImages, title, intro, className);
   }
 
-  function renderTanzaniaImageGallery(title = "Tanzania Research Site", intro = "Ocean Road Cancer Institute provides an institutional home for Tanzania-based consortium research, training, oncology, pathology, and translational research activities.", className = "section-muted tanzania-gallery-section") {
+  function renderTanzaniaImageGallery(title = "Tanzania Research Site", intro = "", className = "section-muted tanzania-gallery-section") {
     return renderImageGallery(SITE_DATA.tanzaniaImages, title, intro, className);
   }
 
@@ -1226,7 +1229,7 @@
       ${pageHero(copy)}
       <section class="section">
         <div class="section-inner">
-          ${sectionHeader(label("coreFunctions"), copy.note)}
+          ${sectionHeader(label("coreFunctions"))}
           ${renderThemeGrid(SITE_DATA.dataCoreFunctions)}
         </div>
       </section>
@@ -1273,7 +1276,7 @@
   function renderNews() {
     const copy = pageCopy("news");
     return `
-      ${pageHero(copy)}
+      ${pageHero({...copy, intro:""})}
       <section class="section">
         <div class="section-inner">
           <div class="grid three">${SITE_DATA.news.map(renderNewsCard).join("")}</div>
@@ -1286,7 +1289,7 @@
     const sw = lang === "sw";
     const policy = SITE_POLICIES[pageKey][lang];
     const link = (href, text) => `<a href="${safeHref(href)}">${esc(text)}</a>`;
-    return `${pageHero({eyebrow:sw?"Sera za tovuti":"Website policies",title:policy.title,intro:policy.intro})}
+    return `${pageHero({eyebrow:sw?"Sera za tovuti":"Website policies",title:policy.title,intro:""})}
       <section class="section policy-section"><article class="section-inner narrow policy-copy">${policy.sections.map(([heading,text],index) => `<section><h2>${esc(heading)}</h2><p>${esc(text)}</p>
       ${pageKey==="privacy" && index===2 ? `<p>${link("https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",sw?"Sera ya faragha ya GitHub":"GitHub privacy statement")}</p>` : ""}
       ${pageKey==="accessibility" && index===1 ? `<p>${link("https://www.w3.org/TR/WCAG22/","WCAG 2.2")}</p>` : ""}
@@ -1298,7 +1301,7 @@
     const sw = lang === "sw";
     const t = (en, kis) => sw ? kis : en;
     const copy = pageCopy("contact");
-    return `${pageHero({...copy, intro:t("Research collaboration, training and institutional partnerships.","Ushirikiano wa utafiti, mafunzo na ushirikiano wa taasisi.")})}
+    return `${pageHero({...copy, intro:""})}
       <section class="section"><div class="section-inner narrow">
         <h2>${t("Online enquiries are temporarily unavailable","Huduma ya mawasiliano mtandaoni haipatikani kwa sasa")}</h2>
         <p>${t("The contact form is disabled while we complete our website security and privacy checks. Please do not send personal health information, patient records or confidential research data.","Fomu ya mawasiliano imezimwa kwa muda tunapokamilisha ukaguzi wa usalama na faragha wa tovuti. Tafadhali usitume taarifa binafsi za afya, rekodi za wagonjwa au data za siri za utafiti.")}</p>
@@ -1317,7 +1320,7 @@
       ["Project", sw ? "Miradi" : "Research projects"]
     ];
     return `
-      ${pageHero(copy)}
+      ${pageHero({...copy, intro:""})}
       <section class="section organization-directory-section" aria-labelledby="org-directory-heading">
         <div class="section-inner">
           <div class="section-header"><h2 id="org-directory-heading">${esc(copy.directoryTitle)}</h2></div>
@@ -1403,7 +1406,7 @@
     const people = teamDirectory();
     const options = (values) => [...new Set(values.filter(Boolean))].sort().map(v => `<option value="${esc(v)}">${esc(sw && v === "United States" ? "Marekani" : v)}</option>`).join("");
     return `
-      ${pageHero({eyebrow: sw ? "Watu" : "People", title: sw ? "Timu na Washirika" : "Team and Collaborators", intro: sw ? "Muungano unaunganisha watafiti, wataalamu wa afya, maabara na data, wanafunzi na taasisi washirika nchini Zambia, Tanzania na Marekani." : "The consortium brings together investigators, clinicians, pathologists, laboratory scientists, data specialists, trainees, and institutional partners across Zambia, Tanzania, and the United States."})}
+      ${pageHero({eyebrow: sw ? "Watu" : "People", title: sw ? "Timu na Washirika" : "Team and Collaborators", intro: ""})}
       <section class="section team-directory"><div class="section-inner">
         <h2>${sw ? "Orodha ya watafiti" : "Investigator directory"}</h2>
         <form id="team-filter" class="team-filters" role="search">
@@ -1566,7 +1569,7 @@
         <div>
           <h2>${esc(program.name)}</h2>
           <p class="lead">${esc(program.fullName)}</p>
-          <p>${esc(program.description)}</p>
+          
           <div class="tag-list">${program.themes.map((theme) => `<span>${esc(theme)}</span>`).join("")}</div>
           ${subPrograms.length ? renderSubProgramLinks(subPrograms) : ""}
           <a class="button button-primary" href="${safeHref(program.page)}">${esc(label("learnMore"))}</a>
@@ -1600,7 +1603,6 @@
           <span>${esc(project.theme)}</span>
         </div>
         <h3>${esc(project.title)}</h3>
-        <p>${esc(project.description)}</p>
         <div class="project-card-footer">
           <p><strong>${esc(label("projectStatus"))}:</strong> ${esc(project.status)}</p>
           <a href="${safeHref(detailHref)}">${esc(label("viewDetails"))}</a>
@@ -1623,7 +1625,7 @@
         <section class="project-group" data-project-group="${esc(group.id)}" aria-labelledby="${esc(group.id)}-heading">
           <div class="project-group-header">
             <h2 id="${esc(group.id)}-heading">${esc(groupCopy.title)}</h2>
-            <p>${esc(groupCopy.intro)}</p>
+            
           </div>
           <div class="grid three">${projects.map(renderProjectCard).join("")}</div>
         </section>
@@ -1647,7 +1649,7 @@
         ${site.image ? `<img src="${esc(site.image)}" alt="${esc(site.imageAlt || label("siteAlt"))}">` : ""}
         <div class="card-body">
           <h3>${esc(site.country)}</h3>
-          <p>${esc(site.summary)}</p>
+          <a class="cs-text-link" href="${countryHref(site.country)}">${lang === "sw" ? "Maelezo ya nchi" : "View country"} ↗</a>
           <div class="tag-list">${site.programs.map((item) => `<span>${esc(item)}</span>`).join("")}</div>
           <h4>${esc(label("keyInstitutions"))}</h4>
           <ul>${site.institutions.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
@@ -1741,7 +1743,7 @@
     const inner = `
       <span class="card-accent" aria-hidden="true"></span>
       <h3>${esc(title)}</h3>
-      <p>${esc(text)}</p>
+      ${text ? `<p>${esc(text)}</p>` : ""}
       ${href ? `<a href="${safeHref(href)}">${esc(label("learnMore"))}</a>` : ""}
     `;
     return `<article class="card info-card">${inner}</article>`;
@@ -1757,7 +1759,7 @@
         <form class="filter-bar project-filter-panel" id="project-filter">
           <div class="filter-intro">
             <h2>${esc(label("projectFilters"))}</h2>
-            <p>${esc(label("projectFiltersText"))}</p>
+            
           </div>
           ${searchField("project-search", label("searchProjects"))}
           ${selectField("program", unique(SITE_DATA.projects.map((item) => item.program)))}
@@ -1807,7 +1809,8 @@
     const empty = $("#project-empty");
     const groups = $$("#project-results .project-group");
     bindGenericFilter(form, search, cards, empty, (card, filters, query) => {
-      const text = card.textContent.toLowerCase();
+      const project = SITE_DATA.projects.find(item => item.id === card.id);
+      const text = [card.textContent, project?.description || "", project?.detail || ""].join(" ").toLowerCase();
       const matchQuery = !query || text.includes(query);
       const matchProgram = !filters.program || card.dataset.program === filters.program;
       const matchCountry = !filters.country || card.dataset.country.includes(filters.country);
