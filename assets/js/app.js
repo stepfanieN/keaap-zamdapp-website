@@ -1304,7 +1304,7 @@
     return `${pageHero({...copy, intro:""})}
       <section class="section"><div class="section-inner narrow">
         <h2>${t("Online enquiries are temporarily unavailable","Huduma ya mawasiliano mtandaoni haipatikani kwa sasa")}</h2>
-        <p>${t("The contact form is disabled while we complete our website security and privacy checks. Please do not send personal health information, patient records or confidential research data.","Fomu ya mawasiliano imezimwa kwa muda tunapokamilisha ukaguzi wa usalama na faragha wa tovuti. Tafadhali usitume taarifa binafsi za afya, rekodi za wagonjwa au data za siri za utafiti.")}</p>
+
         <p><a class="button button-primary" href="privacy.html">${t("Privacy Policy","Sera ya faragha")}</a></p>
       </div></section>`;
   }
