@@ -70,6 +70,7 @@ async function main() {
               if (await page.locator('main .project-organization').count() !== 1 ||
                   !(await page.locator('main .project-org-people > li').count()))
                 record(errors,phase,'missing or duplicate project organization chart');
+              if (await page.locator('main .project-org-note').count()) record(errors,phase,'unnecessary project chart note');
               if (await page.locator('main .project-detail-main > p').count() !== 1)
                 record(errors,phase,'missing or duplicate project overview');
             }

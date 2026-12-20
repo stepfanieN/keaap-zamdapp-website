@@ -967,11 +967,11 @@
           <div class="project-org-root"><h3>${esc(project.title)}</h3></div>
           <div class="project-org-connector" aria-hidden="true"></div>
           <div class="project-org-members">
-            <h3>${sw ? "Timu ya mradi" : "Project team"}</h3>
+            <h3>${people.length ? (sw ? "Timu ya mradi" : "Project team") : (sw ? "Washiriki wa mradi" : "Contributors")}</h3>
             <ul class="project-org-people">${people.length ? people.map(renderOrganizationPerson).join("") : `<li class="project-org-group"><strong>${esc(documentedGroup)}</strong><a href="${safeHref(directoryHref)}">${sw ? "Orodha ya watafiti" : "Researcher directory"} <span aria-hidden="true">↗</span></a></li>`}</ul>
           </div>
         </div>
-        <p class="project-org-note">${people.length ? (sw ? "Mistari inaonyesha uhusiano na mradi, si muundo wa uongozi." : "The connector indicates project membership, not a reporting line.") : (sw ? "Muundo unaonyesha kundi lililorekodiwa, si mahusiano ya uongozi." : "The chart shows the documented contributor group, not reporting relationships.")}</p>
+
       </div>
     </section>`;
   }
