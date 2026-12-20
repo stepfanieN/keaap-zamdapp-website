@@ -6,18 +6,20 @@ const axe = require.resolve('axe-core/axe.min.js');
 
 const origin = 'http://127.0.0.1:8765';
 const root = process.cwd();
-const candidates = ['index.html','about.html','projects.html','programs.html','team.html',
-  'training.html','publications.html','sites.html','contact.html','profile-irwin-kabinje.html',
-  'country-zambia.html','country-tanzania.html','country-united-states.html','privacy.html']
-  .filter(p => fs.existsSync(path.join(root, p)));
+const candidates = fs.readdirSync(root).filter(p => p.endsWith('.html'))
+  .concat(['zamdapp/amtrip/index.html'])
+  .filter(p => fs.existsSync(path.join(root,p)) &&
+    /data-page="/.test(fs.readFileSync(path.join(root,p),'utf8')));
+const diagnostics = new Set();
 const errors = new Set(), advisories = new Set();
 const record = (set, name, kind) => set.add(name + ': ' + kind);
 async function main() {
   const browser = await chromium.launch({headless:true});
   let checked = 0;
   try {
-    for (const viewport of [{width:1365,height:900},{width:390,height:844}]) {
+    for (const viewport of [{width:1365,height:900},{width:390,height:844},{width:320,height:800}]) {
       const context = await browser.newContext({viewport, serviceWorkers:'block'});
+      await context.addInitScript(() => { window.__qaCspViolations = 0; document.addEventListener('securitypolicyviolation', () => window.__qaCspViolations++); });
       await context.route('**/*', async route => {
         const request = route.request();
         const url = new URL(request.url());
@@ -27,6 +29,10 @@ async function main() {
       for (const file of candidates) {
         const page = await context.newPage();
         let phase = file + ' / ' + viewport.width;
+        page.on('request', request => {
+          if (new URL(request.url()).origin !== origin || !['GET','HEAD'].includes(request.method()))
+            record(errors,phase,'unexpected outbound request or method');
+        });
         page.on('pageerror', () => record(errors,phase,'uncaught JavaScript exception'));
         page.on('response', response => {
           if (response.url().startsWith(origin + '/') && response.status() >= 400)
@@ -38,8 +44,46 @@ async function main() {
             phase = file + ' / ' + viewport.width + ' / ' + lang;
             const toggle = page.locator('button[data-lang="' + lang + '"]');
             if (await toggle.count() !== 1) { record(errors,phase,'missing language control'); continue; }
-            await toggle.click();
+            await toggle.focus();
+            await page.keyboard.press('Enter');
             await page.waitForFunction(l => document.documentElement.lang === l,lang,{timeout:5000});
+            const state = await page.evaluate(() => ({
+              local: localStorage.length,
+              session: Object.keys(sessionStorage).sort().join(','),
+              value: sessionStorage.getItem('hacc-language'),
+              focus: document.activeElement?.getAttribute('data-lang'),
+              csp: window.__qaCspViolations,
+              form: Boolean(document.querySelector('form[action]')),
+              embed: Boolean(document.querySelector('iframe,object,embed'))
+            }));
+            if (await page.locator('main .eyebrow').count()) record(errors,phase,'redundant heading label');
+            if (state.local || state.session !== 'hacc-language' || state.value !== lang)
+              record(errors,phase,'unexpected browser storage');
+            if (state.focus !== lang) record(errors,phase,'language control loses keyboard focus');
+            if (state.csp || state.form || state.embed) record(errors,phase,'CSP violation or active submission/embed');
+            if ((await context.cookies()).length) record(errors,phase,'unexpected site cookie');
+            if (file === 'index.html') {
+              // Exercise the interactive network and main navigation by keyboard only.
+              const site = page.locator('[data-country-node="Tanzania"]');
+              await site.focus();
+              await page.keyboard.press('Enter');
+              if (await site.getAttribute('aria-current') !== 'true' ||
+                  !await page.locator('[data-country-panel="Tanzania"]').isVisible())
+                record(errors,phase,'network selection not keyboard operable');
+              const skip = page.locator('.skip-link');
+              await skip.focus();
+              await page.keyboard.press('Enter');
+              if (await page.evaluate(()=>document.activeElement?.id) !== 'main')
+                record(errors,phase,'skip link does not move keyboard focus');
+              const mobile = page.locator('.nav-toggle');
+              if (await mobile.isVisible()) {
+                await mobile.focus();
+                await page.keyboard.press('Enter');
+                if (await mobile.getAttribute('aria-expanded') !== 'true') record(errors,phase,'mobile menu not keyboard operable');
+                await page.keyboard.press('Escape');
+                if (await mobile.getAttribute('aria-expanded') !== 'false') record(errors,phase,'mobile menu does not close with Escape');
+              }
+            }
             if (await page.locator('main').count() !== 1) record(errors,phase,'missing or ambiguous main landmark');
             const width = await page.evaluate(() => ({
               viewport:document.documentElement.clientWidth, content:document.documentElement.scrollWidth
@@ -50,9 +94,19 @@ async function main() {
             if (!(await page.evaluate(() => Boolean(window.axe)))) await page.evaluate(fs.readFileSync(axe,'utf8'));
             const result = await page.evaluate(async () => {
               const out = await axe.run(document, {runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});
-              return out.violations.map(v => ({id:v.id,impact:v.impact,count:v.nodes.length}));
+              return out.violations.map(v => ({id:v.id,impact:v.impact,count:v.nodes.length,nodes:v.nodes.map(n => ({
+                target: n.target.map(t => String(t).replace(/\[[^\]]*\]/g,'').replace(/[^a-zA-Z0-9_.# >:+~()*-]/g,'').slice(0,160)).join(' '),
+                contrast: n.any.filter(c=>c.data && typeof c.data.contrastRatio==='number').map(c=>({
+                  actual:c.data.contrastRatio, expected:c.data.expectedContrastRatio,
+                  fg:/^#[0-9a-f]{3,8}$/i.test(c.data.fgColor)?c.data.fgColor:undefined,
+                  bg:/^#[0-9a-f]{3,8}$/i.test(c.data.bgColor)?c.data.bgColor:undefined
+                }))
+              }))}));
             });
-            for (const v of result) record(advisories,phase,'axe '+v.id+' ('+v.impact+', '+v.count+' nodes)');
+            for (const v of result) {
+              record(advisories,phase,'axe '+v.id+' ('+v.impact+', '+v.count+' nodes)');
+              for (const n of v.nodes) diagnostics.add(v.id + ': ' + n.target + ' ' + JSON.stringify(n.contrast));
+            }
             // Inspect visible local images; ignore lazy images not yet requested.
             const broken = await page.locator('img').evaluateAll(nodes => nodes.some(n =>
               n.complete && n.naturalWidth === 0 && n.currentSrc.startsWith(location.origin+'/')));
@@ -65,10 +119,11 @@ async function main() {
       await context.close();
     }
   } finally { await browser.close(); }
-  console.log('Browser checks completed: '+checked+'; representative pages: '+candidates.length);
+  console.log('Browser checks completed: '+checked+'; rendered pages: '+candidates.length);
+  for (const detail of [...diagnostics].sort().slice(0,100)) console.log('ACCESSIBILITY DETAIL: '+detail);
   for (const f of [...advisories].sort()) console.log('ADVISORY: '+f);
   for (const f of [...errors].sort()) console.error('ERROR: '+f);
   console.log(errors.size+' blocking browser findings; '+advisories.size+' advisory findings.');
-  if (errors.size || !checked) process.exitCode=1;
+  if (errors.size || advisories.size || checked !== candidates.length*6) process.exitCode=1;
 }
 main().catch(() => { console.error('Browser test infrastructure failed.'); process.exitCode=1; });

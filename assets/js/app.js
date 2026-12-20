@@ -8,6 +8,19 @@
   const programPageMap = { keaap: "keaap", zamdapp: "zamdapp", amtrip: "amtrip", trmtrip: "trmtrip" };
   const projectPageMap = Object.fromEntries(SITE_DATA.projects.map((project) => [`project-${project.id}`, project.id]));
   let lang = getStoredLanguage();
+  let selectedCountry = "Zambia";
+  const countryPageMap = Object.fromEntries(SITE_DATA.sites.map(site => ["country-" + slugCountry(site.country), site.country]));
+  function slugCountry(value) { return String(value).toLowerCase().replace(/[^a-z0-9]+/g, "-"); }
+  function countryHref(country) { return `country-${slugCountry(country)}.html`; }
+  function countryName(country) { return lang === "sw" && country === "United States" ? "Marekani" : country; }
+  function countrySummary(site) {
+    const sw = {
+      Zambia: "Shughuli nchini Zambia zinajumuisha utafiti wa kliniki, patholojia, uchunguzi, maabara, epidemiolojia na uchambuzi wa data kuhusu saratani zinazohusiana na VVU.",
+      Tanzania: "Shughuli nchini Tanzania zinajumuisha utafiti wa Kaposi sarcoma, ushirikiano katika onkolojia, patholojia, uchunguzi, mafunzo na utafiti wa kutafsiri matokeo ya kisayansi katika huduma.",
+      "United States": "Taasisi washirika nchini Marekani zinashirikiana katika usanifu wa utafiti, mafunzo, sayansi ya maabara, onkolojia ya virusi, patholojia, jenomiki ya saratani, biostatistiki, mifumo ya data, ushauri na usambazaji wa maarifa ya kisayansi."
+    };
+    return lang === "sw" ? sw[site.country] || site.summary : site.summary;
+  }
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
@@ -15,20 +28,34 @@
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+  function safeHref(value) {
+    const raw = String(value ?? "");
+    if (!raw || /[\s\\\u0000-\u001f\u007f]/.test(raw) || raw.startsWith("//")) return "#";
+    if (/^[a-z][a-z0-9+.-]*:/i.test(raw)) {
+      try {
+        const url = new URL(raw);
+        if (url.protocol !== "https:" || url.username || url.password) return "#";
+      } catch { return "#"; }
+    } else if (raw.startsWith("/")) return "#";
+    return esc(raw);
+  }
   const slug = (value) => String(value).toLowerCase().replaceAll(/[^a-z0-9]+/g, "-").replaceAll(/^-|-$/g, "");
 
   function getStoredLanguage() {
     try {
-      const stored = localStorage.getItem(storageKey);
-      return SITE_I18N[stored] ? stored : "en";
+      // Clear the former persistent preference, retaining only this tab’s session preference.
+      localStorage.removeItem(storageKey);
+      const stored = sessionStorage.getItem(storageKey);
+      return ["en", "sw"].includes(stored) ? stored : "en";
     } catch {
       return "en";
     }
   }
 
   function saveLanguage(next) {
-    try { localStorage.setItem(storageKey, next); } catch {}
+    try { sessionStorage.setItem(storageKey, next); } catch {}
   }
 
   function i18n() {
@@ -52,7 +79,7 @@
   }
 
   function setLanguage(nextLang) {
-    if (!SITE_I18N[nextLang]) return;
+    if (!["en", "sw"].includes(nextLang)) return;
     lang = nextLang;
     saveLanguage(nextLang);
     render();
@@ -75,14 +102,16 @@
 
   function titleForPage() {
     const copy = i18n();
+    if (Object.hasOwn(SITE_POLICIES, pageKey)) return `${SITE_POLICIES[pageKey][lang].title} | ${copy.siteTitle}`;
     if (pageKey === "profile") { const {investigator:p,fellow:f}=profileRecord(personKey); return `${p?.displayName || p?.name || f?.name || "Researcher"} | ${copy.siteTitle}`; }
+    if (Object.hasOwn(countryPageMap, pageKey)) return `${countryName(countryPageMap[pageKey])} | ${copy.siteTitle}`;
     const active = copy.nav.find((item) => item[2] === pageKey);
     if (active && pageKey !== "home") return `${active[0]} | ${copy.siteTitle}`;
-    if (programPageMap[pageKey]) {
+    if (Object.hasOwn(programPageMap, pageKey)) {
       const program = SITE_DATA.programs.find((item) => item.id === programPageMap[pageKey]);
       return `${program.name} | ${copy.siteTitle}`;
     }
-    if (projectPageMap[pageKey]) {
+    if (Object.hasOwn(projectPageMap, pageKey)) {
       const project = SITE_DATA.projects.find((item) => item.id === projectPageMap[pageKey]);
       return `${project.title} | ${copy.siteTitle}`;
     }
@@ -97,22 +126,22 @@
     const links = Object.fromEntries(copy.nav.map(([text, href, key]) => [key, [text, href, key]]));
     const extra = (text, href, key) => [text, href, key];
     const groups = [
-      [sw ? "Kuhusu" : "About", [links.about, links.organization, links.sites]],
+      [sw ? "Kuhusu" : "About", [links.about, links.organization, links.sites, ...SITE_DATA.sites.map(site => extra(countryName(site.country), countryHref(site.country), "country-" + slugCountry(site.country)))]],
       [sw ? "Utafiti" : "Research", [links.projects, links.facilities, extra(sw ? "Patholojia" : "Pathology", "pathology.html", "pathology"), extra(sw ? "Data na Biostatistiki" : "Data & Biostatistics", "data-core.html", "data-core")]],
       [sw ? "Programu" : "Programs", [links.programs, ...SITE_DATA.programs.map(p => extra(p.name, p.page, p.id))]],
       [sw ? "Watu" : "People", [extra(sw ? "Timu" : "Team", "team.html", "team"), links.training, extra(sw ? "Watafiti na wahitimu" : "Fellows and Alumni", "training.html#fellows-directory", "fellows")]],
       [sw ? "Rasilimali" : "Resources", [links.news, links.contact]]
     ];
-    const link = ([text, href, key]) => `<a class="nav-link ${navItemActive(key) ? "is-active" : ""}" ${pageKey === key ? 'aria-current="page"' : ''} href="${esc(href)}">${esc(text)}</a>`;
+    const link = ([text, href, key]) => `<a class="nav-link ${navItemActive(key) ? "is-active" : ""}" ${pageKey === key ? 'aria-current="page"' : ''} href="${safeHref(href)}">${esc(text)}</a>`;
     const group = ([name, items], i) => `<div class="nav-group"><button type="button" class="nav-group-toggle ${items.some(item => navItemActive(item[2])) ? 'is-active' : ''}" aria-expanded="false" aria-controls="nav-panel-${i}">${esc(name)}<span class="nav-chevron" aria-hidden="true"></span></button><div class="nav-panel" id="nav-panel-${i}" hidden>${items.map(link).join("")}</div></div>`;
     const header = $("#site-header");
     header.classList.add("swiss-header");
     header.innerHTML = `
-      <div class="header-utility"><div class="header-utility-inner"><span>${sw ? "Zambia · Tanzania · Marekani" : "Zambia · Tanzania · United States"}</span><div class="language-toggle" role="group" aria-label="${esc(label("language"))}"><button type="button" data-lang="en" aria-label="English" aria-pressed="${lang === "en"}">EN</button><button type="button" data-lang="sw" aria-label="Kiswahili" aria-pressed="${lang === "sw"}">SW</button></div></div></div>
+      <div class="header-utility"><div class="header-utility-inner"><span class="header-region">${sw ? "Zambia · Tanzania · Marekani" : "Zambia · Tanzania · United States"}</span><div class="language-toggle" role="group" aria-label="${esc(label("language"))}"><button type="button" data-lang="en" aria-label="EN — English" aria-pressed="${lang === "en"}">EN</button><button type="button" data-lang="sw" aria-label="SW — Kiswahili" aria-pressed="${lang === "sw"}">SW</button></div></div></div>
       <div class="header-inner">
-        <a class="brand" href="index.html" aria-label="${esc(copy.siteTitle)}"><span><strong>KEAAP–ZAMDAPP</strong><small>${esc(sw ? copy.siteTitle : "HIV-Associated Cancer Research Consortium")}</small></span></a>
+        <a class="brand" href="index.html" aria-label="${esc(copy.siteTitle)}"><span class="brand-mark" aria-hidden="true"></span><span class="sr-only">${esc(copy.siteTitle)}</span></a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span><span class="sr-only">${esc(label("menu"))}</span></button>
-        <nav class="primary-nav" id="primary-nav" aria-label="${esc(label("primaryNav"))}">${link(links.home)}${groups.slice(0,4).map(group).join("")}${link(links.publications)}${group(groups[4],4)}</nav>
+        <nav class="primary-nav" id="primary-nav" aria-label="${esc(label("primaryNav"))}">${link(links.home)}${groups.slice(0,4).map(group).join("")}${link(links.publications)}${link(links.contact)}</nav>
       </div>`;
     const nav = $("#primary-nav");
     const mobile = $(".nav-toggle");
@@ -135,8 +164,8 @@
   function navItemActive(key) {
     if (key === pageKey) return true;
     if (pageKey === "profile" && key === "team") return true;
-    if (key === "projects" && projectPageMap[pageKey]) return true;
-    if (key === "programs" && programPageMap[pageKey]) return true;
+    if (key === "projects" && Object.hasOwn(projectPageMap, pageKey)) return true;
+    if (key === "programs" && Object.hasOwn(programPageMap, pageKey)) return true;
     return false;
   }
 
@@ -145,25 +174,28 @@
     const sw = lang === "sw";
     const footerNotes = [copy.footer.disclaimer, copy.footer.funding].filter(Boolean);
     const links = Object.fromEntries(copy.nav.map(([text, href, key]) => [key, [text, href]]));
-    const item = ([text, href]) => `<li><a href="${esc(href)}">${esc(text)}</a></li>`;
+    const item = ([text, href]) => `<li><a href="${safeHref(href)}">${esc(text)}</a></li>`;
     const funding = SITE_DATA.nihFunding;
     const footer = $("#site-footer");
     footer.classList.add("swiss-footer");
     footer.innerHTML = `
       <div class="footer-inner footer-wrap">
-        <div class="footer-brand"><a href="index.html"><strong>KEAAP–ZAMDAPP</strong></a><p class="footer-title">${esc(copy.siteTitle)}</p><p>${esc(copy.tagline)}</p>${copy.reviewNote ? `<p class="review-note">${esc(copy.reviewNote)}</p>` : ""}</div>
+        <div class="footer-brand"><a href="index.html"><strong>${esc(copy.siteTitle)}</strong></a>${copy.reviewNote ? `<p class="review-note">${esc(copy.reviewNote)}</p>` : ""}</div>
         <nav aria-label="${esc(copy.footer.quickLinks)}"><h2>${esc(copy.footer.quickLinks)}</h2><ul>${copy.nav.slice(1).filter(([text,href,key]) => !["programs","contact"].includes(key)).map(([text,href]) => item([text,href])).join("")}${item([sw ? 'Timu' : 'Investigator directory','team.html'])}${item([sw ? 'Taasisi washirika' : 'Partner institutions','sites.html#partner-institutions'])}</ul></nav>
         <nav aria-label="${esc(copy.footer.programs)}"><h2>${esc(copy.footer.programs)}</h2><ul>${SITE_DATA.programs.map(p=>item([p.name,p.page])).join("")}${item([sw ? 'Watafiti na wahitimu' : 'Fellows and Alumni','training.html#fellows-directory'])}</ul></nav>
         <div><h2>${sw ? 'Mawasiliano' : 'Contact'}</h2><p>${sw ? 'Zambia · Tanzania · Marekani' : 'Zambia · Tanzania · United States'}</p><p><a href="contact.html">${sw ? 'Wasiliana na muungano' : 'Contact the consortium'} <span aria-hidden="true">↗</span></a></p></div>
       </div>
       <section class="footer-funding footer-wrap"><h2>${sw ? 'Ufadhili wa utafiti' : 'Research funding'}</h2><p>${sw ? 'Shughuli za utafiti na mafunzo zimeungwa mkono kupitia programu zinazofadhiliwa na NIH.' : 'Research and training activities have been supported through NIH-funded programs.'}</p><ul>${funding.programs.map(p=>`<li><strong>${esc(p.acronym)}</strong><span>${esc(p.award)} · ${esc(p.duration)}</span></li>`).join("")}</ul><p><a href="about.html#nih-funding">${sw ? 'Maelezo ya ufadhili' : 'Full funding and institutional context'} <span aria-hidden="true">↗</span></a></p>${footerNotes.map(note=>`<p>${esc(note)}</p>`).join("")}</section>
-      <div class="footer-bottom footer-wrap"><span>© ${new Date().getFullYear()} KEAAP–ZAMDAPP</span><a href="#site-header">${sw ? 'Rudi juu' : 'Back to top'} <span aria-hidden="true">↑</span></a></div>`;
+      <nav class="footer-policy-nav footer-wrap" aria-label="${sw ? 'Sera za tovuti' : 'Website policies'}"><ul>${Object.entries(SITE_POLICIES).map(([key, policy]) => `<li><a href="${key}.html" ${pageKey===key?'aria-current="page"':''}>${esc(policy[lang].title)}</a></li>`).join("")}</ul></nav>
+      <div class="footer-bottom footer-wrap"><span>© ${new Date().getFullYear()} ${sw ? "Muungano" : "Research Consortium"}</span><a href="#site-header">${sw ? 'Rudi juu' : 'Back to top'} <span aria-hidden="true">↑</span></a></div>`;
   }
 
   function renderMain() {
     const main = $("#main");
     if (pageKey === "profile") { main.innerHTML = renderIndividualProfile(); $$("details", main).forEach(d=>d.open=true); }
-    else if (pageKey === "home") main.innerHTML = renderHome();
+    else if (Object.hasOwn(SITE_POLICIES, pageKey)) main.innerHTML = renderPolicy();
+    else if (pageKey === "home") { main.innerHTML = renderHome(); bindResearchNetwork(); }
+    else if (Object.hasOwn(countryPageMap, pageKey)) main.innerHTML = renderCountryPortfolio(countryPageMap[pageKey]);
     else if (pageKey === "about") {
       main.innerHTML = renderAbout();
       bindAboutSpotlight();
@@ -171,8 +203,8 @@
     else if (pageKey === "programs") main.innerHTML = renderPrograms();
     else if (pageKey === "amtrip") main.innerHTML = renderAmtripPage();
     else if (pageKey === "trmtrip") main.innerHTML = renderTrmtripPage();
-    else if (programPageMap[pageKey]) main.innerHTML = renderProgramDetail(programPageMap[pageKey]);
-    else if (projectPageMap[pageKey]) main.innerHTML = renderProjectDetailPage(projectPageMap[pageKey]);
+    else if (Object.hasOwn(programPageMap, pageKey)) main.innerHTML = renderProgramDetail(programPageMap[pageKey]);
+    else if (Object.hasOwn(projectPageMap, pageKey)) main.innerHTML = renderProjectDetailPage(projectPageMap[pageKey]);
     else if (pageKey === "projects") {
       main.innerHTML = renderProjects();
       bindProjectsFilter();
@@ -188,7 +220,6 @@
     else if (pageKey === "organization") main.innerHTML = renderOrganization();
     else if (pageKey === "contact") {
       main.innerHTML = renderContact();
-      bindContactForm();
     } else if (pageKey === "team") { main.innerHTML = renderTeam(); bindTeamDirectory(); }
     else main.innerHTML = renderHome();
   }
@@ -202,7 +233,6 @@
       <section class="page-hero">
         <div class="section-inner narrow">
           ${reviewBanner()}
-          <p class="eyebrow">${esc(copy.eyebrow)}</p>
           <h1>${esc(copy.title)}</h1>
           <p class="lead">${esc(copy.intro)}</p>
         </div>
@@ -225,104 +255,85 @@
       { en: "Scientific investigation", sw: "Uchunguzi wa kisayansi", themes: ["Viral oncology", "Pathology and diagnostics", "Cancer epidemiology"] },
       { en: "Research capacity", sw: "Uwezo wa utafiti", themes: ["Biostatistics and data management", "Biobanking and tissue research", "Training and mentorship"] }
     ];
-    return `<div class="home-theme-domains">${domains.map(domain => `<section class="home-theme-domain"><h3>${esc(lang === "sw" ? domain.sw : domain.en)}</h3><ul role="list">${domain.themes.filter(theme => SITE_DATA.themes.includes(theme)).map(theme => `<li>${esc(theme)}</li>`).join("")}</ul></section>`).join("")}</div>`;
+    const themeSw = {"Kaposi sarcoma":"Kaposi sarcoma","Ocular surface squamous neoplasia":"Neoplasia ya seli bapa kwenye uso wa jicho (OSSN)","HIV-associated malignancies":"Saratani zinazohusiana na VVU","Viral oncology":"Onkolojia ya virusi","Pathology and diagnostics":"Patholojia na uchunguzi","Cancer epidemiology":"Epidemiolojia ya saratani","Biostatistics and data management":"Biostatistiki na usimamizi wa data","Biobanking and tissue research":"Uhifadhi wa sampuli na utafiti wa tishu","Training and mentorship":"Mafunzo na ushauri"};
+    return `<div class="home-theme-domains">${domains.map(domain => `<section class="home-theme-domain"><h3>${esc(lang === "sw" ? domain.sw : domain.en)}</h3><ul role="list">${domain.themes.filter(theme => SITE_DATA.themes.includes(theme)).map(theme => `<li>${esc(lang === "sw" ? themeSw[theme] || theme : theme)}</li>`).join("")}</ul></section>`).join("")}</div>`;
+  }
+
+  function portfolioLabels() {
+    return lang === "sw" ? ["Programu", "Miradi", "Watafiti na wahitimu", "Taasisi na miundombinu"] : ["Programs", "Projects", "Investigators & fellows", "Institutions & facilities"];
+  }
+
+  function renderResearchNetwork() {
+    const sw = lang === "sw";
+    const nodes = [["Zambia","bottom"],["Tanzania","bottom"],["United States","top"]];
+    const labelList = portfolioLabels();
+    const anchors = ["programs","projects","people","institutions"];
+    return `<section id="research-network" class="cs-section cs-network" aria-labelledby="network-heading"><div class="cs-wrap">
+      <h2 class="sr-only" id="network-heading">${sw ? "Nchi washirika" : "Partner countries"}</h2>
+      <div class="cs-network-grid"><div class="cs-triangle" aria-label="${sw ? "Nchi washirika" : "Partner countries"}">
+        ${nodes.map(([country,pos])=>`<a class="cs-node cs-node-${pos}" data-country-node="${esc(country)}" href="${countryHref(country)}" aria-controls="country-portfolio"><span class="cs-node-name">${esc(countryName(country))}</span><span aria-hidden="true">↗</span></a>`).join("")}
+      </div><div class="cs-network-panel" id="country-portfolio" hidden aria-label="${sw ? "Shughuli za utafiti" : "Research portfolio"}">
+        <p class="sr-only" id="network-selection" role="status" aria-live="polite">${esc(countryName(selectedCountry))}</p>
+        ${SITE_DATA.sites.map(site=>`<div class="cs-portfolio-panel" data-country-panel="${esc(site.country)}" ${site.country!==selectedCountry?'hidden':''}><p class="cs-portfolio-summary">${esc(countrySummary(site))} <a class="cs-text-link" href="${countryHref(site.country)}">${sw?"Maelezo ya nchi":"View country"} ↗</a></p><div class="cs-portfolio-links">${anchors.map((id,i)=>`<a href="${countryHref(site.country)}#${id}">${esc(labelList[i])}<span aria-hidden="true">→</span></a>`).join("")}</div></div>`).join("")}
+      </div></div>
+    </div></section>`;
+  }
+
+  function bindResearchNetwork() {
+    const nodes = $$("[data-country-node]");
+    nodes.forEach(node => node.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      selectedCountry = node.dataset.countryNode;
+      $("#country-portfolio").hidden = false;
+      nodes.forEach(n => n.dataset.countryNode === selectedCountry ? n.setAttribute("aria-current", "true") : n.removeAttribute("aria-current"));
+      $$("[data-country-panel]").forEach(panel => { panel.hidden = panel.dataset.countryPanel !== selectedCountry; });
+      $("#network-selection").textContent = countryName(selectedCountry);
+    }));
+  }
+
+  function renderCountryPortfolio(country) {
+    const sw = lang === "sw", site = SITE_DATA.sites.find(s=>s.country===country);
+    const labels = portfolioLabels();
+    const programs = SITE_DATA.programs.filter(p=>p.countries.includes(country));
+    const projects = SITE_DATA.projects.filter(p=>p.countries.includes(country));
+    const people = teamDirectory().filter(p=>p.country===country);
+    const fellowRecords = (SITE_DATA.fellowDirectory||[]).filter(f=>f.approved===true && f.country===country);
+    const mergedPeople = new Map(people.map(p=>[p.key,{name:p.displayName||p.name,detail:p.professionalTitle||p.roles.join(" · "),affiliation:p.affiliation}]));
+    fellowRecords.forEach(f=>{const key=fellowKey(f); if(!mergedPeople.has(key)) mergedPeople.set(key,{name:f.name,detail:f.program,affiliation:f.affiliation}); else {const p=mergedPeople.get(key); p.detail=[p.detail,f.program].filter(Boolean).join(" · ");}});
+    const facilities = SITE_DATA.labFacilities.filter(f=>f.location.includes(country)||f.location==="Cross-site");
+    const rows=(items,render)=>`<ul class="cs-directory-list">${items.map(render).join("")}</ul>`;
+    const linkRow=(href,title,detail="",extra="")=>`<li><a href="${safeHref(href)}">${esc(title)} <span aria-hidden="true">→</span></a>${detail?`<p lang="en">${esc(detail)}</p>`:""}${extra?`<p class="cs-caption" lang="en">${esc(extra)}</p>`:""}</li>`;
+    const section=(id,title,html)=>`<section id="${id}" class="cs-section"><div class="cs-wrap"><div class="cs-heading"><h2>${esc(title)}</h2></div>${html}</div></section>`;
+    return `<div class="cs-country-page"><section class="cs-country-hero"><div class="cs-wrap"><p class="cs-caption"><a href="index.html#research-network">${sw?"Mtandao wa utafiti":"Research network"}</a></p>${reviewBanner()}<h1>${esc(countryName(country))}</h1><p>${esc(countrySummary(site))}</p><nav class="cs-country-jump" aria-label="${sw?"Sehemu za ukurasa":"On this page"}">${["programs","projects","people","institutions"].map((id,i)=>`<a href="#${id}">${esc(labels[i])}</a>`).join("")}</nav></div></section>
+      ${section("programs",labels[0],rows(programs,p=>linkRow(p.page,p.name,p.summary,p.countries.map(countryName).join(" · "))))}
+      ${section("projects",labels[1],rows(projects,p=>linkRow(projectPageHref(p),p.title,"",p.countries.map(countryName).join(" · "))))}
+      ${section("people",labels[2],mergedPeople.size?rows([...mergedPeople],([key,p])=>linkRow(profileHref(key),p.name,p.detail,p.affiliation)):`<p>${sw?"Hakuna wasifu uliorodheshwa kwa sasa.":"No profiles currently listed for this country."}</p>`)}
+      ${section("institutions",labels[3],`<div class="cs-institution-grid"><div><h3>${sw?"Taasisi washirika":"Partner institutions"}</h3>${rows(site.institutions,name=>`<li lang="en">${esc(name)}</li>`)}<a class="cs-text-link" href="sites.html#site-${slugCountry(country)}">${sw?"Maelezo ya maeneo":"View site details"} →</a></div><div><h3>${sw?"Miundombinu ya utafiti":"Research facilities"}</h3>${rows(facilities,f=>`<li lang="en"><strong>${esc(f.name)}</strong><p>${esc(f.location)}</p></li>`)}<a class="cs-text-link" href="facilities.html">${sw?"Maelezo ya miundombinu":"View facility details"} →</a></div></div>`)}
+    </div>`;
   }
 
   function renderHome() {
-    const copy = pageCopy("home");
-    return `
-      <section class="hero">
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-          ${reviewBanner()}
-          <p class="eyebrow">${esc(copy.eyebrow)}</p>
-          <h1>${esc(copy.title)}</h1>
-          <p>${esc(copy.intro)}</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="${esc(copy.primary[1])}">${esc(copy.primary[0])}</a>
-            <a class="button button-secondary" href="${esc(copy.secondary[1])}">${esc(copy.secondary[0])}</a>
-            ${copy.tertiary ? `<a class="button button-secondary" href="${esc(copy.tertiary[1])}">${esc(copy.tertiary[0])}</a>` : ""}
-          </div>
+    const copy = pageCopy("home"), sw = lang === "sw";
+    const values = [SITE_DATA.sites.length,SITE_DATA.programs.length,SITE_DATA.publications.length,projectGroups().length];
+    const metricLabels = sw ? ["Nchi washirika","Majukwaa ya utafiti na mafunzo","Rekodi za machapisho","Maeneo ya miradi yaliyoainishwa"] : SITE_DATA.homeImpactStats.map(s=>s.label);
+    return `<div class="cs-home">
+      <section class="cs-hero"><div class="cs-wrap cs-hero-grid">
+        <div class="cs-hero-copy"><h1 class="discovery-title">${sw ? "Muungano wa Utafiti wa Saratani Zinazohusiana na VVU" : "HIV-Associated<br>Cancer Research<br><em>Consortium</em>"}</h1><div class="cs-hero-actions"><a class="cs-primary" href="research.html">${sw?"Chunguza utafiti":"Explore research"} <span aria-hidden="true">→</span></a></div></div>
+        <figure class="cs-hero-photo"><img width="1672" height="941" fetchpriority="high" src="assets/img/luminous-cell.webp" alt="${sw?"Taswira ya kisanii ya seli yenye mwanga wa buluu":"Artistic illustration of a luminous blue cell"}"></figure>
+      </div></section>
+      ${renderResearchNetwork()}
+      <section class="cs-section cs-publications"><div class="cs-wrap"><div class="cs-heading"><h2>${esc(copy.publicationsTitle)}</h2><a class="cs-text-link cs-all-publications" href="publications.html">${sw?"Machapisho yote":"View all"} <span aria-hidden="true">↗</span></a></div><div class="cs-publication-grid">${latestPublications(2).map(pub=>{const url=publicationArticleUrl(pub,publicationIds(pub));return `<article class="cs-publication" lang="en"><p class="cs-journal">${esc(pub.journal)}</p><h3>${esc(pub.title)}</h3>${url?`<a class="cs-text-link" href="${safeHref(url)}" target="_blank" rel="noopener noreferrer" lang="${lang}">${sw?"Soma makala":"View article"} <span aria-hidden="true">↗</span></a>`:""}</article>`;}).join("")}</div></div></section>
+      <section class="cs-section cs-metrics"><div class="cs-wrap"><div class="cs-heading"><h2>${esc(copy.impactTitle)}</h2></div><div class="cs-metric-grid">${values.map((value,i)=>`<div class="cs-metric"><strong>${value}</strong><h3>${esc(metricLabels[i])}</h3></div>`).join("")}</div></div></section>
+      <section class="cs-section cs-themes"><div class="cs-wrap"><div class="cs-heading"><h2>${esc(copy.themeTitle)}</h2></div>${renderHomeThemeDomains()}</div></section>
+      <section class="cs-section cs-community" aria-label="${sw?"Ushirikiano na maendeleo ya watafiti":"People, training and collaboration"}"><div class="cs-wrap cs-community-grid">
+        <article class="cs-community-feature"><a class="cs-community-link" href="team.html"><div><h2>${sw?"Watu wanaoendeleza sayansi":"The people behind the science"}</h2><p>${sw?"Watafiti na wahitimu kutoka taasisi washirika.":"Investigators, researchers and fellows across our partner institutions."}</p></div><span class="cs-community-action">${sw?"Fahamu timu":"Meet the team"} <span aria-hidden="true">→</span></span></a></article>
+        <div class="cs-community-pathways">
+          <article><a class="cs-community-link" href="training.html"><div><h2>${sw?"Kujenga kizazi kijacho":"Building the next generation"}</h2><p>${sw?"Ufadhili wa mafunzo na ushauri kwa watafiti wanaochipukia.":"Fellowships and mentorship for emerging researchers."}</p></div><span class="cs-community-action">${sw?"Chunguza mafunzo":"Explore training"} <span aria-hidden="true">→</span></span></a></article>
+          <article><a class="cs-community-link" href="contact.html"><div><h2>${sw?"Shirikiana nasi":"Collaborate with us"}</h2><p>${sw?"Wasiliana nasi kuhusu utafiti na ushirikiano.":"Connect with our team about research and partnership opportunities."}</p></div><span class="cs-community-action">${sw?"Wasiliana nasi":"Get in touch"} <span aria-hidden="true">→</span></span></a></article>
         </div>
-        <figure class="home-hero-photo">
-          <img width="1670" height="941" fetchpriority="high" src="assets/img/consortium-research-hero.png" alt="${esc(lang === "sw" ? "Mchoro wa dunia, vifaa vya maabara na riboni zenye rangi za Zambia, Tanzania na Marekani" : "Illustrated globe, laboratory equipment and ribbons in the national colours of Zambia, Tanzania and the United States")}">
-          <figcaption>${esc(lang === "sw" ? "Ushirikiano wa mabara katika utafiti wa saratani zinazohusiana na VVU na mafunzo." : "A transcontinental partnership for HIV-associated cancer research and training.")}</figcaption>
-        </figure>
-      </section>
-      <section class="section section-compact home-mission">
-        <div class="section-inner">
-          <div class="mission-strip">
-            <p class="eyebrow">${esc(label("mission"))}</p>
-            <h2>${esc(copy.introTitle)}</h2>
-            <p>${esc(copy.introText)}</p>
-          </div>
-        </div>
-      </section>
-      <section class="section section-muted section-compact home-programs">
-        <div class="section-inner">
-          ${sectionHeader(copy.programTitle, i18n().tagline)}
-          <div class="home-program-grid">${renderHomeProgramCards()}</div>
-        </div>
-      </section>
-      <section class="section home-pillars">
-        <div class="section-inner">
-          ${sectionHeader(copy.pillarTitle, copy.pillarIntro)}
-          <div class="pillar-grid">${SITE_DATA.homePillars.map(renderPillarCard).join("")}</div>
-        </div>
-      </section>
-      <section class="section home-themes">
-        <div class="section-inner">
-          ${sectionHeader(copy.themeTitle)}
-          ${renderHomeThemeDomains()}
-        </div>
-      </section>
-      <section class="section section-muted section-compact home-geography">
-        <div class="section-inner">
-          ${sectionHeader(copy.whereTitle, copy.whereIntro)}
-          <div class="country-grid">${SITE_DATA.sites.map(renderCountryCard).join("")}</div>
-          <div class="section-action"><a class="button button-outline" href="sites.html#partner-institutions">${lang === "sw" ? "Tazama taasisi washirika" : "Explore partner institutions"}</a></div>
-        </div>
-      </section>
-      <section class="section home-impact">
-        <div class="section-inner">
-          ${sectionHeader(copy.impactTitle, copy.impactIntro)}
-          <div class="impact-grid">${SITE_DATA.homeImpactStats.map(renderImpactCard).join("")}</div>
-        </div>
-      </section>
-      <section class="section">
-        <div class="section-inner feature-band">
-          <div>
-            <p class="eyebrow">${esc(pageCopy("training").eyebrow)}</p>
-            <h2>${esc(copy.trainingTitle)}</h2>
-            <p>${esc(copy.trainingText)}</p>
-          </div>
-          <a class="button button-primary" href="training.html">${esc(pageCopy("training").title)}</a>
-        </div>
-      </section>
-      <section class="section section-muted section-compact home-publications">
-        <div class="section-inner">
-          ${sectionHeader(copy.publicationsTitle)}
-          <div class="home-latest-publications">${latestPublications(5).map(renderHomePublication).join("")}</div>
-          <p class="home-publications-note">${esc(lang === "sw" ? "Mpangilio unategemea tarehe zilizopo katika hifadhidata ya machapisho." : "Ordered by available publication dates in the consortium database.")}</p>
-          <div class="section-action"><a class="button button-primary" href="publications.html">${esc(label("viewAll"))}</a></div>
-        </div>
-      </section>
-      <section class="section">
-        <div class="section-inner">
-          <div class="home-contact-cta">
-            <div>
-              <p class="eyebrow">${esc(pageCopy("contact").eyebrow)}</p>
-              <h2>${esc(copy.contactTitle)}</h2>
-              <p>${esc(copy.contactText)}</p>
-            </div>
-            <div class="cta-actions">
-              <a class="button button-primary" href="${esc(copy.contactPrimary[1])}">${esc(copy.contactPrimary[0])}</a>
-              <a class="button button-outline" href="${esc(copy.contactSecondary[1])}">${esc(copy.contactSecondary[0])}</a>
-            </div>
-          </div>
-        </div>
-      </section>
-    `;
+      </div></section>
+    </div>`;
   }
 
   function renderPillarCard(pillar) {
@@ -331,20 +342,6 @@
         <span class="card-accent" aria-hidden="true"></span>
         <h3>${esc(pillar.title)}</h3>
         <p>${esc(pillar.text)}</p>
-      </article>
-    `;
-  }
-
-  function renderCountryCard(site) {
-    return `
-      <article class="card country-card">
-        ${site.homeImage ? `<figure class="home-country-figure"><div class="home-country-photo" data-country="${esc(slug(site.country))}"><img src="${esc(site.homeImage)}" alt="${esc(site.homeImageAlt)}" loading="lazy"></div><figcaption>${lang === "sw" ? "Kliniki ya Kaposi Sarcoma, Zambia" : "Kaposi Sarcoma Clinic, Zambia"}</figcaption></figure>` : `<div class="home-country-photo" data-country="${esc(slug(site.country))}">
-          <svg viewBox="0 0 48 40" width="48" height="40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="44" height="36"/><circle cx="15" cy="12" r="4"/><path d="M3 32l12-12 9 9 8-13 13 16"/></svg>
-          <span>${lang === "sw" ? "Picha itaongezwa" : "Photograph to be added"}</span>
-        </div>`}
-        <h3>${esc(site.country)}</h3>
-        <p>${esc(site.summary)}</p>
-        <div class="tag-list">${site.programs.map((item) => `<span>${esc(item)}</span>`).join("")}</div>
       </article>
     `;
   }
@@ -367,7 +364,6 @@
         <div class="section-inner">
           <div class="about-thesis">
             <div>
-              <p class="eyebrow">${esc(copy.thesisEyebrow)}</p>
               <h2>${esc(copy.thesisTitle)}</h2>
               <p>${esc(copy.thesisText)}</p>
             </div>
@@ -381,7 +377,6 @@
       <section class="section section-muted about-place-section">
         <div class="section-inner about-place-layout">
           <div>
-            <p class="eyebrow">${esc(copy.imagePanelTitle)}</p>
             <h2>${esc(copy.placeTitle)}</h2>
             <p>${esc(copy.placeText)}</p>
           </div>
@@ -417,7 +412,6 @@
       <section class="page-hero about-hero">
         <div class="section-inner about-hero-layout">
           <div class="about-hero-copy">
-            <p class="eyebrow">${esc(copy.eyebrow)}</p>
             <h1>${esc(copy.title)}</h1>
             <p class="lead">${esc(copy.intro)}</p>
             ${spotlights.length ? `
@@ -538,7 +532,6 @@
           </div>
           <div class="associated-support about-associated-support">
             <div class="associated-support-header">
-              <p class="eyebrow">${esc(funding.associatedTitle)}</p>
               <h3>${esc(funding.associatedTitle)}</h3>
             </div>
             <div class="associated-support-grid">
@@ -578,7 +571,6 @@
           </div>
           <div class="associated-support">
             <div class="associated-support-header">
-              <p class="eyebrow">${esc(funding.associatedTitle)}</p>
               <h3>${esc(funding.associatedTitle)}</h3>
             </div>
             <div class="associated-support-grid">
@@ -703,13 +695,11 @@
       <section class="section">
         <div class="section-inner split-intro">
           <div>
-            <p class="eyebrow">Background and Rationale</p>
             <h2>${esc(program.fullName)}</h2>
             <p>${esc(page.background)}</p>
           </div>
           <div class="feature-band compact-feature">
             <div>
-              <p class="eyebrow">Program Goal</p>
               <h2>Training and research capacity</h2>
               <p>${esc(page.goal)}</p>
             </div>
@@ -741,7 +731,6 @@
             <figcaption>${esc(lang === "sw" ? "Mkutano wa wafadhiliwa wa AMTRIP Zambia" : "AMTRIP Zambia fellowship meeting")}</figcaption>
           </figure>
           <div>
-            <p class="eyebrow">${esc(lang === "sw" ? "Jumuiya ya AMTRIP" : "AMTRIP Community")}</p>
             <h2 id="amtrip-meeting-heading">${esc(lang === "sw" ? "Mkutano wa wafadhiliwa na Profesa Charles Wood" : "Fellowship meeting with Professor Charles Wood")}</h2>
             <p>${esc(lang === "sw" ? "AMTRIP Zambia: mafunzo ya utafiti, ushauri na ushirikiano wa kisayansi." : "AMTRIP Zambia: research training, mentorship and scientific collaboration.")}</p>
           </div>
@@ -764,7 +753,6 @@
         <div class="section-inner">
           <div class="feature-band">
             <div>
-              <p class="eyebrow">Regional Impact</p>
               <h2>Strengthening Zambia-led cancer research</h2>
               <p>${esc(page.impact)}</p>
             </div>
@@ -808,13 +796,11 @@
       <section class="section">
         <div class="section-inner split-intro">
           <div>
-            <p class="eyebrow">Background and Rationale</p>
             <h2>${esc(program.fullName)}</h2>
             <p>${esc(page.background)}</p>
           </div>
           <div class="feature-band compact-feature">
             <div>
-              <p class="eyebrow">Program Objective</p>
               <h2>Training and research capacity in Tanzania</h2>
               <p>${esc(page.goal)}</p>
             </div>
@@ -847,7 +833,7 @@
       </section>
       <section class="section section-muted">
         <div class="section-inner">
-          ${renderProgramImageFeature(page.teamImage, "TAMTRP Training Community", "The Tanzania training program brings together ORCI teams, trainees, mentors, and collaborating partners to strengthen cancer research capacity.")}
+          ${sectionHeader("TAMTRP Training Community", "The Tanzania training program brings together ORCI teams, trainees, mentors, and collaborating partners to strengthen cancer research capacity.")}
         </div>
       </section>
       <section class="section">
@@ -867,7 +853,6 @@
         <div class="section-inner">
           <div class="feature-band">
             <div>
-              <p class="eyebrow">Program Impact</p>
               <h2>Preparing for genomics-informed cancer research</h2>
               <p>${esc(page.impact)}</p>
             </div>
@@ -971,19 +956,19 @@
     };
     const source = SITE_DATA.organizationChart.sections.find(section => section.title === sourceTitles[project.id]);
     const people = source ? source.people : [];
-    const pending = sw ? "Inasubiri uthibitisho" : "Pending confirmation";
+    if (!people.length) return "";
     return `<section class="section section-muted project-organization" aria-labelledby="project-org-title">
       <div class="section-inner">
         <div class="section-header"><h2 id="project-org-title">${sw ? "Muundo wa mradi" : "Project Organization"}</h2></div>
         <div class="project-org-chart">
-          <div class="project-org-root"><p class="eyebrow">${esc(project.program)}</p><h3>${esc(project.title)}</h3></div>
+          <div class="project-org-root"><h3>${esc(project.title)}</h3></div>
           <div class="project-org-connector" aria-hidden="true"></div>
           <div class="project-org-members">
             <h3>${sw ? "Timu ya mradi" : "Project team"}</h3>
-            ${people.length ? `<ul class="project-org-people">${people.map(renderOrganizationPerson).join("")}</ul>` : `<div class="project-org-placeholder"><span class="org-portrait" aria-hidden="true">—</span><div><strong>${pending}</strong><p>${sw ? "Majina na majukumu ya timu" : "Team members and roles"}</p><p>ORCID: ${sw ? "inasubiri" : "pending"}</p></div></div>`}
+            <ul class="project-org-people">${people.map(renderOrganizationPerson).join("")}</ul>
           </div>
         </div>
-        <p class="project-org-note">${sw ? "Muundo wa uongozi na mahusiano ya kuripoti yanasubiri uthibitisho. Mistari inaonyesha uhusiano na mradi pekee." : "Leadership and reporting relationships are pending confirmation. The connector indicates project membership, not a reporting line."}</p>
+        <p class="project-org-note">${sw ? "Mistari inaonyesha uhusiano na mradi, si muundo wa uongozi." : "The connector indicates project membership, not a reporting line."}</p>
       </div>
     </section>`;
   }
@@ -1022,7 +1007,7 @@
   function renderFacilityCard(facility) {
     return `
       <article class="card facility-card" data-fit="${esc(facility.fit || "cover")}">
-        <img src="${esc(facility.image || "assets/img/site-placeholder.svg")}" alt="${esc(facility.alt || facility.name)}">
+        ${facility.image ? `<img src="${esc(facility.image)}" alt="${esc(facility.alt || facility.name)}">` : ""}
         <div>
           <p class="tag">${esc(facility.location)}</p>
           <h3>${esc(facility.name)}</h3>
@@ -1083,15 +1068,19 @@
     const records = (SITE_DATA.fellowDirectory || []).filter(f => f.approved === true && f.name && ["AMTRIP", "TRMTRIP/TAMTRP"].includes(f.program));
     const opts = (values, all) => `<option value="">${esc(all)}</option>${values.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join("")}`;
     return `<div id="fellows-directory" class="fellows-directory">
-      <p class="eyebrow">${t("RESEARCH TRAINING", "MAFUNZO YA UTAFITI")}</p><h2>${t("Fellows and Alumni", "Watafiti na wahitimu")}</h2>
+      <h2>${t("Fellows and Alumni", "Watafiti na wahitimu")}</h2>
       <form id="fellows-filter" class="fellows-filter"><label>${t("Search", "Tafuta")}<input id="fellows-search" type="search" placeholder="${t("Name, institution or research interest", "Jina, taasisi au eneo la utafiti")}"></label>
       <label>${t("Programme", "Programu")}<select data-filter="program">${opts(["AMTRIP", "TRMTRIP/TAMTRP"],t("All programmes","Programu zote"))}</select></label>
       <label>${t("Status", "Hali")}<select data-filter="status"><option value="">${t("All statuses","Hali zote")}</option><option value="Current fellow">${t("Current fellow","Mtafiti wa sasa")}</option><option value="Alumni">${t("Alumni","Wahitimu")}</option></select></label>
       <label>${t("Cohort", "Kundi")}<select data-filter="cohort">${opts([...new Set(records.map(f=>String(f.cohort||"")).filter(Boolean))].sort().reverse(),t("All cohorts","Makundi yote"))}</select></label><button type="reset" class="button button-secondary">${t("Clear filters","Futa vichujio")}</button></form>
       <p id="fellows-count" role="status" aria-live="polite"></p><div id="fellows-results" class="fellows-grid">${records.sort((a,b)=>a.name.localeCompare(b.name)).map(renderFellowProfile).join("")}</div>
-      <p id="fellows-empty">${records.length ? t("No matching fellows.","Hakuna watafiti wanaolingana.") : t("Fellow profiles will be added after confirmation.","Wasifu utaongezwa baada ya uthibitisho.")}</p>
-      ${records.length ? "" : `<div class="fellows-template"><p class="eyebrow">${t("PROFILE TEMPLATE — NOT A FELLOW RECORD", "MFANO WA WASIFU — SI REKODI YA MTAFITI")}</p><div class="fellow-portrait"><img src="assets/img/profile-placeholder.svg" alt=""></div><h3>${t("Fellow name", "Jina la mtafiti")}</h3><p>${t("Affiliation · Country · Cohort", "Taasisi · Nchi · Kundi")}</p><p>ORCID: ${t("pending","inasubiri")}</p></div>`}
+      <p id="fellows-empty">${t("No matching fellows.","Hakuna watafiti wanaolingana.")}</p>
     </div>`;
+  }
+  function fellowMembership(f) {
+    const sw = lang === "sw";
+    const status = f.status === "Current fellow" ? (sw ? "Mtafiti wa sasa" : "Current fellow") : f.status === "Alumni" ? (sw ? "Wahitimu" : "Alumni") : "";
+    return [status, f.cohort ? (sw ? "Kundi: " : "Cohort: ") + f.cohort : ""].filter(Boolean).join(" · ");
   }
   function renderFellowProfile(f) {
     const t = (en, sw) => lang === "sw" ? sw : en;
@@ -1102,7 +1091,7 @@
     const fields = [[t("Qualifications","Sifa za kitaaluma"),f.qualifications],[t("Research interests","Maslahi ya utafiti"),f.interests],[t("Research project","Mradi wa utafiti"),f.project],[t("Mentors","Washauri"),f.mentors],[t("Publications","Machapisho"),f.publications],[t("Biography","Wasifu"),f.bio]];
     const publications = Array.isArray(f.publicationRecords) ? f.publicationRecords : [];
     const publicationList = publications.length ? `<h4>${t("Selected publications", "Machapisho teule")} (${publications.length})</h4><ol class="fellow-publications">${publications.map(p => `<li><strong>${esc(p.title)}</strong><p>${esc(p.authors)}. ${esc(p.journal)} (${esc(p.year)}).</p>${/^10\.\d{4,9}\/[-.\w;()/:]+$/i.test(p.doi||"") ? `<a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener noreferrer">DOI: ${esc(p.doi)} ↗</a>` : ""}</li>`).join("")}</ol>` : "";
-    return `<article class="fellow-record" data-program="${esc(f.program)}" data-status="${esc(f.status)}" data-cohort="${esc(f.cohort)}"><div class="fellow-portrait"><img src="${esc(image)}" alt="" loading="lazy"></div><div><p class="eyebrow">${esc(f.program)}</p><h3>${esc(f.name)}</h3><p>${esc([f.affiliation,f.country].filter(Boolean).join(" · "))}</p><p>${esc(f.status === "Current fellow" ? t("Current fellow","Mtafiti wa sasa") : f.status === "Alumni" ? t("Alumni","Wahitimu") : t("Status pending","Hali inasubiri"))} · ${t("Cohort","Kundi")}: ${esc(f.cohort||t("pending","inasubiri"))}</p><p>${valid ? `<a href="https://orcid.org/${esc(id)}" target="_blank" rel="noopener noreferrer">ORCID: ${esc(id)} ↗</a>` : `ORCID: ${t("pending","inasubiri")}`}</p><details><summary>${t("View fellow profile","Tazama wasifu")}</summary><dl>${fields.filter(([_,v])=>v).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>${publicationList}</details>${pageKey!=="profile"?`<p><a href="${profileHref(fellowKey(f))}">${t("Individual profile page","Ukurasa wa wasifu")} ↗</a></p>`:""}</div></article>`;
+    return `<article class="fellow-record" data-program="${esc(f.program)}" data-status="${esc(f.status)}" data-cohort="${esc(f.cohort)}"><div class="fellow-portrait"><img src="${esc(image)}" alt="" loading="lazy"></div><div><h3>${esc(f.name)}</h3><p>${esc([f.program,f.affiliation,f.country].filter(Boolean).join(" · "))}</p>${fellowMembership(f) ? `<p>${esc(fellowMembership(f))}</p>` : ""}${valid ? `<p><a href="https://orcid.org/${esc(id)}" target="_blank" rel="noopener noreferrer">ORCID: ${esc(id)} ↗</a></p>` : ""}${fields.some(([_,v])=>v)||publicationList ? `<details><summary>${t("View fellow profile","Tazama wasifu")}</summary>${fields.some(([_,v])=>v)?`<dl>${fields.filter(([_,v])=>v).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`:""}${publicationList}</details>` : ""}${pageKey!=="profile"?`<p><a href="${profileHref(fellowKey(f))}">${t("Individual profile page","Ukurasa wa wasifu")} ↗</a></p>`:""}</div></article>`;
   }
   function bindFellowDirectory() {
     const form = $("#fellows-filter"), search = $("#fellows-search"), cards = $$(".fellow-record"), empty = $("#fellows-empty"), count = $("#fellows-count");
@@ -1184,7 +1173,6 @@
           ${pmcid ? `<a href="https://pmc.ncbi.nlm.nih.gov/articles/${esc(pmcid)}/" target="_blank" rel="noopener noreferrer">PMC: ${esc(pmcid)} ↗</a>` : ""}
           <button type="button" data-citation-export="${index}">${esc(t("Download citation (.txt)","Pakua nukuu (.txt)"))}</button>
         </div>
-        ${!doi && !pmid && !pmcid ? `<p class="citation-pending">${esc(t("Article identifiers pending", "Vitambulisho vya makala vinasubiriwa"))}</p>` : ""}
       </div>
     </article>`;
   }
@@ -1232,22 +1220,6 @@
     `;
   }
 
-  function renderProgramImageFeature(image, title, text) {
-    return `
-      <div class="program-image-feature">
-        <figure class="site-image-card program-feature-figure">
-          <img src="${esc(image.src)}" alt="${esc(image.alt)}">
-          <figcaption>${esc(image.caption)}</figcaption>
-        </figure>
-        <div>
-          <p class="eyebrow">Program Community</p>
-          <h2>${esc(title)}</h2>
-          <p>${esc(text)}</p>
-        </div>
-      </div>
-    `;
-  }
-
   function renderDataCore() {
     const copy = pageCopy("data-core");
     return `
@@ -1281,7 +1253,6 @@
         <div class="section-inner">
           <div class="feature-band">
             <div>
-              <p class="eyebrow">${esc(label("biobankResearch"))}</p>
               <h2>${esc(copy.biobankTitle)}</h2>
               <p>${esc(copy.biobankText)}</p>
               <p><a href="project-keaap-kshv-reservoirs.html#zambia-ks-clinic">${lang === "sw" ? "Kliniki ya Kaposi Sarcoma, Zambia" : "Kaposi Sarcoma Clinic, Zambia — pathology and biospecimen storage"}</a></p>
@@ -1311,65 +1282,28 @@
     `;
   }
 
+  function renderPolicy() {
+    const sw = lang === "sw";
+    const policy = SITE_POLICIES[pageKey][lang];
+    const link = (href, text) => `<a href="${safeHref(href)}">${esc(text)}</a>`;
+    return `${pageHero({eyebrow:sw?"Sera za tovuti":"Website policies",title:policy.title,intro:policy.intro})}
+      <section class="section policy-section"><article class="section-inner narrow policy-copy">${policy.sections.map(([heading,text],index) => `<section><h2>${esc(heading)}</h2><p>${esc(text)}</p>
+      ${pageKey==="privacy" && index===2 ? `<p>${link("https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",sw?"Sera ya faragha ya GitHub":"GitHub privacy statement")}</p>` : ""}
+      ${pageKey==="accessibility" && index===1 ? `<p>${link("https://www.w3.org/TR/WCAG22/","WCAG 2.2")}</p>` : ""}
+      ${pageKey==="terms" && index===4 ? `<p>${link("copyright.html",SITE_POLICIES.copyright[lang].title)}</p>` : ""}
+      </section>`).join("")}<p><a class="button button-primary" href="contact.html">${sw?"Hali ya mawasiliano":"Contact information"}</a></p></article></section>`;
+  }
+
   function renderContact() {
     const sw = lang === "sw";
     const t = (en, kis) => sw ? kis : en;
     const copy = pageCopy("contact");
-    const topics = [["General enquiry","Swali la jumla"],["Research collaboration","Ushirikiano wa utafiti"],["AMTRIP fellowship","Mafunzo ya AMTRIP"],["TRMTRIP / TAMTRP fellowship","Mafunzo ya TRMTRIP / TAMTRP"],["Data access enquiry","Ombi la kupata data"],["Biospecimen access enquiry","Ombi la sampuli za kibaolojia"],["Publications","Machapisho"],["Website feedback","Maoni kuhusu tovuti"],["Other","Nyingine"]];
-    return `${pageHero({...copy, intro:t("For collaboration, training, publication or program-related inquiries.","Kwa maswali kuhusu ushirikiano, mafunzo, machapisho au programu.")})}
+    return `${pageHero({...copy, intro:t("Research collaboration, training and institutional partnerships.","Ushirikiano wa utafiti, mafunzo na ushirikiano wa taasisi.")})}
       <section class="section"><div class="section-inner narrow">
-        <h2>${t("Send an enquiry","Tuma swali")}</h2>
-        <p>${t("Fields marked * are required.","Sehemu zenye * ni lazima.")}</p>
-        <form id="consortium-contact" class="contact-form" action="https://formspree.io/f/mdezowbk" method="POST" aria-describedby="contact-privacy">
-          <label for="contact-name">${t("Full name","Jina kamili")} *</label>
-          <input id="contact-name" name="name" autocomplete="name" required maxlength="150">
-          <label for="contact-email">${t("Email address","Barua pepe")} *</label>
-          <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254">
-          <label for="contact-org">${t("Institution or organisation","Taasisi au shirika")}</label>
-          <input id="contact-org" name="institution" autocomplete="organization" maxlength="200">
-          <label for="contact-country">${t("Country","Nchi")}</label>
-          <input id="contact-country" name="country" autocomplete="country-name" maxlength="100">
-          <label for="contact-topic">${t("Nature of enquiry","Aina ya swali")} *</label>
-          <select id="contact-topic" name="topic" required><option value="">${t("Select enquiry type","Chagua aina ya swali")}</option>${topics.map(([en,kis])=>`<option value="${esc(en)}">${esc(t(en,kis))}</option>`).join("")}</select>
-          <label for="contact-message">${t("Message","Ujumbe")} *</label>
-          <textarea id="contact-message" name="message" rows="6" required maxlength="3000" aria-describedby="contact-privacy"></textarea>
-          <input type="hidden" name="_subject" value="KEAAP-ZAMDAPP website enquiry">
-          <div hidden><label for="contact-trap">Leave empty</label><input id="contact-trap" name="_gotcha" tabindex="-1" autocomplete="off"></div>
-          <p id="contact-privacy">${t("Do not submit patient-identifiable information, medical records, confidential research data or specimens. Your enquiry is transmitted through Formspree, a third-party form service, for the purpose of responding to your message.","Usitume taarifa zinazomtambulisha mgonjwa, rekodi za matibabu, data za siri za utafiti au sampuli. Ujumbe wako unatumwa kupitia Formspree, huduma ya nje, kwa madhumuni ya kujibu swali lako.")} <a href="https://formspree.io/legal/privacy-policy/">${t("Formspree privacy policy","Sera ya faragha ya Formspree")}</a>.</p>
-          <label class="checkbox-row" for="contact-consent"><input id="contact-consent" type="checkbox" name="consent" value="yes" required><span>${t("I agree to the use of my submitted information to respond to this enquiry.","Ninakubali taarifa nilizotuma zitumike kujibu swali hili.")} *</span></label>
-          <button type="submit" class="button button-primary">${t("Submit enquiry","Tuma swali")}</button>
-          <p class="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
-        </form>
+        <h2>${t("Online enquiries are temporarily unavailable","Huduma ya mawasiliano mtandaoni haipatikani kwa sasa")}</h2>
+        <p>${t("The contact form is disabled while we complete our website security and privacy checks. Please do not send personal health information, patient records or confidential research data.","Fomu ya mawasiliano imezimwa kwa muda tunapokamilisha ukaguzi wa usalama na faragha wa tovuti. Tafadhali usitume taarifa binafsi za afya, rekodi za wagonjwa au data za siri za utafiti.")}</p>
+        <p><a class="button button-primary" href="privacy.html">${t("Privacy Policy","Sera ya faragha")}</a></p>
       </div></section>`;
-  }
-
-  function bindContactForm() {
-    const form = $("#consortium-contact");
-    if (!form || typeof fetch !== "function") return;
-    const sw = lang === "sw";
-    const button = $("button[type=submit]", form);
-    const status = $(".form-status", form);
-    let sending = false;
-    form.addEventListener("submit", async event => {
-      event.preventDefault();
-      if (sending || !form.reportValidity()) return;
-      sending = true;
-      button.disabled = true;
-      status.textContent = sw ? "Inatuma..." : "Sending enquiry...";
-      try {
-        const response = await fetch(form.action, {method:"POST", body:new FormData(form), headers:{Accept:"application/json"}});
-        if (!response.ok) throw new Error("Submission failed");
-        const result = await response.json();
-        if (result.ok !== true) throw new Error("Submission not confirmed");
-        form.reset();
-        status.textContent = sw ? "Asante. Ujumbe wako umepokelewa na huduma ya fomu." : "Thank you. Your enquiry has been accepted by the form service.";
-      } catch (error) {
-        status.textContent = sw ? "Hatukuweza kuthibitisha utumaji. Ujumbe wako umehifadhiwa kwenye fomu; jaribu tena baadaye." : "We could not confirm submission. Your entries remain in the form. Please try again later; a retry may send a duplicate.";
-      } finally {
-        sending = false;
-        button.disabled = false;
-      }
-    });
   }
 
   function renderOrganization() {
@@ -1430,7 +1364,7 @@
       const check = (12 - total % 11) % 11;
       return raw[15] === (check === 10 ? "X" : String(check));
     })();
-    return `<div class="investigator-meta"><span>${esc(affiliation || (sw ? "Taasisi: inasubiri taarifa" : "Affiliation pending"))}</span><span>${esc(sw && country === "United States" ? "Marekani" : country || (sw ? "Nchi: inasubiri taarifa" : "Country pending"))}</span><span class="investigator-orcid">${valid ? `<span class="orcid-symbol" aria-hidden="true">iD</span><a href="https://orcid.org/${esc(id)}" target="_blank" rel="noopener noreferrer">${esc(id)} <span aria-hidden="true">↗</span></a>` : `<span class="orcid-symbol pending" aria-hidden="true">iD</span><span>${sw ? "ORCID: inasubiri" : "ORCID: pending"}</span>`}</span></div>`;
+    return `<div class="investigator-meta">${affiliation ? `<span>${esc(affiliation)}</span>` : ""}${country ? `<span>${esc(sw && country === "United States" ? "Marekani" : country)}</span>` : ""}${valid ? `<span class="investigator-orcid"><span class="orcid-symbol" aria-hidden="true">iD</span><a href="https://orcid.org/${esc(id)}" target="_blank" rel="noopener noreferrer">${esc(id)} <span aria-hidden="true">↗</span></a></span>` : ""}</div>`;
   }
 
   function renderOrganizationPerson(person) {
@@ -1441,7 +1375,7 @@
     const placeholder = collective ? `<svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="24" cy="14" r="5"/><circle cx="10" cy="19" r="3.5"/><circle cx="38" cy="19" r="3.5"/><path d="M14 37v-5a10 10 0 0 1 20 0v5M3 34v-4a7 7 0 0 1 9-7M45 34v-4a7 7 0 0 0-9-7"/></svg>` : esc(initials);
     return `
       <li class="org-person">
-        <div class="org-portrait" aria-hidden="true">${image && !image.endsWith("profile-placeholder.svg") ? `<img src="${esc(image)}" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="org-portrait-fallback" hidden>${placeholder}</div>` : placeholder}</div>
+        <div class="org-portrait" aria-hidden="true">${image && !image.endsWith("profile-placeholder.svg") ? `<img src="${esc(image)}" alt="" loading="lazy" data-portrait-fallback><div class="org-portrait-fallback" hidden>${placeholder}</div>` : placeholder}</div>
         <div class="org-person-details"><strong>${esc(investigatorProfile(person).displayName || person.name)}</strong>
         ${collective ? (details ? `<span>${esc(details)}</span>` : "") : `${person.role ? `<span>${esc(person.role)}</span>` : ""}${investigatorMetadata(person)}`}</div>
       </li>
@@ -1488,7 +1422,7 @@
   function renderDirectoryProfile(p) {
     const initials = p.name.split(/\s+/).map(v=>v[0]).slice(0,3).join("").toUpperCase();
     return `<article class="team-profile" data-key="${esc(p.key)}">
-      <div class="team-portrait" aria-hidden="true">${p.image && !p.image.endsWith("profile-placeholder.svg") ? `<img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>${esc(initials)}</span>` : esc(initials)}</div>
+      <div class="team-portrait" aria-hidden="true">${p.image && !p.image.endsWith("profile-placeholder.svg") ? `<img src="${esc(p.image)}" alt="" loading="lazy" data-portrait-fallback><span hidden>${esc(initials)}</span>` : esc(initials)}</div>
       <div class="team-profile-info"><h3>${esc(p.displayName || p.name)}</h3>${p.professionalTitle || p.roles.length ? `<p class="team-role">${esc(p.professionalTitle || p.roles.join(" · "))}</p>` : ""}${investigatorMetadata(p)}
         ${p.assignments.length ? `<ul class="team-memberships" aria-label="${lang === "sw" ? "Vikundi" : "Consortium groups"}">${p.assignments.map(g=>`<li>${esc(g)}</li>`).join("")}</ul>` : ""}${renderExtendedInvestigator(p)}${pageKey!=="profile"?`<p><a href="${profileHref(p.key)}">${lang === "sw" ? "Ukurasa wa wasifu" : "Individual profile page"} ↗</a></p>`:""}</div></article>`;
   }
@@ -1501,7 +1435,7 @@
     return `${pageHero({eyebrow:sw?"Wasifu wa mtafiti":"Researcher profile",title:name,intro:[title,affiliation,p?.country||f?.country].filter(Boolean).join(" · ")})}
     <section class="section team-directory"><div class="section-inner"><p><a href="team.html">${sw?"Orodha ya watafiti":"Investigator directory"}</a>${f?` · <a href="training.html?program=${encodeURIComponent(f.program)}#fellows-directory">${esc(f.program)} ${sw?"Watafiti na wahitimu":"Fellows and Alumni"}</a>`:""}</p>
     ${p?renderDirectoryProfile(p):renderFellowProfile(f)}
-    ${p&&f?`<p>${esc(f.program)} · ${sw?"Kundi":"Cohort"}: ${esc(f.cohort||"pending")} · ${esc(f.status||"Status pending")}</p>`:""}
+    ${p&&f?`<p>${esc([f.program,fellowMembership(f)].filter(Boolean).join(" · "))}</p>`:""}
     </div></section>`;
   }
 
@@ -1510,7 +1444,7 @@
     const sw = lang === "sw";
     const items = (p.publications || []).filter(x => x.journal);
     const other = (p.publications || []).filter(x => !x.journal);
-    const citation = x => `<li><strong>${esc(x.title)}</strong><span>${esc(x.authors)}</span><span><i>${esc(x.journal)}</i>${esc([x.year, x.volume ? x.volume + (x.issue ? `(${x.issue})` : "") : "", x.pages].filter(Boolean).join(" · ") ? " · " + [x.year, x.volume ? x.volume + (x.issue ? `(${x.issue})` : "") : "", x.pages].filter(Boolean).join(" · ") : "")}</span>${x.type !== "Journal article" ? `<span>${esc(x.type)}</span>` : ""}</li>`;
+    const citation = x => `<li><strong>${esc(x.title)}</strong><span>${esc(x.authors)}</span><span><i>${esc(x.journal)}</i>${esc([x.year, x.volume ? x.volume + (x.issue ? `(${x.issue})` : "") : "", x.pages].filter(Boolean).join(" · ") ? " · " + [x.year, x.volume ? x.volume + (x.issue ? `(${x.issue})` : "") : "", x.pages].filter(Boolean).join(" · ") : "")}</span>${x.type !== "Journal article" ? `<span>${esc(x.type)}</span>` : ""}${typeof x.url === "string" && /^https:\/\//i.test(x.url) ? `<span><a href="${safeHref(x.url)}" target="_blank" rel="noopener noreferrer">${sw ? "Kiungo cha chapisho" : "Research output link"} ↗</a></span>` : ""}</li>`;
     return `<details class="team-extended"><summary>${sw ? "Wasifu kamili" : "View full profile"}</summary><div class="team-extended-body" lang="en">
       ${p.qualifications ? `<p class="team-qualifications">${esc(p.qualifications)}</p>` : ""}
       ${p.biography ? `<h4>Biography</h4><p>${esc(p.biography)}</p>` : ""}
@@ -1570,7 +1504,7 @@
         <h3>${esc(program.name)}</h3>
         <p><strong>${esc(program.fullName)}</strong></p>
         <p>${esc(program.summary)}</p>
-        <a href="${esc(program.page)}">${esc(label("learnMore"))}</a>
+        <a href="${safeHref(program.page)}">${esc(label("learnMore"))}</a>
       </article>
     `;
   }
@@ -1600,7 +1534,7 @@
             }).join("")}
           </div>
         </div>
-        <a href="${esc(program.page)}">${esc(label("learnMore"))}</a>
+        <a href="${safeHref(program.page)}">${esc(label("learnMore"))}</a>
       </article>
     `;
   }
@@ -1616,10 +1550,10 @@
         <div class="sub-programs" aria-label="${esc(label("regionalTrainingInitiatives"))}">
           <h4>${esc(label("regionalTrainingInitiatives"))}</h4>
           <div>
-            ${subPrograms.map((item) => `<a href="${esc(item.page)}"><span>${esc(item.name)}</span><small>${esc(item.fullName)}</small><em>${esc(label("moreInformation"))}</em></a>`).join("")}
+            ${subPrograms.map((item) => `<a href="${safeHref(item.page)}"><span>${esc(item.name)}</span><small>${esc(item.fullName)}</small><em>${esc(label("moreInformation"))}</em></a>`).join("")}
           </div>
         </div>
-        <a href="${esc(program.page)}">${esc(label("learnMore"))}</a>
+        <a href="${safeHref(program.page)}">${esc(label("learnMore"))}</a>
       </article>
     `;
   }
@@ -1630,13 +1564,12 @@
     return `
       <article class="program-panel" id="${esc(program.id)}">
         <div>
-          <p class="eyebrow">${esc(program.type)}</p>
           <h2>${esc(program.name)}</h2>
           <p class="lead">${esc(program.fullName)}</p>
           <p>${esc(program.description)}</p>
           <div class="tag-list">${program.themes.map((theme) => `<span>${esc(theme)}</span>`).join("")}</div>
           ${subPrograms.length ? renderSubProgramLinks(subPrograms) : ""}
-          <a class="button button-primary" href="${esc(program.page)}">${esc(label("learnMore"))}</a>
+          <a class="button button-primary" href="${safeHref(program.page)}">${esc(label("learnMore"))}</a>
         </div>
         <div class="mini-list">
           <h3>${esc(label("suggestedProjects"))}</h3>
@@ -1651,7 +1584,7 @@
       <div class="sub-programs program-sub-programs" aria-label="${esc(label("regionalTrainingInitiatives"))}">
         <h4>${esc(label("regionalTrainingInitiatives"))}</h4>
         <div>
-          ${subPrograms.map((item) => `<a href="${esc(item.page)}"><span>${esc(item.name)}</span><small>${esc(item.fullName)}</small><em>${esc(label("moreInformation"))}</em></a>`).join("")}
+          ${subPrograms.map((item) => `<a href="${safeHref(item.page)}"><span>${esc(item.name)}</span><small>${esc(item.fullName)}</small><em>${esc(label("moreInformation"))}</em></a>`).join("")}
         </div>
       </div>
     `;
@@ -1670,7 +1603,7 @@
         <p>${esc(project.description)}</p>
         <div class="project-card-footer">
           <p><strong>${esc(label("projectStatus"))}:</strong> ${esc(project.status)}</p>
-          <a href="${esc(detailHref)}">${esc(label("viewDetails"))}</a>
+          <a href="${safeHref(detailHref)}">${esc(label("viewDetails"))}</a>
         </div>
       </article>
     `;
@@ -1689,7 +1622,6 @@
       return `
         <section class="project-group" data-project-group="${esc(group.id)}" aria-labelledby="${esc(group.id)}-heading">
           <div class="project-group-header">
-            <p class="eyebrow">${esc(label("projectArea"))}</p>
             <h2 id="${esc(group.id)}-heading">${esc(groupCopy.title)}</h2>
             <p>${esc(groupCopy.intro)}</p>
           </div>
@@ -1712,7 +1644,7 @@
   function renderSiteCard(site) {
     return `
       <article class="card image-card">
-        <img src="${esc(site.image || "assets/img/site-placeholder.svg")}" alt="${esc(site.imageAlt || label("siteAlt"))}">
+        ${site.image ? `<img src="${esc(site.image)}" alt="${esc(site.imageAlt || label("siteAlt"))}">` : ""}
         <div class="card-body">
           <h3>${esc(site.country)}</h3>
           <p>${esc(site.summary)}</p>
@@ -1738,26 +1670,6 @@
     `;
   }
 
-  function renderFellowCard(fellow) {
-    return `
-      <article class="card profile-card">
-        <img src="assets/img/profile-placeholder.svg" alt="${esc(label("profileAlt"))}">
-        <div>
-          <p class="tag">${esc(fellow.program)}</p>
-          <h3>${esc(fellow.name)}</h3>
-          <p>${esc(fellow.bio)}</p>
-          <dl>
-            <dt>${esc(label("country"))}</dt><dd>${esc(fellow.country)}</dd>
-            <dt>Period</dt><dd>${esc(fellow.period)}</dd>
-            <dt>Area</dt><dd>${esc(fellow.area)}</dd>
-            <dt>Output</dt><dd>${esc(fellow.output)}</dd>
-            <dt>Role</dt><dd>${esc(fellow.role)}</dd>
-          </dl>
-        </div>
-      </article>
-    `;
-  }
-
   function latestPublications(limit) {
     const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
     const key = pub => {
@@ -1774,7 +1686,7 @@
     return `<article class="home-latest-citation">
       <p class="home-citation-meta">${esc(pub.year)} · ${esc(pub.program)}</p>
       <div><h3>${esc(pub.title)}</h3><p>${esc(pub.authors)}</p><p class="home-citation-journal">${esc(pub.journal)}</p>
-      ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(lang === "sw" ? "Soma makala" : "View article")} ↗</a>` : ""}</div></article>`;
+      ${url ? `<a href="${safeHref(url)}" target="_blank" rel="noopener noreferrer">${esc(lang === "sw" ? "Soma makala" : "View article")} ↗</a>` : ""}</div></article>`;
   }
 
   function renderPublicationCard(pub) {
@@ -1792,7 +1704,7 @@
           ${ids.pmcid ? `<dt>PMCID</dt><dd>${esc(ids.pmcid)}</dd>` : ""}
         </dl>
         <div class="publication-links">
-          ${articleUrl ? `<a href="${esc(articleUrl)}" target="_blank" rel="noopener">View Article</a>` : ""}
+          ${articleUrl ? `<a href="${safeHref(articleUrl)}" target="_blank" rel="noopener noreferrer">View Article</a>` : ""}
           <button type="button">${esc(label("exportCitation"))}</button>
         </div>
       </article>
@@ -1830,7 +1742,7 @@
       <span class="card-accent" aria-hidden="true"></span>
       <h3>${esc(title)}</h3>
       <p>${esc(text)}</p>
-      ${href ? `<a href="${esc(href)}">${esc(label("learnMore"))}</a>` : ""}
+      ${href ? `<a href="${safeHref(href)}">${esc(label("learnMore"))}</a>` : ""}
     `;
     return `<article class="card info-card">${inner}</article>`;
   }
@@ -1967,5 +1879,13 @@
     update();
   }
 
+  function showPortraitFallback(image) {
+    if (!image.matches?.("img[data-portrait-fallback]") || !image.nextElementSibling) return;
+    image.hidden = true;
+    image.nextElementSibling.hidden = false;
+  }
+  if (typeof document.addEventListener === "function") {
+    document.addEventListener("error", event => showPortraitFallback(event.target), true);
+  }
   render();
 })();
