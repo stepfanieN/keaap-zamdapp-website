@@ -1,0 +1,46 @@
+name: v0.15 visual review
+on:
+  push:
+    branches:
+      - review/v015-visual-gallery
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install pinned browser tooling
+        run: |
+          npm install --prefix "$RUNNER_TEMP/visual-qa" --ignore-scripts --save-exact --no-fund --no-audit playwright@1.66.1
+          "$RUNNER_TEMP/visual-qa/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Capture review-only site
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/visual-server.log" 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl -fsS http://127.0.0.1:8765/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          PREVIEW_DIR="$RUNNER_TEMP/v015-visual" NODE_PATH="$RUNNER_TEMP/visual-qa/node_modules" node .github/scripts/visual-gallery.cjs
+      - name: Save visual review PDF
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: v015-all-pages-visual-review-pdf
+          path: ${{ runner.temp }}/v015-visual/HIV-Cancer-Research-Consortium-v0.15-visual-review.pdf
+          retention-days: 14
+          if-no-files-found: error
+      - name: Save full-page captures
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: v015-full-page-desktop-and-mobile
+          path: |
+            ${{ runner.temp }}/v015-visual/desktop-full
+            ${{ runner.temp }}/v015-visual/mobile-full
+            ${{ runner.temp }}/v015-visual/page-index.json
+          retention-days: 14
+          if-no-files-found: error
