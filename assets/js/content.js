@@ -77,7 +77,7 @@ const SITE_DATA = {
     }
   ],
   amtripPage: {
-    intro: "AMTRIP Zambia is the AIDS Malignancies Training and Research International Program. Presented as a ZAMDAPP sub-program, AMTRIP strengthens Zambia's research infrastructure for HIV-associated malignancies and other cancers through training, mentorship, technical capacity development, and collaborative research.",
+    intro: "AMTRIP Zambia is the AIDS Malignancies Training and Research International Program. As a ZAMDAPP sub-program, AMTRIP strengthens Zambia's research infrastructure for HIV-associated malignancies and other cancers through training, mentorship, technical capacity development, and collaborative research.",
     background: "AMTRIP was established through the University of Zambia, University Teaching Hospitals, Cancer Diseases Hospital, and long-standing U.S. academic collaborations. The program responds to the need for Zambia-led capacity in cancer epidemiology, diagnostics, pathology, molecular genetics, cancer genomics, biostatistics, bioinformatics, and laboratory research methods.",
     goal: "The program goal is to increase the number of Zambian biomedical researchers, clinicians, laboratory scientists, pathologists, and data-focused trainees with skills needed to advance Zambia's cancer research agenda, including research on HIV-associated malignancies and other locally important cancers.",
     focusAreas: ["Cancer epidemiology", "Pathology and diagnostics", "Molecular diagnostics", "Cancer genomics", "Viral oncology", "Bioinformatics", "Biostatistics", "Research ethics", "Scientific writing", "Mentorship"],
@@ -131,7 +131,7 @@ const SITE_DATA = {
         caption: "Kaposi Sarcoma Clinic, Zambia — home to KEAAP Project 3, the pathology laboratory and biospecimen storage."
       }
     ],
-    publications: "AMTRIP-related publications and trainee outputs are maintained in the consortium publication database."
+    publications: ""
   },
   tamtrpPage: {
     intro: "TRMTRIP/TAMTRP Tanzania is a ZAMDAPP-linked training program focused on strengthening Tanzania-led cancer research capacity through Ocean Road Cancer Institute and U.S. academic collaboration.",
@@ -171,7 +171,7 @@ const SITE_DATA = {
       { title: "Institutional collaboration", text: "TAMTRP strengthens collaboration among ORCI, MUHAS, LSU Health New Orleans, and other local and international partners." },
       { title: "Research infrastructure", text: "The program supports infrastructure for diagnostics, data systems, biobanking, genomics, epidemiology, and translational cancer research." }
     ],
-    publications: "TAMTRP-related publications and trainee outputs are maintained in the consortium publication database."
+    publications: ""
   },
   projects: [
     {
@@ -215,7 +215,7 @@ const SITE_DATA = {
       theme: "OSSN",
       status: "Active",
       leads: "Consortium investigators",
-      description: "This project examines ocular surface squamous neoplasia in Zambia, with attention to pathology, diagnostic classification, viral associations, HIV-related risk factors, and tumor characteristics. It is presented here as a public research summary only.",
+      description: "This project examines ocular surface squamous neoplasia in Zambia, with attention to pathology, diagnostic classification, viral associations, HIV-related risk factors, and tumor characteristics.",
       publications: "See Publications page"
     },
     {
@@ -844,7 +844,7 @@ const SITE_I18N = {
         fundingContextIntro: "",
         sections: [["Partner Institutions", "The consortium connects collaborating institutions in Zambia, Tanzania, and the United States through research, training, pathology, diagnostics, and data systems."], ["Research Approach", "The consortium emphasizes African-priority driven questions, cross-country collaboration, rigorous methods, and scholarly dissemination."], ["Training Approach", "The training model emphasizes mentorship, hands-on research participation, scientific writing, data quality, laboratory and pathology skills, and locally relevant cancer research questions."]]
       },
-      programs: { eyebrow: "Programs", title: "Programs that anchor the consortium", intro: "KEAAP and ZAMDAPP serve as parent research platforms, with linked projects, training initiatives, cores, pathology sections, and publication structures. AMTRIP Zambia and TRMTRIP/TAMTRP Tanzania are presented as regional training initiatives under ZAMDAPP." },
+      programs: { eyebrow: "Programs", title: "Programs that anchor the consortium", intro: "KEAAP and ZAMDAPP serve as parent research platforms, with linked projects, training initiatives, cores, pathology sections, and publication structures. AMTRIP Zambia and TRMTRIP/TAMTRP Tanzania are regional training initiatives under ZAMDAPP." },
       projects: {
         eyebrow: "Projects",
         title: "Consortium Project Portfolio",
