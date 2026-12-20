@@ -6,6 +6,8 @@ on:
   push:
     branches: ['ci/website-quality-gates']
   workflow_dispatch:
+  schedule:
+    - cron: "17 5 1,15 * *"
 
 permissions:
   contents: read
@@ -23,8 +25,64 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Check static documents and internal references
         run: python3 .github/scripts/website-static.py .
+      - name: Check public file allowlist and credential patterns
+        run: python3 .github/scripts/website-security.py .
+      - name: Scan full reachable Git history (redacted)
+        shell: bash
+        run: |
+          set -euo pipefail
+          SCAN_DIR="$(mktemp -d "$RUNNER_TEMP/security-scan.XXXXXX")"
+          trap 'rm -rf "$SCAN_DIR"' EXIT
+          curl --fail --silent --show-error --location "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz" -o "$SCAN_DIR/gitleaks.tar.gz"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $SCAN_DIR/gitleaks.tar.gz" | sha256sum --check --status
+          tar -xzf "$SCAN_DIR/gitleaks.tar.gz" -C "$SCAN_DIR" gitleaks
+          python3 - <<'PYCODE'
+          import re, subprocess, pathlib
+          history = subprocess.check_output(["git","log","--all","--name-only","--format="]).decode(errors="replace")
+          paths = set(filter(None,history.splitlines()))
+          concerns = {
+              "environment or private key filenames": r"(?i)(?:^|/)(?:\.env(?:\.[^/]+)?|id_rsa|id_ed25519|[^/]+\.(?:pem|p12|pfx|key))$",
+              "database, spreadsheet or archive filenames": r"(?i)\.(?:sqlite3?|db|sql|csv|xlsx?|sav|dta|zip|7z|tar|gz)$",
+              "debug or backup filenames": r"(?i)(?:^|/)(?:debug|backup)(?:[._/-]|$)"
+          }
+          for name, pattern in concerns.items():
+              print("Historical file inventory -",name+":",sum(bool(re.search(pattern,p)) for p in paths))
+          PYCODE
+          git rev-list --all --count | awk '{print "Reachable commits: " $1}'
+          set +e
+          "$SCAN_DIR/gitleaks" git . --log-opts="--all" --redact=100 --report-format=json --report-path="$SCAN_DIR/report.json" --no-banner --exit-code=1 > "$SCAN_DIR/scan.log" 2>&1
+          result=$?
+          set -e
+          python3 - "$SCAN_DIR/report.json" "$result" <<'PYCODE'
+          import json, pathlib, sys
+          file = pathlib.Path(sys.argv[1])
+          result = int(sys.argv[2])
+          if result not in (0, 1) or not file.is_file():
+              print("History scanner did not complete; inspect privately.")
+              sys.exit(1)
+          findings = json.loads(file.read_text())
+          print("Gitleaks historical findings:", len(findings or []))
+          if result != 0 or findings:
+              print("Review findings in a private local scan; do not expose credentials in public logs.")
+              sys.exit(1)
+          PYCODE
+      - name: Report currently deployed HTTPS response headers (read-only)
+        run: |
+          python3 - <<'PYCODE'
+          import urllib.request
+          url = "https://stepfanien.github.io/keaap-zamdapp-website/"
+          try:
+              with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"),timeout=20) as response:
+                  print("Live site HTTP status:",response.status)
+                  for key in ("Strict-Transport-Security","Content-Security-Policy","X-Content-Type-Options","X-Frame-Options","Referrer-Policy","Permissions-Policy","Access-Control-Allow-Origin"):
+                      print("Live response header:",key,"present" if key in response.headers else "absent")
+                  print("Live CORS wildcard:",response.headers.get("Access-Control-Allow-Origin")=="*")
+          except Exception:
+              print("Live header inspection unavailable in runner; verify at deployed host.")
+          PYCODE
       - name: Parse JavaScript
         run: find assets/js -type f -name '*.js' -print0 | xargs -0 -r -n 1 node --check
       - name: Mock contact form tests (no submissions)
@@ -45,7 +103,11 @@ jobs:
           persist-credentials: false
       - name: Install pinned test packages
         run: |
-          npm install --prefix "$RUNNER_TEMP/website-qa" --ignore-scripts --no-package-lock --no-fund --no-audit playwright@1.66.0 axe-core@4.14.1
+          npm install --prefix "$RUNNER_TEMP/website-qa" --ignore-scripts --save-exact --no-fund --no-audit playwright@1.66.0 axe-core@4.14.1
+          npm audit --prefix "$RUNNER_TEMP/website-qa" --audit-level=high --json > "$RUNNER_TEMP/website-dependency-audit.json" || {
+            echo "Dependency audit failed or reported high/critical vulnerabilities; review privately."
+            exit 1
+          }
           "$RUNNER_TEMP/website-qa/node_modules/.bin/playwright" install --with-deps chromium
       - name: Test local website in English and Kiswahili
         run: |

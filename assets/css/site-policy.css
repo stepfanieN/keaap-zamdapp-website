@@ -12,3 +12,17 @@
 #main .contact-privacy-notice p{margin:0}
 #main .contact-form [hidden]{display:none!important}
 @media(max-width:550px){#site-footer.swiss-footer .footer-policy-nav ul{display:grid;grid-template-columns:1fr;gap:12px}}
+
+/* Accessibility: retain the approved palette, increase contrast on dark
+   surfaces, and keep keyboard focus visible without relying on color alone. */
+#main .cs-hero .cs-text-link { color: #ffd3c9; text-decoration: underline; text-underline-offset: .2em; }
+#main .cs-hero .cs-text-link:hover { color: #fff; }
+#site-header.swiss-header :focus-visible,
+#site-footer.swiss-footer :focus-visible,
+#main .cs-hero :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+#main :focus-visible { outline: 3px solid #202020; outline-offset: 3px; }
+#main .cs-hero :focus-visible, #main .cs-community-feature :focus-visible { outline-color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

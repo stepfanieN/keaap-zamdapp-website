@@ -30,11 +30,24 @@
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#39;");
+  function safeHref(value) {
+    const raw = String(value ?? "");
+    if (!raw || /[\s\\\u0000-\u001f\u007f]/.test(raw) || raw.startsWith("//")) return "#";
+    if (/^[a-z][a-z0-9+.-]*:/i.test(raw)) {
+      try {
+        const url = new URL(raw);
+        if (url.protocol !== "https:" || url.username || url.password) return "#";
+      } catch { return "#"; }
+    } else if (raw.startsWith("/")) return "#";
+    return esc(raw);
+  }
   const slug = (value) => String(value).toLowerCase().replaceAll(/[^a-z0-9]+/g, "-").replaceAll(/^-|-$/g, "");
 
   function getStoredLanguage() {
     try {
-      const stored = localStorage.getItem(storageKey);
+      // Clear the former persistent preference, retaining only this tab’s session preference.
+      localStorage.removeItem(storageKey);
+      const stored = sessionStorage.getItem(storageKey);
       return ["en", "sw"].includes(stored) ? stored : "en";
     } catch {
       return "en";
@@ -42,7 +55,7 @@
   }
 
   function saveLanguage(next) {
-    try { localStorage.setItem(storageKey, next); } catch {}
+    try { sessionStorage.setItem(storageKey, next); } catch {}
   }
 
   function i18n() {
@@ -91,14 +104,14 @@
     const copy = i18n();
     if (Object.hasOwn(SITE_POLICIES, pageKey)) return `${SITE_POLICIES[pageKey][lang].title} | ${copy.siteTitle}`;
     if (pageKey === "profile") { const {investigator:p,fellow:f}=profileRecord(personKey); return `${p?.displayName || p?.name || f?.name || "Researcher"} | ${copy.siteTitle}`; }
-    if (countryPageMap[pageKey]) return `${countryName(countryPageMap[pageKey])} | ${copy.siteTitle}`;
+    if (Object.hasOwn(countryPageMap, pageKey)) return `${countryName(countryPageMap[pageKey])} | ${copy.siteTitle}`;
     const active = copy.nav.find((item) => item[2] === pageKey);
     if (active && pageKey !== "home") return `${active[0]} | ${copy.siteTitle}`;
-    if (programPageMap[pageKey]) {
+    if (Object.hasOwn(programPageMap, pageKey)) {
       const program = SITE_DATA.programs.find((item) => item.id === programPageMap[pageKey]);
       return `${program.name} | ${copy.siteTitle}`;
     }
-    if (projectPageMap[pageKey]) {
+    if (Object.hasOwn(projectPageMap, pageKey)) {
       const project = SITE_DATA.projects.find((item) => item.id === projectPageMap[pageKey]);
       return `${project.title} | ${copy.siteTitle}`;
     }
@@ -119,12 +132,12 @@
       [sw ? "Watu" : "People", [extra(sw ? "Timu" : "Team", "team.html", "team"), links.training, extra(sw ? "Watafiti na wahitimu" : "Fellows and Alumni", "training.html#fellows-directory", "fellows")]],
       [sw ? "Rasilimali" : "Resources", [links.news, links.contact]]
     ];
-    const link = ([text, href, key]) => `<a class="nav-link ${navItemActive(key) ? "is-active" : ""}" ${pageKey === key ? 'aria-current="page"' : ''} href="${esc(href)}">${esc(text)}</a>`;
+    const link = ([text, href, key]) => `<a class="nav-link ${navItemActive(key) ? "is-active" : ""}" ${pageKey === key ? 'aria-current="page"' : ''} href="${safeHref(href)}">${esc(text)}</a>`;
     const group = ([name, items], i) => `<div class="nav-group"><button type="button" class="nav-group-toggle ${items.some(item => navItemActive(item[2])) ? 'is-active' : ''}" aria-expanded="false" aria-controls="nav-panel-${i}">${esc(name)}<span class="nav-chevron" aria-hidden="true"></span></button><div class="nav-panel" id="nav-panel-${i}" hidden>${items.map(link).join("")}</div></div>`;
     const header = $("#site-header");
     header.classList.add("swiss-header");
     header.innerHTML = `
-      <div class="header-utility"><div class="header-utility-inner"><span class="header-region">${sw ? "Zambia · Tanzania · Marekani" : "Zambia · Tanzania · United States"}</span><div class="language-toggle" role="group" aria-label="${esc(label("language"))}"><button type="button" data-lang="en" aria-label="English" aria-pressed="${lang === "en"}">EN</button><button type="button" data-lang="sw" aria-label="Kiswahili" aria-pressed="${lang === "sw"}">SW</button></div></div></div>
+      <div class="header-utility"><div class="header-utility-inner"><span class="header-region">${sw ? "Zambia · Tanzania · Marekani" : "Zambia · Tanzania · United States"}</span><div class="language-toggle" role="group" aria-label="${esc(label("language"))}"><button type="button" data-lang="en" aria-label="EN — English" aria-pressed="${lang === "en"}">EN</button><button type="button" data-lang="sw" aria-label="SW — Kiswahili" aria-pressed="${lang === "sw"}">SW</button></div></div></div>
       <div class="header-inner">
         <a class="brand" href="index.html" aria-label="${esc(copy.siteTitle)}">${pageKey === "home" ? `<h1 class="brand-title">${esc(copy.siteTitle)}</h1>` : `<strong class="brand-title">${esc(copy.siteTitle)}</strong>`}</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span><span class="sr-only">${esc(label("menu"))}</span></button>
@@ -151,8 +164,8 @@
   function navItemActive(key) {
     if (key === pageKey) return true;
     if (pageKey === "profile" && key === "team") return true;
-    if (key === "projects" && projectPageMap[pageKey]) return true;
-    if (key === "programs" && programPageMap[pageKey]) return true;
+    if (key === "projects" && Object.hasOwn(projectPageMap, pageKey)) return true;
+    if (key === "programs" && Object.hasOwn(programPageMap, pageKey)) return true;
     return false;
   }
 
@@ -161,7 +174,7 @@
     const sw = lang === "sw";
     const footerNotes = [copy.footer.disclaimer, copy.footer.funding].filter(Boolean);
     const links = Object.fromEntries(copy.nav.map(([text, href, key]) => [key, [text, href]]));
-    const item = ([text, href]) => `<li><a href="${esc(href)}">${esc(text)}</a></li>`;
+    const item = ([text, href]) => `<li><a href="${safeHref(href)}">${esc(text)}</a></li>`;
     const funding = SITE_DATA.nihFunding;
     const footer = $("#site-footer");
     footer.classList.add("swiss-footer");
@@ -182,7 +195,7 @@
     if (pageKey === "profile") { main.innerHTML = renderIndividualProfile(); $$("details", main).forEach(d=>d.open=true); }
     else if (Object.hasOwn(SITE_POLICIES, pageKey)) main.innerHTML = renderPolicy();
     else if (pageKey === "home") { main.innerHTML = renderHome(); bindResearchNetwork(); }
-    else if (countryPageMap[pageKey]) main.innerHTML = renderCountryPortfolio(countryPageMap[pageKey]);
+    else if (Object.hasOwn(countryPageMap, pageKey)) main.innerHTML = renderCountryPortfolio(countryPageMap[pageKey]);
     else if (pageKey === "about") {
       main.innerHTML = renderAbout();
       bindAboutSpotlight();
@@ -190,8 +203,8 @@
     else if (pageKey === "programs") main.innerHTML = renderPrograms();
     else if (pageKey === "amtrip") main.innerHTML = renderAmtripPage();
     else if (pageKey === "trmtrip") main.innerHTML = renderTrmtripPage();
-    else if (programPageMap[pageKey]) main.innerHTML = renderProgramDetail(programPageMap[pageKey]);
-    else if (projectPageMap[pageKey]) main.innerHTML = renderProjectDetailPage(projectPageMap[pageKey]);
+    else if (Object.hasOwn(programPageMap, pageKey)) main.innerHTML = renderProgramDetail(programPageMap[pageKey]);
+    else if (Object.hasOwn(projectPageMap, pageKey)) main.innerHTML = renderProjectDetailPage(projectPageMap[pageKey]);
     else if (pageKey === "projects") {
       main.innerHTML = renderProjects();
       bindProjectsFilter();
@@ -292,7 +305,7 @@
     fellowRecords.forEach(f=>{const key=fellowKey(f); if(!mergedPeople.has(key)) mergedPeople.set(key,{name:f.name,detail:f.program,affiliation:f.affiliation}); else {const p=mergedPeople.get(key); p.detail=[p.detail,f.program].filter(Boolean).join(" · ");}});
     const facilities = SITE_DATA.labFacilities.filter(f=>f.location.includes(country)||f.location==="Cross-site");
     const rows=(items,render)=>`<ul class="cs-directory-list">${items.map(render).join("")}</ul>`;
-    const linkRow=(href,title,detail="",extra="")=>`<li><a href="${esc(href)}">${esc(title)} <span aria-hidden="true">→</span></a>${detail?`<p lang="en">${esc(detail)}</p>`:""}${extra?`<p class="cs-caption" lang="en">${esc(extra)}</p>`:""}</li>`;
+    const linkRow=(href,title,detail="",extra="")=>`<li><a href="${safeHref(href)}">${esc(title)} <span aria-hidden="true">→</span></a>${detail?`<p lang="en">${esc(detail)}</p>`:""}${extra?`<p class="cs-caption" lang="en">${esc(extra)}</p>`:""}</li>`;
     const section=(id,title,html)=>`<section id="${id}" class="cs-section"><div class="cs-wrap"><div class="cs-heading"><h2>${esc(title)}</h2></div>${html}</div></section>`;
     return `<div class="cs-country-page"><section class="cs-country-hero"><div class="cs-wrap"><p class="cs-caption"><a href="index.html#research-network">${sw?"Mtandao wa utafiti":"Research network"}</a></p>${reviewBanner()}<h1>${esc(countryName(country))}</h1><p>${esc(countrySummary(site))}</p><nav class="cs-country-jump" aria-label="${sw?"Sehemu za ukurasa":"On this page"}">${["programs","projects","people","institutions"].map((id,i)=>`<a href="#${id}">${esc(labels[i])}</a>`).join("")}</nav></div></section>
       ${section("programs",labels[0],rows(programs,p=>linkRow(p.page,p.name,p.summary,p.countries.map(countryName).join(" · "))))}
@@ -313,7 +326,7 @@
       </div></section>
       ${renderResearchNetwork()}
       <section class="cs-section cs-metrics"><div class="cs-wrap"><div class="cs-heading"><h2>${esc(copy.impactTitle)}</h2></div><div class="cs-metric-grid">${values.map((value,i)=>`<div class="cs-metric"><strong>${value}</strong><h3>${esc(metricLabels[i])}</h3></div>`).join("")}</div></div></section>
-      <section class="cs-section cs-publications"><div class="cs-wrap"><div class="cs-heading"><h2>${esc(copy.publicationsTitle)}</h2><p>${sw?"Kutoka kwenye hifadhidata yetu, kwa mpangilio wa tarehe zilizopo.":"From our repository, ordered by available publication dates."}</p></div><div class="cs-publication-grid">${latestPublications(2).map(pub=>{const url=publicationArticleUrl(pub,publicationIds(pub));return `<article class="cs-publication" lang="en"><p class="cs-journal">${esc(pub.journal)}</p><h3>${esc(pub.title)}</h3>${url?`<a class="cs-text-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer" lang="${lang}">${sw?"Soma makala":"View article"} <span aria-hidden="true">↗</span></a>`:""}</article>`;}).join("")}</div><a class="cs-text-link cs-all-publications" href="publications.html">${sw?"Machapisho yote":"View all publications"} <span aria-hidden="true">→</span></a></div></section>
+      <section class="cs-section cs-publications"><div class="cs-wrap"><div class="cs-heading"><h2>${esc(copy.publicationsTitle)}</h2><p>${sw?"Kutoka kwenye hifadhidata yetu, kwa mpangilio wa tarehe zilizopo.":"From our repository, ordered by available publication dates."}</p></div><div class="cs-publication-grid">${latestPublications(2).map(pub=>{const url=publicationArticleUrl(pub,publicationIds(pub));return `<article class="cs-publication" lang="en"><p class="cs-journal">${esc(pub.journal)}</p><h3>${esc(pub.title)}</h3>${url?`<a class="cs-text-link" href="${safeHref(url)}" target="_blank" rel="noopener noreferrer" lang="${lang}">${sw?"Soma makala":"View article"} <span aria-hidden="true">↗</span></a>`:""}</article>`;}).join("")}</div><a class="cs-text-link cs-all-publications" href="publications.html">${sw?"Machapisho yote":"View all publications"} <span aria-hidden="true">→</span></a></div></section>
       <section class="cs-section cs-themes"><div class="cs-wrap"><div class="cs-heading"><h2>${esc(copy.themeTitle)}</h2></div>${renderHomeThemeDomains()}</div></section>
       <section class="cs-section cs-community" aria-label="${sw?"Ushirikiano na maendeleo ya watafiti":"People, training and collaboration"}"><div class="cs-wrap cs-community-grid">
         <article class="cs-community-feature"><a class="cs-community-link" href="team.html"><div><h2>${sw?"Watu wanaoendeleza sayansi":"The people behind the science"}</h2><p>${sw?"Watafiti na wahitimu kutoka taasisi washirika.":"Investigators, researchers and fellows across our partner institutions."}</p></div><span class="cs-community-action">${sw?"Fahamu timu":"Meet the team"} <span aria-hidden="true">→</span></span></a></article>
@@ -1287,7 +1300,7 @@
   function renderPolicy() {
     const sw = lang === "sw";
     const policy = SITE_POLICIES[pageKey][lang];
-    const link = (href, text) => `<a href="${esc(href)}">${esc(text)}</a>`;
+    const link = (href, text) => `<a href="${safeHref(href)}">${esc(text)}</a>`;
     return `${pageHero({eyebrow:sw?"Sera za tovuti":"Website policies",title:policy.title,intro:policy.intro})}
       <section class="section policy-section"><article class="section-inner narrow policy-copy">${policy.sections.map(([heading,text],index) => `<section><h2>${esc(heading)}</h2><p>${esc(text)}</p>
       ${pageKey==="privacy" && index===2 ? `<p>${link("https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",sw?"Sera ya faragha ya GitHub":"GitHub privacy statement")}</p>` : ""}
@@ -1446,7 +1459,7 @@
     const sw = lang === "sw";
     const items = (p.publications || []).filter(x => x.journal);
     const other = (p.publications || []).filter(x => !x.journal);
-    const citation = x => `<li><strong>${esc(x.title)}</strong><span>${esc(x.authors)}</span><span><i>${esc(x.journal)}</i>${esc([x.year, x.volume ? x.volume + (x.issue ? `(${x.issue})` : "") : "", x.pages].filter(Boolean).join(" · ") ? " · " + [x.year, x.volume ? x.volume + (x.issue ? `(${x.issue})` : "") : "", x.pages].filter(Boolean).join(" · ") : "")}</span>${x.type !== "Journal article" ? `<span>${esc(x.type)}</span>` : ""}${typeof x.url === "string" && /^https:\/\//i.test(x.url) ? `<span><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${sw ? "Kiungo cha chapisho" : "Research output link"} ↗</a></span>` : ""}</li>`;
+    const citation = x => `<li><strong>${esc(x.title)}</strong><span>${esc(x.authors)}</span><span><i>${esc(x.journal)}</i>${esc([x.year, x.volume ? x.volume + (x.issue ? `(${x.issue})` : "") : "", x.pages].filter(Boolean).join(" · ") ? " · " + [x.year, x.volume ? x.volume + (x.issue ? `(${x.issue})` : "") : "", x.pages].filter(Boolean).join(" · ") : "")}</span>${x.type !== "Journal article" ? `<span>${esc(x.type)}</span>` : ""}${typeof x.url === "string" && /^https:\/\//i.test(x.url) ? `<span><a href="${safeHref(x.url)}" target="_blank" rel="noopener noreferrer">${sw ? "Kiungo cha chapisho" : "Research output link"} ↗</a></span>` : ""}</li>`;
     return `<details class="team-extended"><summary>${sw ? "Wasifu kamili" : "View full profile"}</summary><div class="team-extended-body" lang="en">
       ${p.qualifications ? `<p class="team-qualifications">${esc(p.qualifications)}</p>` : ""}
       ${p.biography ? `<h4>Biography</h4><p>${esc(p.biography)}</p>` : ""}
@@ -1506,7 +1519,7 @@
         <h3>${esc(program.name)}</h3>
         <p><strong>${esc(program.fullName)}</strong></p>
         <p>${esc(program.summary)}</p>
-        <a href="${esc(program.page)}">${esc(label("learnMore"))}</a>
+        <a href="${safeHref(program.page)}">${esc(label("learnMore"))}</a>
       </article>
     `;
   }
@@ -1536,7 +1549,7 @@
             }).join("")}
           </div>
         </div>
-        <a href="${esc(program.page)}">${esc(label("learnMore"))}</a>
+        <a href="${safeHref(program.page)}">${esc(label("learnMore"))}</a>
       </article>
     `;
   }
@@ -1552,10 +1565,10 @@
         <div class="sub-programs" aria-label="${esc(label("regionalTrainingInitiatives"))}">
           <h4>${esc(label("regionalTrainingInitiatives"))}</h4>
           <div>
-            ${subPrograms.map((item) => `<a href="${esc(item.page)}"><span>${esc(item.name)}</span><small>${esc(item.fullName)}</small><em>${esc(label("moreInformation"))}</em></a>`).join("")}
+            ${subPrograms.map((item) => `<a href="${safeHref(item.page)}"><span>${esc(item.name)}</span><small>${esc(item.fullName)}</small><em>${esc(label("moreInformation"))}</em></a>`).join("")}
           </div>
         </div>
-        <a href="${esc(program.page)}">${esc(label("learnMore"))}</a>
+        <a href="${safeHref(program.page)}">${esc(label("learnMore"))}</a>
       </article>
     `;
   }
@@ -1572,7 +1585,7 @@
           <p>${esc(program.description)}</p>
           <div class="tag-list">${program.themes.map((theme) => `<span>${esc(theme)}</span>`).join("")}</div>
           ${subPrograms.length ? renderSubProgramLinks(subPrograms) : ""}
-          <a class="button button-primary" href="${esc(program.page)}">${esc(label("learnMore"))}</a>
+          <a class="button button-primary" href="${safeHref(program.page)}">${esc(label("learnMore"))}</a>
         </div>
         <div class="mini-list">
           <h3>${esc(label("suggestedProjects"))}</h3>
@@ -1587,7 +1600,7 @@
       <div class="sub-programs program-sub-programs" aria-label="${esc(label("regionalTrainingInitiatives"))}">
         <h4>${esc(label("regionalTrainingInitiatives"))}</h4>
         <div>
-          ${subPrograms.map((item) => `<a href="${esc(item.page)}"><span>${esc(item.name)}</span><small>${esc(item.fullName)}</small><em>${esc(label("moreInformation"))}</em></a>`).join("")}
+          ${subPrograms.map((item) => `<a href="${safeHref(item.page)}"><span>${esc(item.name)}</span><small>${esc(item.fullName)}</small><em>${esc(label("moreInformation"))}</em></a>`).join("")}
         </div>
       </div>
     `;
@@ -1606,7 +1619,7 @@
         <p>${esc(project.description)}</p>
         <div class="project-card-footer">
           <p><strong>${esc(label("projectStatus"))}:</strong> ${esc(project.status)}</p>
-          <a href="${esc(detailHref)}">${esc(label("viewDetails"))}</a>
+          <a href="${safeHref(detailHref)}">${esc(label("viewDetails"))}</a>
         </div>
       </article>
     `;
@@ -1690,7 +1703,7 @@
     return `<article class="home-latest-citation">
       <p class="home-citation-meta">${esc(pub.year)} · ${esc(pub.program)}</p>
       <div><h3>${esc(pub.title)}</h3><p>${esc(pub.authors)}</p><p class="home-citation-journal">${esc(pub.journal)}</p>
-      ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(lang === "sw" ? "Soma makala" : "View article")} ↗</a>` : ""}</div></article>`;
+      ${url ? `<a href="${safeHref(url)}" target="_blank" rel="noopener noreferrer">${esc(lang === "sw" ? "Soma makala" : "View article")} ↗</a>` : ""}</div></article>`;
   }
 
   function renderPublicationCard(pub) {
@@ -1708,7 +1721,7 @@
           ${ids.pmcid ? `<dt>PMCID</dt><dd>${esc(ids.pmcid)}</dd>` : ""}
         </dl>
         <div class="publication-links">
-          ${articleUrl ? `<a href="${esc(articleUrl)}" target="_blank" rel="noopener noreferrer">View Article</a>` : ""}
+          ${articleUrl ? `<a href="${safeHref(articleUrl)}" target="_blank" rel="noopener noreferrer">View Article</a>` : ""}
           <button type="button">${esc(label("exportCitation"))}</button>
         </div>
       </article>
@@ -1746,7 +1759,7 @@
       <span class="card-accent" aria-hidden="true"></span>
       <h3>${esc(title)}</h3>
       <p>${esc(text)}</p>
-      ${href ? `<a href="${esc(href)}">${esc(label("learnMore"))}</a>` : ""}
+      ${href ? `<a href="${safeHref(href)}">${esc(label("learnMore"))}</a>` : ""}
     `;
     return `<article class="card info-card">${inner}</article>`;
   }

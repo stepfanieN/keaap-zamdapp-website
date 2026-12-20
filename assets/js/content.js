@@ -1649,7 +1649,7 @@ const SITE_POLICIES = {
         ],
         [
           "Preferences and analytics",
-          "The site saves an English or Kiswahili language preference using browser local storage. The website does not load its own advertising or analytics scripts. Fonts are served with the site. External websites have their own privacy practices. You can clear your language preference in your browser settings."
+          "When you select English or Kiswahili, the site remembers that choice only in your browser tab’s session storage. It does not set its own cookies or load advertising or analytics scripts. Fonts are served with the site. External websites have their own privacy practices. The language choice is cleared when the browser tab session ends."
         ],
         [
           "Access, retention and requests",
@@ -1679,7 +1679,7 @@ const SITE_POLICIES = {
         ],
         [
           "Mapendeleo na takwimu za matumizi",
-          "Tovuti huhifadhi chaguo la Kiingereza au Kiswahili kwenye hifadhi ya ndani ya kivinjari. Tovuti haipakii misimbo ya matangazo au ufuatiliaji wa takwimu. Fonti hutolewa pamoja na tovuti. Tovuti za nje zina taratibu zao za faragha. Unaweza kufuta chaguo la lugha katika mipangilio ya kivinjari."
+          "Unapochagua Kiingereza au Kiswahili, tovuti hukumbuka chaguo hilo katika hifadhi ya muda ya kichupo cha kivinjari pekee. Tovuti haiweki vidakuzi vyake wala kupakia misimbo ya matangazo au ufuatiliaji wa takwimu. Fonti hutolewa pamoja na tovuti. Tovuti za nje zina taratibu zao za faragha. Chaguo la lugha hufutwa kipindi cha kichupo cha kivinjari kinapoisha."
         ],
         [
           "Ufikiaji, uhifadhi na maombi",
