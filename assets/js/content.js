@@ -1757,7 +1757,7 @@ const SITE_POLICIES = {
         ],
         [
           "Medical care",
-          "This site do not provide diagnosis, treatment, emergency assistance or patient referrals. Discuss health concerns and treatment decisions with qualified healthcare professionals. For an emergency, seek local emergency medical care."
+          "This site does not provide diagnosis, treatment, emergency assistance or patient referrals. Discuss health concerns and treatment decisions with qualified healthcare professionals. For an emergency, seek local emergency medical care."
         ],
         [
           "Research participation and evidence",

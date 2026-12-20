@@ -17,7 +17,7 @@ async function main() {
   const browser = await chromium.launch({headless:true});
   let checked = 0;
   try {
-    for (const viewport of [{width:1365,height:900},{width:390,height:844}]) {
+    for (const viewport of [{width:1365,height:900},{width:390,height:844},{width:320,height:800}]) {
       const context = await browser.newContext({viewport, serviceWorkers:'block'});
       await context.addInitScript(() => { window.__qaCspViolations = 0; document.addEventListener('securitypolicyviolation', () => window.__qaCspViolations++); });
       await context.route('**/*', async route => {
@@ -56,6 +56,7 @@ async function main() {
               form: Boolean(document.querySelector('form[action]')),
               embed: Boolean(document.querySelector('iframe,object,embed'))
             }));
+            if (await page.locator('main .eyebrow').count()) record(errors,phase,'redundant heading label');
             if (state.local || state.session !== 'hacc-language' || state.value !== lang)
               record(errors,phase,'unexpected browser storage');
             if (state.focus !== lang) record(errors,phase,'language control loses keyboard focus');
@@ -123,6 +124,6 @@ async function main() {
   for (const f of [...advisories].sort()) console.log('ADVISORY: '+f);
   for (const f of [...errors].sort()) console.error('ERROR: '+f);
   console.log(errors.size+' blocking browser findings; '+advisories.size+' advisory findings.');
-  if (errors.size || advisories.size || checked !== candidates.length*4) process.exitCode=1;
+  if (errors.size || advisories.size || checked !== candidates.length*6) process.exitCode=1;
 }
 main().catch(() => { console.error('Browser test infrastructure failed.'); process.exitCode=1; });

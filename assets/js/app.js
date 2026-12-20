@@ -233,7 +233,6 @@
       <section class="page-hero">
         <div class="section-inner narrow">
           ${reviewBanner()}
-          <p class="eyebrow">${esc(copy.eyebrow)}</p>
           <h1>${esc(copy.title)}</h1>
           <p class="lead">${esc(copy.intro)}</p>
         </div>
@@ -366,7 +365,6 @@
         <div class="section-inner">
           <div class="about-thesis">
             <div>
-              <p class="eyebrow">${esc(copy.thesisEyebrow)}</p>
               <h2>${esc(copy.thesisTitle)}</h2>
               <p>${esc(copy.thesisText)}</p>
             </div>
@@ -380,7 +378,6 @@
       <section class="section section-muted about-place-section">
         <div class="section-inner about-place-layout">
           <div>
-            <p class="eyebrow">${esc(copy.imagePanelTitle)}</p>
             <h2>${esc(copy.placeTitle)}</h2>
             <p>${esc(copy.placeText)}</p>
           </div>
@@ -416,7 +413,6 @@
       <section class="page-hero about-hero">
         <div class="section-inner about-hero-layout">
           <div class="about-hero-copy">
-            <p class="eyebrow">${esc(copy.eyebrow)}</p>
             <h1>${esc(copy.title)}</h1>
             <p class="lead">${esc(copy.intro)}</p>
             ${spotlights.length ? `
@@ -537,7 +533,6 @@
           </div>
           <div class="associated-support about-associated-support">
             <div class="associated-support-header">
-              <p class="eyebrow">${esc(funding.associatedTitle)}</p>
               <h3>${esc(funding.associatedTitle)}</h3>
             </div>
             <div class="associated-support-grid">
@@ -577,7 +572,6 @@
           </div>
           <div class="associated-support">
             <div class="associated-support-header">
-              <p class="eyebrow">${esc(funding.associatedTitle)}</p>
               <h3>${esc(funding.associatedTitle)}</h3>
             </div>
             <div class="associated-support-grid">
@@ -702,13 +696,11 @@
       <section class="section">
         <div class="section-inner split-intro">
           <div>
-            <p class="eyebrow">Background and Rationale</p>
             <h2>${esc(program.fullName)}</h2>
             <p>${esc(page.background)}</p>
           </div>
           <div class="feature-band compact-feature">
             <div>
-              <p class="eyebrow">Program Goal</p>
               <h2>Training and research capacity</h2>
               <p>${esc(page.goal)}</p>
             </div>
@@ -740,7 +732,6 @@
             <figcaption>${esc(lang === "sw" ? "Mkutano wa wafadhiliwa wa AMTRIP Zambia" : "AMTRIP Zambia fellowship meeting")}</figcaption>
           </figure>
           <div>
-            <p class="eyebrow">${esc(lang === "sw" ? "Jumuiya ya AMTRIP" : "AMTRIP Community")}</p>
             <h2 id="amtrip-meeting-heading">${esc(lang === "sw" ? "Mkutano wa wafadhiliwa na Profesa Charles Wood" : "Fellowship meeting with Professor Charles Wood")}</h2>
             <p>${esc(lang === "sw" ? "AMTRIP Zambia: mafunzo ya utafiti, ushauri na ushirikiano wa kisayansi." : "AMTRIP Zambia: research training, mentorship and scientific collaboration.")}</p>
           </div>
@@ -763,7 +754,6 @@
         <div class="section-inner">
           <div class="feature-band">
             <div>
-              <p class="eyebrow">Regional Impact</p>
               <h2>Strengthening Zambia-led cancer research</h2>
               <p>${esc(page.impact)}</p>
             </div>
@@ -807,13 +797,11 @@
       <section class="section">
         <div class="section-inner split-intro">
           <div>
-            <p class="eyebrow">Background and Rationale</p>
             <h2>${esc(program.fullName)}</h2>
             <p>${esc(page.background)}</p>
           </div>
           <div class="feature-band compact-feature">
             <div>
-              <p class="eyebrow">Program Objective</p>
               <h2>Training and research capacity in Tanzania</h2>
               <p>${esc(page.goal)}</p>
             </div>
@@ -866,7 +854,6 @@
         <div class="section-inner">
           <div class="feature-band">
             <div>
-              <p class="eyebrow">Program Impact</p>
               <h2>Preparing for genomics-informed cancer research</h2>
               <p>${esc(page.impact)}</p>
             </div>
@@ -975,7 +962,7 @@
       <div class="section-inner">
         <div class="section-header"><h2 id="project-org-title">${sw ? "Muundo wa mradi" : "Project Organization"}</h2></div>
         <div class="project-org-chart">
-          <div class="project-org-root"><p class="eyebrow">${esc(project.program)}</p><h3>${esc(project.title)}</h3></div>
+          <div class="project-org-root"><h3>${esc(project.title)}</h3></div>
           <div class="project-org-connector" aria-hidden="true"></div>
           <div class="project-org-members">
             <h3>${sw ? "Timu ya mradi" : "Project team"}</h3>
@@ -1082,7 +1069,7 @@
     const records = (SITE_DATA.fellowDirectory || []).filter(f => f.approved === true && f.name && ["AMTRIP", "TRMTRIP/TAMTRP"].includes(f.program));
     const opts = (values, all) => `<option value="">${esc(all)}</option>${values.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join("")}`;
     return `<div id="fellows-directory" class="fellows-directory">
-      <p class="eyebrow">${t("RESEARCH TRAINING", "MAFUNZO YA UTAFITI")}</p><h2>${t("Fellows and Alumni", "Watafiti na wahitimu")}</h2>
+      <h2>${t("Fellows and Alumni", "Watafiti na wahitimu")}</h2>
       <form id="fellows-filter" class="fellows-filter"><label>${t("Search", "Tafuta")}<input id="fellows-search" type="search" placeholder="${t("Name, institution or research interest", "Jina, taasisi au eneo la utafiti")}"></label>
       <label>${t("Programme", "Programu")}<select data-filter="program">${opts(["AMTRIP", "TRMTRIP/TAMTRP"],t("All programmes","Programu zote"))}</select></label>
       <label>${t("Status", "Hali")}<select data-filter="status"><option value="">${t("All statuses","Hali zote")}</option><option value="Current fellow">${t("Current fellow","Mtafiti wa sasa")}</option><option value="Alumni">${t("Alumni","Wahitimu")}</option></select></label>
@@ -1105,7 +1092,7 @@
     const fields = [[t("Qualifications","Sifa za kitaaluma"),f.qualifications],[t("Research interests","Maslahi ya utafiti"),f.interests],[t("Research project","Mradi wa utafiti"),f.project],[t("Mentors","Washauri"),f.mentors],[t("Publications","Machapisho"),f.publications],[t("Biography","Wasifu"),f.bio]];
     const publications = Array.isArray(f.publicationRecords) ? f.publicationRecords : [];
     const publicationList = publications.length ? `<h4>${t("Selected publications", "Machapisho teule")} (${publications.length})</h4><ol class="fellow-publications">${publications.map(p => `<li><strong>${esc(p.title)}</strong><p>${esc(p.authors)}. ${esc(p.journal)} (${esc(p.year)}).</p>${/^10\.\d{4,9}\/[-.\w;()/:]+$/i.test(p.doi||"") ? `<a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener noreferrer">DOI: ${esc(p.doi)} ↗</a>` : ""}</li>`).join("")}</ol>` : "";
-    return `<article class="fellow-record" data-program="${esc(f.program)}" data-status="${esc(f.status)}" data-cohort="${esc(f.cohort)}"><div class="fellow-portrait"><img src="${esc(image)}" alt="" loading="lazy"></div><div><p class="eyebrow">${esc(f.program)}</p><h3>${esc(f.name)}</h3><p>${esc([f.affiliation,f.country].filter(Boolean).join(" · "))}</p>${fellowMembership(f) ? `<p>${esc(fellowMembership(f))}</p>` : ""}${valid ? `<p><a href="https://orcid.org/${esc(id)}" target="_blank" rel="noopener noreferrer">ORCID: ${esc(id)} ↗</a></p>` : ""}${fields.some(([_,v])=>v)||publicationList ? `<details><summary>${t("View fellow profile","Tazama wasifu")}</summary>${fields.some(([_,v])=>v)?`<dl>${fields.filter(([_,v])=>v).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`:""}${publicationList}</details>` : ""}${pageKey!=="profile"?`<p><a href="${profileHref(fellowKey(f))}">${t("Individual profile page","Ukurasa wa wasifu")} ↗</a></p>`:""}</div></article>`;
+    return `<article class="fellow-record" data-program="${esc(f.program)}" data-status="${esc(f.status)}" data-cohort="${esc(f.cohort)}"><div class="fellow-portrait"><img src="${esc(image)}" alt="" loading="lazy"></div><div><h3>${esc(f.name)}</h3><p>${esc([f.program,f.affiliation,f.country].filter(Boolean).join(" · "))}</p>${fellowMembership(f) ? `<p>${esc(fellowMembership(f))}</p>` : ""}${valid ? `<p><a href="https://orcid.org/${esc(id)}" target="_blank" rel="noopener noreferrer">ORCID: ${esc(id)} ↗</a></p>` : ""}${fields.some(([_,v])=>v)||publicationList ? `<details><summary>${t("View fellow profile","Tazama wasifu")}</summary>${fields.some(([_,v])=>v)?`<dl>${fields.filter(([_,v])=>v).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`:""}${publicationList}</details>` : ""}${pageKey!=="profile"?`<p><a href="${profileHref(fellowKey(f))}">${t("Individual profile page","Ukurasa wa wasifu")} ↗</a></p>`:""}</div></article>`;
   }
   function bindFellowDirectory() {
     const form = $("#fellows-filter"), search = $("#fellows-search"), cards = $$(".fellow-record"), empty = $("#fellows-empty"), count = $("#fellows-count");
@@ -1267,7 +1254,6 @@
         <div class="section-inner">
           <div class="feature-band">
             <div>
-              <p class="eyebrow">${esc(label("biobankResearch"))}</p>
               <h2>${esc(copy.biobankTitle)}</h2>
               <p>${esc(copy.biobankText)}</p>
               <p><a href="project-keaap-kshv-reservoirs.html#zambia-ks-clinic">${lang === "sw" ? "Kliniki ya Kaposi Sarcoma, Zambia" : "Kaposi Sarcoma Clinic, Zambia — pathology and biospecimen storage"}</a></p>
@@ -1579,7 +1565,6 @@
     return `
       <article class="program-panel" id="${esc(program.id)}">
         <div>
-          <p class="eyebrow">${esc(program.type)}</p>
           <h2>${esc(program.name)}</h2>
           <p class="lead">${esc(program.fullName)}</p>
           <p>${esc(program.description)}</p>
@@ -1638,7 +1623,6 @@
       return `
         <section class="project-group" data-project-group="${esc(group.id)}" aria-labelledby="${esc(group.id)}-heading">
           <div class="project-group-header">
-            <p class="eyebrow">${esc(label("projectArea"))}</p>
             <h2 id="${esc(group.id)}-heading">${esc(groupCopy.title)}</h2>
             <p>${esc(groupCopy.intro)}</p>
           </div>
