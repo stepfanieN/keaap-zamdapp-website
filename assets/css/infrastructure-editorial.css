@@ -1,5 +1,5 @@
 /* Swiss v0.9: research infrastructure pages only. */
-#main{--ink:#202020;--navy:#202020;--muted:#555;--teal:#b43628;--copper:#b43628;--gold:#b43628;--line:#d8d8d8;--soft:#f2f1ee;--shadow:none;--heading:var(--font-swiss);--max:1320px;background:white;color:var(--ink);font-family:var(--font-swiss)}
+#main{--ink:#202020;--navy:#202020;--muted:#555555;--teal:#0030d5;--copper:#0030d5;--gold:#0030d5;--line:#d8d8d8;--soft:#f6f8ff;--shadow:none;--heading:var(--font-swiss);--max:1320px;background:white;color:var(--ink);font-family:var(--font-swiss)}
 #main .section-inner{max-width:1320px;padding-inline:32px}
 #main .page-hero{background:white;border-bottom:1px solid var(--line)}
 #main .page-hero .section-inner{padding-block:clamp(36px,5vw,76px)}
@@ -43,7 +43,7 @@
 #main .feature-band{background:transparent;border:0;border-left:3px solid var(--copper);border-radius:0;box-shadow:none;padding:24px}
 #main .button{border-radius:0;box-shadow:none;transform:none}
 #main .button-primary{background:var(--copper);color:white;border-color:var(--copper)}
-#main .button-primary:hover{background:#902a20;color:white}
+#main .button-primary:hover{background:#0030d5;color:white}
 #main a:focus-visible{outline:2px solid var(--copper);outline-offset:4px}
 @media(max-width:850px){#main .grid.three,#main .collaborating-logo-grid,#main .site-image-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){#main .section-inner{padding-inline:20px}#main .grid,#main .facility-grid,#main .collaborating-logo-grid,#main .site-image-gallery,#main .theme-grid{grid-template-columns:1fr}#main .feature-band{flex-direction:column;align-items:start}#main section[id]{scroll-margin-top:130px}}

@@ -1,5 +1,5 @@
 /* Swiss v0.5: programme content only. Global header and profiles are untouched. */
-#main {--ink:#202020;--muted:#555;--navy:#202020;--teal:#b43628;--gold:#b43628;--copper:#b43628;--paper:#fff;--soft:#f2f1ee;--line:#d8d8d8;--shadow:none;--heading:var(--font-swiss);--max:1320px;background:white;color:var(--ink);font-family:var(--font-swiss)}
+#main {--ink:#202020;--muted:#555555;--navy:#202020;--teal:#0030d5;--gold:#0030d5;--copper:#0030d5;--paper:#ffffff;--soft:#f6f8ff;--line:#d8d8d8;--shadow:none;--heading:var(--font-swiss);--max:1320px;background:white;color:var(--ink);font-family:var(--font-swiss)}
 #main .section-inner {max-width:1320px;padding-left:32px;padding-right:32px}
 #main .page-hero {background:white;border-bottom:1px solid var(--line)}
 #main .page-hero .section-inner {padding-top:clamp(36px,5vw,76px);padding-bottom:clamp(32px,4vw,60px)}
@@ -42,7 +42,7 @@
 #main .site-image-card figcaption {padding:12px 0;border-top:1px solid var(--line);font-weight:600;color:var(--muted)}
 #main .button {border-radius:0;box-shadow:none;transform:none}
 #main .button-primary {background:var(--copper);color:white;border-color:var(--copper)}
-#main .button-primary:hover {background:#902a20;color:white}
+#main .button-primary:hover {background:#0030d5;color:white}
 #main a:focus-visible {outline:2px solid var(--copper);outline-offset:4px}
 #main .program-jump {display:flex;flex-wrap:wrap;gap:8px 22px;border-bottom:1px solid var(--line);padding:18px 0;margin-bottom:36px}
 #main .program-jump a {color:var(--copper);font-weight:600;text-decoration:none}

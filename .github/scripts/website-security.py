@@ -52,7 +52,7 @@ for name in paths:
     rel = Path(name)
     allowed = (rel.suffix == ".html" and len(rel.parts) == 1) or (
         rel.parts[0] in {"assets", "zamdapp"} and rel.suffix.lower() in runtime_ext
-    ) or name == "assets/fonts/OFL.txt"
+    ) or name in {"assets/fonts/OFL.txt", "assets/fonts/OFL-BodoniModa.txt"}
     if not allowed or any(part.startswith(".") for part in rel.parts):
         issues["non-allowlisted public file"] += 1
         continue
@@ -104,4 +104,5 @@ if sys.argv[2:] == ["--pages"]:
         '<a href="/">Return home</a><p lang="sw">Ukurasa haupatikani. '
         '<a href="/">Rudi mwanzo</a></p></main></html>', encoding="utf-8")
     print("Cloudflare Pages preview built in dist/")
+
 

@@ -139,9 +139,9 @@
     header.innerHTML = `
       <div class="header-utility"><div class="header-utility-inner"><span class="header-region">${sw ? "Zambia · Tanzania · Marekani" : "Zambia · Tanzania · United States"}</span><div class="language-toggle" role="group" aria-label="${esc(label("language"))}"><button type="button" data-lang="en" aria-label="EN — English" aria-pressed="${lang === "en"}">EN</button><button type="button" data-lang="sw" aria-label="SW — Kiswahili" aria-pressed="${lang === "sw"}">SW</button></div></div></div>
       <div class="header-inner">
-        <a class="brand" href="index.html" aria-label="${esc(copy.siteTitle)}">${pageKey === "home" ? `<h1 class="brand-title">${esc(copy.siteTitle)}</h1>` : `<strong class="brand-title">${esc(copy.siteTitle)}</strong>`}</a>
+        <a class="brand" href="index.html" aria-label="${esc(copy.siteTitle)}"><span class="brand-mark" aria-hidden="true"></span><span class="sr-only">${esc(copy.siteTitle)}</span></a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span><span class="sr-only">${esc(label("menu"))}</span></button>
-        <nav class="primary-nav" id="primary-nav" aria-label="${esc(label("primaryNav"))}">${link(links.home)}${groups.slice(0,4).map(group).join("")}${link(links.publications)}${group(groups[4],4)}</nav>
+        <nav class="primary-nav" id="primary-nav" aria-label="${esc(label("primaryNav"))}">${link(links.home)}${groups.slice(0,4).map(group).join("")}${link(links.publications)}${link(links.contact)}</nav>
       </div>`;
     const nav = $("#primary-nav");
     const mobile = $(".nav-toggle");
@@ -265,18 +265,16 @@
 
   function renderResearchNetwork() {
     const sw = lang === "sw";
-    const nodes = [["United States","top"],["Zambia","bottom"],["Tanzania","bottom"]];
+    const nodes = [["Zambia","bottom"],["Tanzania","bottom"],["United States","top"]];
     const labelList = portfolioLabels();
     const anchors = ["programs","projects","people","institutions"];
     return `<section id="research-network" class="cs-section cs-network" aria-labelledby="network-heading"><div class="cs-wrap">
-      <div class="cs-heading"><h2 id="network-heading">${sw ? "Chunguza mtandao wetu wa utafiti" : "Explore our research network"}</h2></div>
+      <h2 class="sr-only" id="network-heading">${sw ? "Nchi washirika" : "Partner countries"}</h2>
       <div class="cs-network-grid"><div class="cs-triangle" aria-label="${sw ? "Nchi washirika" : "Partner countries"}">
-        <svg viewBox="0 0 600 350" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M300 59.5 L96 266 L504 266 Z" stroke="#B43628" stroke-width="2.7" fill="none" vector-effect="non-scaling-stroke"/><path d="M300 59.5 L300 197 M96 266 L300 197 M504 266 L300 197" stroke="#A6A6A6" stroke-width="1.6" stroke-dasharray="5 6" fill="none" vector-effect="non-scaling-stroke"/></svg>
-        <div class="cs-shared" aria-hidden="true">${sw ? "SAYANSI<br>SHIRIKISHI" : "SHARED<br>SCIENCE"}</div>
-        ${nodes.map(([country,pos])=>`<a class="cs-node cs-node-${pos}" data-country-node="${esc(country)}" href="${countryHref(country)}" aria-controls="country-portfolio" ${country===selectedCountry?'aria-current="true"':''}><span class="cs-node-dot" aria-hidden="true"></span><span class="cs-node-name">${esc(countryName(country))}</span></a>`).join("")}
-      </div><div class="cs-network-panel" id="country-portfolio" aria-label="${sw ? "Shughuli za utafiti" : "Research portfolio"}">
+        ${nodes.map(([country,pos])=>`<a class="cs-node cs-node-${pos}" data-country-node="${esc(country)}" href="${countryHref(country)}" aria-controls="country-portfolio"><span class="cs-node-name">${esc(countryName(country))}</span><span aria-hidden="true">↗</span></a>`).join("")}
+      </div><div class="cs-network-panel" id="country-portfolio" hidden aria-label="${sw ? "Shughuli za utafiti" : "Research portfolio"}">
         <p class="sr-only" id="network-selection" role="status" aria-live="polite">${esc(countryName(selectedCountry))}</p>
-        ${SITE_DATA.sites.map(site=>`<div class="cs-portfolio-panel" data-country-panel="${esc(site.country)}" ${site.country!==selectedCountry?'hidden':''}><p class="cs-portfolio-summary">${esc(countrySummary(site))}</p><div class="cs-portfolio-links">${anchors.map((id,i)=>`<a href="${countryHref(site.country)}#${id}">${esc(labelList[i])}<span aria-hidden="true">→</span></a>`).join("")}</div></div>`).join("")}
+        ${SITE_DATA.sites.map(site=>`<div class="cs-portfolio-panel" data-country-panel="${esc(site.country)}" ${site.country!==selectedCountry?'hidden':''}><p class="cs-portfolio-summary">${esc(countrySummary(site))} <a class="cs-text-link" href="${countryHref(site.country)}">${sw?"Maelezo ya nchi":"View country"} ↗</a></p><div class="cs-portfolio-links">${anchors.map((id,i)=>`<a href="${countryHref(site.country)}#${id}">${esc(labelList[i])}<span aria-hidden="true">→</span></a>`).join("")}</div></div>`).join("")}
       </div></div>
     </div></section>`;
   }
@@ -287,6 +285,7 @@
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
       event.preventDefault();
       selectedCountry = node.dataset.countryNode;
+      $("#country-portfolio").hidden = false;
       nodes.forEach(n => n.dataset.countryNode === selectedCountry ? n.setAttribute("aria-current", "true") : n.removeAttribute("aria-current"));
       $$("[data-country-panel]").forEach(panel => { panel.hidden = panel.dataset.countryPanel !== selectedCountry; });
       $("#network-selection").textContent = countryName(selectedCountry);
@@ -320,12 +319,12 @@
     const metricLabels = sw ? ["Nchi washirika","Majukwaa ya utafiti na mafunzo","Rekodi za machapisho","Maeneo ya miradi yaliyoainishwa"] : SITE_DATA.homeImpactStats.map(s=>s.label);
     return `<div class="cs-home">
       <section class="cs-hero"><div class="cs-wrap cs-hero-grid">
-        <figure class="cs-hero-photo"><img width="1670" height="941" fetchpriority="high" src="assets/img/consortium-research-hero.png" alt="${esc(sw?"Mchoro wa dunia, vifaa vya maabara na riboni zenye rangi za nchi washirika":"Illustrated globe, laboratory equipment and ribbons in the national colours of the partner countries")}"></figure>
-        <div class="cs-hero-copy">${reviewBanner()}<h2>${sw?"Sayansi bila mipaka.":"Science without borders."}</h2><p>${sw?"Kuendeleza ugunduzi wa kisayansi, uchunguzi na uwezo wa utafiti kuhusu saratani zinazohusiana na VVU kupitia ushirikiano wa kimataifa.":"Advancing scientific discovery, diagnostics and research capacity for HIV-associated malignancies through international collaboration."}</p><div class="cs-hero-actions"><a class="cs-primary" href="#research-network">${sw?"Chunguza utafiti":"Explore research"} <span aria-hidden="true">→</span></a><a class="cs-text-link" href="about.html">${sw?"Kuhusu muungano":"About the consortium"} <span aria-hidden="true">→</span></a></div></div>
+        <div class="cs-hero-copy"><h1 class="discovery-title">${sw ? "Muungano wa Utafiti wa Saratani Zinazohusiana na VVU" : "HIV-Associated<br>Cancer Research<br><em>Consortium</em>"}</h1><div class="cs-hero-actions"><a class="cs-primary" href="research.html">${sw?"Chunguza utafiti":"Explore research"} <span aria-hidden="true">→</span></a></div></div>
+        <figure class="cs-hero-photo"><img width="1672" height="941" fetchpriority="high" src="assets/img/luminous-cell.webp" alt="${sw?"Taswira ya kisanii ya seli yenye mwanga wa buluu":"Artistic illustration of a luminous blue cell"}"></figure>
       </div></section>
       ${renderResearchNetwork()}
+      <section class="cs-section cs-publications"><div class="cs-wrap"><div class="cs-heading"><h2>${esc(copy.publicationsTitle)}</h2><a class="cs-text-link cs-all-publications" href="publications.html">${sw?"Machapisho yote":"View all"} <span aria-hidden="true">↗</span></a></div><div class="cs-publication-grid">${latestPublications(2).map(pub=>{const url=publicationArticleUrl(pub,publicationIds(pub));return `<article class="cs-publication" lang="en"><p class="cs-journal">${esc(pub.journal)}</p><h3>${esc(pub.title)}</h3>${url?`<a class="cs-text-link" href="${safeHref(url)}" target="_blank" rel="noopener noreferrer" lang="${lang}">${sw?"Soma makala":"View article"} <span aria-hidden="true">↗</span></a>`:""}</article>`;}).join("")}</div></div></section>
       <section class="cs-section cs-metrics"><div class="cs-wrap"><div class="cs-heading"><h2>${esc(copy.impactTitle)}</h2></div><div class="cs-metric-grid">${values.map((value,i)=>`<div class="cs-metric"><strong>${value}</strong><h3>${esc(metricLabels[i])}</h3></div>`).join("")}</div></div></section>
-      <section class="cs-section cs-publications"><div class="cs-wrap"><div class="cs-heading"><h2>${esc(copy.publicationsTitle)}</h2><p>${sw?"Kutoka kwenye hifadhidata yetu, kwa mpangilio wa tarehe zilizopo.":"From our repository, ordered by available publication dates."}</p></div><div class="cs-publication-grid">${latestPublications(2).map(pub=>{const url=publicationArticleUrl(pub,publicationIds(pub));return `<article class="cs-publication" lang="en"><p class="cs-journal">${esc(pub.journal)}</p><h3>${esc(pub.title)}</h3>${url?`<a class="cs-text-link" href="${safeHref(url)}" target="_blank" rel="noopener noreferrer" lang="${lang}">${sw?"Soma makala":"View article"} <span aria-hidden="true">↗</span></a>`:""}</article>`;}).join("")}</div><a class="cs-text-link cs-all-publications" href="publications.html">${sw?"Machapisho yote":"View all publications"} <span aria-hidden="true">→</span></a></div></section>
       <section class="cs-section cs-themes"><div class="cs-wrap"><div class="cs-heading"><h2>${esc(copy.themeTitle)}</h2></div>${renderHomeThemeDomains()}</div></section>
       <section class="cs-section cs-community" aria-label="${sw?"Ushirikiano na maendeleo ya watafiti":"People, training and collaboration"}"><div class="cs-wrap cs-community-grid">
         <article class="cs-community-feature"><a class="cs-community-link" href="team.html"><div><h2>${sw?"Watu wanaoendeleza sayansi":"The people behind the science"}</h2><p>${sw?"Watafiti na wahitimu kutoka taasisi washirika.":"Investigators, researchers and fellows across our partner institutions."}</p></div><span class="cs-community-action">${sw?"Fahamu timu":"Meet the team"} <span aria-hidden="true">→</span></span></a></article>
