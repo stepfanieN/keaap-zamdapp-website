@@ -326,12 +326,11 @@
       <section class="cs-section cs-publications"><div class="cs-wrap"><div class="cs-heading"><h2>${esc(copy.publicationsTitle)}</h2><a class="cs-text-link cs-all-publications" href="publications.html">${sw?"Machapisho yote":"View all"} <span aria-hidden="true">↗</span></a></div><div class="cs-publication-grid">${latestPublications(2).map(pub=>{const url=publicationArticleUrl(pub,publicationIds(pub));return `<article class="cs-publication" lang="en"><p class="cs-journal">${esc(pub.journal)}</p><h3>${esc(pub.title)}</h3>${url?`<a class="cs-text-link" href="${safeHref(url)}" target="_blank" rel="noopener noreferrer" lang="${lang}">${sw?"Soma makala":"View article"} <span aria-hidden="true">↗</span></a>`:""}</article>`;}).join("")}</div></div></section>
       <section class="cs-section cs-metrics"><div class="cs-wrap"><div class="cs-heading"><h2>${esc(copy.impactTitle)}</h2></div><div class="cs-metric-grid">${values.map((value,i)=>`<div class="cs-metric"><strong>${value}</strong><h3>${esc(metricLabels[i])}</h3></div>`).join("")}</div></div></section>
       <section class="cs-section cs-themes"><div class="cs-wrap"><div class="cs-heading"><h2>${esc(copy.themeTitle)}</h2></div>${renderHomeThemeDomains()}</div></section>
-      <section class="cs-section cs-community" aria-label="${sw?"Ushirikiano na maendeleo ya watafiti":"People, training and collaboration"}"><div class="cs-wrap cs-community-grid">
-        <article class="cs-community-feature"><a class="cs-community-link" href="team.html"><div><h2>${sw?"Watu wanaoendeleza sayansi":"The people behind the science"}</h2></div><span class="cs-community-action">${sw?"Fahamu timu":"Meet the team"} <span aria-hidden="true">→</span></span></a></article>
-        <div class="cs-community-pathways">
-          <article><a class="cs-community-link" href="training.html"><div><h2>${sw?"Kujenga kizazi kijacho":"Building the next generation"}</h2></div><span class="cs-community-action">${sw?"Chunguza mafunzo":"Explore training"} <span aria-hidden="true">→</span></span></a></article>
-          <article><a class="cs-community-link" href="contact.html"><div><h2>${sw?"Shirikiana nasi":"Collaborate with us"}</h2></div><span class="cs-community-action">${sw?"Wasiliana nasi":"Get in touch"} <span aria-hidden="true">→</span></span></a></article>
-        </div>
+      <section class="cs-section cs-community" aria-label="${sw?"Ushirikiano na maendeleo ya watafiti":"People, training and collaboration"}"><div class="cs-community-ribbon">
+        <img class="cs-ribbon-art" src="assets/img/community-ribbon.webp" width="2170" height="725" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <a class="cs-ribbon-link cs-ribbon-people" href="team.html"><h2>${sw?"Watu wanaoendeleza sayansi":"The people behind the science"}</h2><span class="cs-ribbon-action">${sw?"Fahamu timu":"Meet the team"} <span aria-hidden="true">→</span></span></a>
+        <a class="cs-ribbon-link cs-ribbon-training" href="training.html"><h2>${sw?"Kujenga kizazi kijacho":"Building the next generation"}</h2><span class="cs-ribbon-action">${sw?"Chunguza mafunzo":"Explore training"} <span aria-hidden="true">→</span></span></a>
+        <a class="cs-ribbon-link cs-ribbon-contact" href="contact.html"><h2>${sw?"Shirikiana nasi":"Collaborate with us"}</h2><span class="cs-ribbon-action">${sw?"Wasiliana nasi":"Get in touch"} <span aria-hidden="true">→</span></span></a>
       </div></section>
     </div>`;
   }
@@ -878,7 +877,9 @@
       <section class="section project-portfolio-section">
         <div class="section-inner">
           ${renderFilterBar("projects")}
-          <div class="project-groups result-grid" id="project-results">${renderProjectGroups()}</div>
+          <div class="project-directory-layout"><div class="project-groups result-grid" id="project-results">${renderProjectGroups()}</div>
+            <figure class="project-directory-art" aria-hidden="true"><img src="assets/img/project-directory-cells.webp" width="900" height="1200" alt="" loading="lazy" decoding="async"></figure>
+          </div>
           <p class="empty-state" id="project-empty" hidden>${esc(label("noResults"))}</p>
         </div>
       </section>
@@ -967,11 +968,11 @@
           <div class="project-org-root"><h3>${esc(project.title)}</h3></div>
           <div class="project-org-connector" aria-hidden="true"></div>
           <div class="project-org-members">
-            <h3>${sw ? "Timu ya mradi" : "Project team"}</h3>
+            <h3>${people.length ? (sw ? "Timu ya mradi" : "Project team") : (sw ? "Washiriki wa mradi" : "Contributors")}</h3>
             <ul class="project-org-people">${people.length ? people.map(renderOrganizationPerson).join("") : `<li class="project-org-group"><strong>${esc(documentedGroup)}</strong><a href="${safeHref(directoryHref)}">${sw ? "Orodha ya watafiti" : "Researcher directory"} <span aria-hidden="true">↗</span></a></li>`}</ul>
           </div>
         </div>
-        <p class="project-org-note">${people.length ? (sw ? "Mistari inaonyesha uhusiano na mradi, si muundo wa uongozi." : "The connector indicates project membership, not a reporting line.") : (sw ? "Muundo unaonyesha kundi lililorekodiwa, si mahusiano ya uongozi." : "The chart shows the documented contributor group, not reporting relationships.")}</p>
+
       </div>
     </section>`;
   }
@@ -1304,7 +1305,7 @@
     return `${pageHero({...copy, intro:""})}
       <section class="section"><div class="section-inner narrow">
         <h2>${t("Online enquiries are temporarily unavailable","Huduma ya mawasiliano mtandaoni haipatikani kwa sasa")}</h2>
-        <p>${t("The contact form is disabled while we complete our website security and privacy checks. Please do not send personal health information, patient records or confidential research data.","Fomu ya mawasiliano imezimwa kwa muda tunapokamilisha ukaguzi wa usalama na faragha wa tovuti. Tafadhali usitume taarifa binafsi za afya, rekodi za wagonjwa au data za siri za utafiti.")}</p>
+
         <p><a class="button button-primary" href="privacy.html">${t("Privacy Policy","Sera ya faragha")}</a></p>
       </div></section>`;
   }
@@ -1611,6 +1612,21 @@
     `;
   }
 
+  function renderProjectDirectoryRow(project) {
+    const detailHref = projectPageHref(project);
+    return `
+      <article class="card project-card project-directory-row" id="${esc(project.id)}" data-program="${esc(project.program)}" data-country="${esc(project.countries.join("|"))}" data-theme="${esc(project.theme)}" data-status="${esc(project.status)}">
+        <div class="project-directory-copy">
+          <h3>${esc(project.title)}</h3>
+          <div class="project-directory-meta">
+            <strong>${esc(project.theme)}</strong><span>${esc(project.countries.join(" · "))}</span><span><span class="sr-only">${esc(label("projectStatus"))}: </span>${esc(project.status)}</span>
+          </div>
+        </div>
+        <a class="project-directory-link" href="${safeHref(detailHref)}" aria-label="${esc(label("viewDetails")+": "+project.title)}">${esc(label("viewDetails"))} <span aria-hidden="true">→</span></a>
+      </article>
+    `;
+  }
+
   function projectPageHref(project) {
     return `project-${project.id}.html`;
   }
@@ -1627,7 +1643,7 @@
             <h2 id="${esc(group.id)}-heading">${esc(groupCopy.title)}</h2>
             
           </div>
-          <div class="grid three">${projects.map(renderProjectCard).join("")}</div>
+          <div class="grid project-directory-rows">${projects.map(renderProjectDirectoryRow).join("")}</div>
         </section>
       `;
     }).join("");
@@ -1810,7 +1826,7 @@
     const groups = $$("#project-results .project-group");
     bindGenericFilter(form, search, cards, empty, (card, filters, query) => {
       const project = SITE_DATA.projects.find(item => item.id === card.id);
-      const text = [card.textContent, project?.description || "", project?.detail || ""].join(" ").toLowerCase();
+      const text = [card.textContent, card.dataset.program, card.dataset.country, card.dataset.theme, card.dataset.status, project?.description || "", project?.detail || ""].join(" ").toLowerCase();
       const matchQuery = !query || text.includes(query);
       const matchProgram = !filters.program || card.dataset.program === filters.program;
       const matchCountry = !filters.country || card.dataset.country.includes(filters.country);
@@ -1821,6 +1837,8 @@
       groups.forEach((group) => {
         group.hidden = $$(".project-card", group).every((card) => card.hidden);
       });
+      const layout = $(".project-directory-layout");
+      if (layout) layout.hidden = cards.every(card => card.hidden);
     });
   }
 

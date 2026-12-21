@@ -70,17 +70,82 @@ async function main() {
               if (await page.locator('main .project-organization').count() !== 1 ||
                   !(await page.locator('main .project-org-people > li').count()))
                 record(errors,phase,'missing or duplicate project organization chart');
+              if (await page.locator('main .project-org-note').count()) record(errors,phase,'unnecessary project chart note');
               if (await page.locator('main .project-detail-main > p').count() !== 1)
                 record(errors,phase,'missing or duplicate project overview');
             }
-            if (file === 'projects.html' && lang === 'en') {
+            if (file === 'projects.html') {
+              const layout = page.locator('.project-directory-layout');
+              const directory = await layout.evaluate(async n => {
+                const art = n.querySelector('.project-directory-art img');
+                if (art) {art.loading='eager'; try { await art.decode(); } catch {}}
+                const rows = [...n.querySelectorAll('.project-directory-row')];
+                const links = rows.map(row=>row.querySelector('.project-directory-link'));
+                return {rows:rows.length,groups:n.querySelectorAll('.project-group').length,
+                  image:!!art?.naturalWidth && art.getAttribute('alt')==='',
+                  overflow:rows.some(r=>r.scrollWidth>r.clientWidth+2),
+                  links:links.every((a,i)=>!!a && a.getAttribute('href')==='project-'+rows[i].id+'.html' &&
+                    a.getAttribute('aria-label') && a.getBoundingClientRect().height>=44)};
+              });
+              if(directory.rows!==10 || directory.groups!==5 || !directory.image ||
+                  directory.overflow || !directory.links) record(errors,phase,'project directory layout regression');
               const search = page.locator('#project-search');
               await search.fill('metabolomics');
               if (!await page.locator('#keaap-kshv-immune').isVisible())
                 record(errors,phase,'project search no longer matches scientific description');
+              await search.fill('zzzxxyynotaproject');
+              if(await layout.isVisible() || !await page.locator('#project-empty').isVisible())
+                record(errors,phase,'empty project directory filter state regression');
               await search.fill('');
+              if(!await layout.isVisible() || await page.locator('.project-directory-row:visible').count()!==10)
+                record(errors,phase,'cleared project search does not restore all records');
             }
             if (file === 'index.html') {
+              const editorial = await page.evaluate(() => {
+                const cards=[...document.querySelectorAll('.cs-publication-grid .cs-publication')];
+                const metrics=[...document.querySelectorAll('.cs-metric-grid .cs-metric')];
+                return {cards:cards.length,metrics:metrics.length,
+                  feature:getComputedStyle(cards[0]).backgroundImage.includes('publication-feature.webp'),
+                  overflow:[...cards,...metrics].some(n=>n.scrollWidth>n.clientWidth+2)};
+              });
+              if(editorial.cards!==2 || editorial.metrics!==4 || !editorial.feature || editorial.overflow)
+                record(errors,phase,'homepage editorial publications or metric layout regression');
+              const themes = await page.evaluate(() => {
+                const groups=[...document.querySelectorAll('.cs-themes .home-theme-domain')];
+                return {groups:groups.length,topics:groups.map(g=>g.querySelectorAll('li').length),
+                  titleColors:groups.map(g=>getComputedStyle(g.querySelector('h3')).color),
+                  overflow:groups.some(g=>g.scrollWidth>g.clientWidth+2)};
+              });
+              if(themes.groups!==3 || JSON.stringify(themes.topics)!==JSON.stringify([3,3,3]) ||
+                  themes.overflow || themes.titleColors.some(c=>c!=='rgb(0, 39, 178)'))
+                record(errors,phase,'minimal research theme directory regression');
+              const ribbon = await page.evaluate(async () => {
+                const art=document.querySelector('.cs-ribbon-art');
+                const links=[...document.querySelectorAll('.cs-community-ribbon .cs-ribbon-link')];
+                if(art) { art.loading='eager'; try {await art.decode();} catch {} }
+                return {targets:links.map(a=>a.getAttribute('href')),
+                  minHeight:Math.min(...links.map(a=>a.getBoundingClientRect().height)),
+                  overflow:links.some(a=>a.scrollWidth>a.clientWidth+2),
+                  image:!!art?.naturalWidth && art.getAttribute('alt')==='' && art.getAttribute('aria-hidden')==='true'};
+              });
+              if(JSON.stringify(ribbon.targets)!==JSON.stringify(['team.html','training.html','contact.html']) ||
+                  ribbon.minHeight<44 || ribbon.overflow || !ribbon.image)
+                record(errors,phase,'community ribbon links or image regression');
+              await page.emulateMedia({reducedMotion:'reduce'});
+              if(await page.locator('.cs-ribbon-art').evaluate(n=>getComputedStyle(n).animationName)!=='none')
+                record(errors,phase,'community ribbon ignores reduced-motion preference');
+              await page.emulateMedia({reducedMotion:'no-preference'});
+              // All three countries stay compact and keyboard/touch accessible.
+              const countryNav = await page.locator('#research-network .cs-node').evaluateAll(nodes => ({
+                targets: nodes.length,
+                minHeight: Math.min(...nodes.map(n => n.getBoundingClientRect().height)),
+                minWidth: Math.min(...nodes.map(n => n.getBoundingClientRect().width)),
+                overflow: nodes.some(n => n.scrollWidth > n.clientWidth + 2),
+                navHeight: nodes[0]?.parentElement.getBoundingClientRect().height
+              }));
+              if (countryNav.targets !== 3 || countryNav.minHeight < 44 ||
+                  countryNav.minWidth < 44 || countryNav.overflow || countryNav.navHeight > 76)
+                record(errors,phase,'country navigation is not compact or accessible');
               // Exercise the interactive network and main navigation by keyboard only.
               const site = page.locator('[data-country-node="Tanzania"]');
               await site.focus();
@@ -135,6 +200,33 @@ async function main() {
         finally { await page.close(); }
       }
       await context.close();
+    }
+    // Public, offline browser-rendered visual review evidence, for PRs only.
+    if (process.env.QA_VISUAL_DIR) {
+      const output=process.env.QA_VISUAL_DIR;
+      fs.mkdirSync(output,{recursive:true});
+      const review=await browser.newContext({viewport:{width:1790,height:879},reducedMotion:'reduce',serviceWorkers:'block'});
+      await review.route('**/*', route=> {
+        const u=new URL(route.request().url());
+        return u.origin===origin && ['GET','HEAD'].includes(route.request().method()) ? route.continue() : route.abort();
+      });
+      try {
+        const p=await review.newPage();
+        await p.goto(origin+'/projects.html',{waitUntil:'load'});
+        await p.evaluate(async()=>{await document.fonts.ready;const im=document.querySelector('.project-directory-art img');im.loading='eager';await im.decode();});
+        await p.locator('.project-directory-link').first().focus();
+        await p.locator('.project-directory-layout').screenshot({path:path.join(output,'projects-desktop.png'),animations:'disabled'});
+        await p.goto(origin+'/index.html',{waitUntil:'load'});
+        await p.evaluate(async()=>{await document.fonts.ready; const im=document.querySelector('.cs-ribbon-art');im.loading='eager';await im.decode();});
+        for (const [sel,name] of [['.cs-publications','publications'],['.cs-metrics','metrics'],['.cs-themes','themes'],['.cs-community','community']]) {
+          await p.locator(sel).screenshot({path:path.join(output,name+'-desktop.png'),animations:'disabled'});
+        }
+        await p.setViewportSize({width:390,height:844});
+        await p.goto(origin+'/projects.html',{waitUntil:'load'});
+        await p.evaluate(async()=>{await document.fonts.ready;const im=document.querySelector('.project-directory-art img');im.loading='eager';await im.decode();});
+        await p.locator('.project-directory-layout').screenshot({path:path.join(output,'projects-mobile.png'),animations:'disabled'});
+        await p.close();
+      } finally {await review.close();}
     }
   } finally { await browser.close(); }
   console.log('Browser checks completed: '+checked+'; rendered pages: '+candidates.length);
