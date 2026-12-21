@@ -89,6 +89,41 @@ body,#main,body[data-page] #main{background:#fff;--heading:var(--discovery-serif
 #main .discovery-title em{font-weight:400;color:#d9e5ff}
 #main .cs-primary{background:var(--blue);color:white;border:0;min-height:50px;padding:12px 24px;font-size:1rem;font-family:var(--font-swiss);text-decoration:none}
 #main .cs-primary:hover{background:#0027b2;text-decoration:underline}
+
+/* v0.15.3 — homepage CTA: deliberate interaction, no continuous motion. */
+#main .cs-home .cs-hero .cs-primary {
+  display:inline-flex;align-items:center;justify-content:space-between;
+  gap:clamp(14px,1.8vw,24px);min-height:54px;max-width:100%;
+  padding:6px 7px 6px 20px;
+  border:1px solid #6685ff;border-radius:0;
+  background:linear-gradient(115deg,#0034df 0%,#0027b2 55%,#001f92 100%);
+  background-size:180% 100%;background-position:0 50%;
+  color:#fff;box-shadow:0 6px 18px #001f9233;
+  font-weight:600;line-height:1.35;text-decoration:none;
+}
+#main .cs-home .cs-hero .cs-primary > span[aria-hidden="true"] {
+  display:grid;place-items:center;flex:0 0 40px;
+  inline-size:40px;block-size:40px;
+  border:1px solid #ffffff38;background:#ffffff1f;color:#fff;
+  font-size:1.25rem;line-height:1;
+}
+#main .cs-home .cs-hero .cs-primary:is(:hover,:focus-visible) {
+  background-position:100% 50%;border-color:#b3c4ff;
+  box-shadow:0 8px 22px #0034df45;text-decoration:none;
+}
+#main .cs-home .cs-hero .cs-primary:is(:hover,:focus-visible) > span[aria-hidden="true"] {
+  background:#fff;color:var(--blue-dark);
+}
+#main .cs-home .cs-hero .cs-primary:active {box-shadow:none}
+@media (prefers-reduced-motion:no-preference) {
+  #main .cs-home .cs-hero .cs-primary {
+    transition:background-position .32s ease,border-color .2s ease,box-shadow .2s ease;
+  }
+  #main .cs-home .cs-hero .cs-primary > span[aria-hidden="true"] {
+    transition:transform .22s ease,background-color .2s ease,color .2s ease;
+  }
+  #main .cs-home .cs-hero .cs-primary:is(:hover,:focus-visible) > span[aria-hidden="true"] {transform:translateX(3px)}
+}
 #main .cs-network{padding:0;background:white}
 #main .cs-network>.cs-wrap{padding:0;max-width:none}
 #main .cs-network-grid{display:block}
