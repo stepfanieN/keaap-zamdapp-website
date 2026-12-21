@@ -103,6 +103,7 @@
   function titleForPage() {
     const copy = i18n();
     if (Object.hasOwn(SITE_POLICIES, pageKey)) return `${SITE_POLICIES[pageKey][lang].title} | ${copy.siteTitle}`;
+    if (pageKey === "pilot-projects") return `${lang === "sw" ? "Miradi ya Majaribio ya KEAAP" : "KEAAP Pilot Projects"} | ${copy.siteTitle}`;
     if (pageKey === "profile") { const {investigator:p,fellow:f}=profileRecord(personKey); return `${p?.displayName || p?.name || f?.name || "Researcher"} | ${copy.siteTitle}`; }
     if (Object.hasOwn(countryPageMap, pageKey)) return `${countryName(countryPageMap[pageKey])} | ${copy.siteTitle}`;
     const active = copy.nav.find((item) => item[2] === pageKey);
@@ -127,7 +128,7 @@
     const extra = (text, href, key) => [text, href, key];
     const groups = [
       [sw ? "Kuhusu" : "About", [links.about, links.organization, links.sites, ...SITE_DATA.sites.map(site => extra(countryName(site.country), countryHref(site.country), "country-" + slugCountry(site.country)))]],
-      [sw ? "Utafiti" : "Research", [links.projects, links.facilities, extra(sw ? "Patholojia" : "Pathology", "pathology.html", "pathology"), extra(sw ? "Data na Biostatistiki" : "Data & Biostatistics", "data-core.html", "data-core")]],
+      [sw ? "Utafiti" : "Research", [links.projects, extra(sw ? "Miradi ya Majaribio ya KEAAP" : "KEAAP Pilot Projects", "pilot-projects.html", "pilot-projects"), links.facilities, extra(sw ? "Patholojia" : "Pathology", "pathology.html", "pathology"), extra(sw ? "Data na Biostatistiki" : "Data & Biostatistics", "data-core.html", "data-core")]],
       [sw ? "Programu" : "Programs", [links.programs, ...SITE_DATA.programs.map(p => extra(p.name, p.page, p.id))]],
       [sw ? "Watu" : "People", [extra(sw ? "Timu" : "Team", "team.html", "team"), links.training, extra(sw ? "Watafiti na wahitimu" : "Fellows and Alumni", "training.html#fellows-directory", "fellows")]],
       [sw ? "Rasilimali" : "Resources", [links.news, links.contact]]
@@ -200,6 +201,7 @@
       main.innerHTML = renderAbout();
       bindAboutSpotlight();
     }
+    else if (pageKey === "pilot-projects") { main.innerHTML = renderPilotProjects(); bindPilotProjects(); }
     else if (pageKey === "programs") main.innerHTML = renderPrograms();
     else if (pageKey === "amtrip") main.innerHTML = renderAmtripPage();
     else if (pageKey === "trmtrip") main.innerHTML = renderTrmtripPage();
@@ -300,14 +302,14 @@
     const people = teamDirectory().filter(p=>p.country===country);
     const fellowRecords = (SITE_DATA.fellowDirectory||[]).filter(f=>f.approved===true && f.country===country);
     const mergedPeople = new Map(people.map(p=>[p.key,{name:p.displayName||p.name,detail:p.professionalTitle||p.roles.join(" · "),affiliation:p.affiliation}]));
-    fellowRecords.forEach(f=>{const key=fellowKey(f); if(!mergedPeople.has(key)) mergedPeople.set(key,{name:f.name,detail:f.program,affiliation:f.affiliation}); else {const p=mergedPeople.get(key); p.detail=[p.detail,f.program].filter(Boolean).join(" · ");}});
+    fellowRecords.forEach(f=>{const key=fellowKey(f); if(!mergedPeople.has(key)) mergedPeople.set(key,{name:f.name,detail:f.program,affiliation:f.affiliation}); else {const p=mergedPeople.get(key); p.detail=[p.detail,[f.program,f.status==="Alumni"?"Alumni":""].filter(Boolean).join(" ")].filter(Boolean).join(" · ");}});
     const facilities = SITE_DATA.labFacilities.filter(f=>f.location.includes(country)||f.location==="Cross-site");
     const rows=(items,render)=>`<ul class="cs-directory-list">${items.map(render).join("")}</ul>`;
     const linkRow=(href,title,detail="",extra="")=>`<li><a href="${safeHref(href)}">${esc(title)} <span aria-hidden="true">→</span></a>${detail?`<p lang="en">${esc(detail)}</p>`:""}${extra?`<p class="cs-caption" lang="en">${esc(extra)}</p>`:""}</li>`;
     const section=(id,title,html)=>`<section id="${id}" class="cs-section"><div class="cs-wrap"><div class="cs-heading"><h2>${esc(title)}</h2></div>${html}</div></section>`;
     return `<div class="cs-country-page"><section class="cs-country-hero"><div class="cs-wrap"><p class="cs-caption"><a href="index.html#research-network">${sw?"Mtandao wa utafiti":"Research network"}</a></p>${reviewBanner()}<h1>${esc(countryName(country))}</h1><p>${esc(countrySummary(site))}</p><nav class="cs-country-jump" aria-label="${sw?"Sehemu za ukurasa":"On this page"}">${["programs","projects","people","institutions"].map((id,i)=>`<a href="#${id}">${esc(labels[i])}</a>`).join("")}</nav></div></section>
       ${section("programs",labels[0],rows(programs,p=>linkRow(p.page,p.name,p.fullName,p.countries.map(countryName).join(" · "))))}
-      ${section("projects",labels[1],rows(projects,p=>linkRow(projectPageHref(p),p.title,"",p.countries.map(countryName).join(" · "))))}
+      ${section("projects",labels[1],rows(projects,p=>linkRow(projectPageHref(p),p.title,"",p.countries.map(countryName).join(" · ")))+ (["Zambia","Tanzania"].includes(country)?`<p class="pilot-country-link"><a class="cs-text-link" href="pilot-projects.html?scope=${slugCountry(country)}">${esc(lang==="sw"?"Miradi ya majaribio ya KEAAP nchini "+country:country+"-only KEAAP pilot projects")} →</a> · <a class="cs-text-link" href="pilot-projects.html?scope=joint">${sw?"Miradi ya pamoja":"Joint Zambia–Tanzania pilots"} →</a></p>`:""))}
       ${section("people",labels[2],mergedPeople.size?rows([...mergedPeople],([key,p])=>linkRow(profileHref(key),p.name,p.detail,p.affiliation)):`<p>${sw?"Hakuna wasifu uliorodheshwa kwa sasa.":"No profiles currently listed for this country."}</p>`)}
       ${section("institutions",labels[3],`<div class="cs-institution-grid"><div><h3>${sw?"Taasisi washirika":"Partner institutions"}</h3>${rows(site.institutions,name=>`<li lang="en">${esc(name)}</li>`)}<a class="cs-text-link" href="sites.html#site-${slugCountry(country)}">${sw?"Maelezo ya maeneo":"View site details"} →</a></div><div><h3>${sw?"Miundombinu ya utafiti":"Research facilities"}</h3>${rows(facilities,f=>`<li lang="en"><strong>${esc(f.name)}</strong><p>${esc(f.location)}</p></li>`)}<a class="cs-text-link" href="facilities.html">${sw?"Maelezo ya miundombinu":"View facility details"} →</a></div></div>`)}
     </div>`;
@@ -663,6 +665,7 @@
           </div>
         </div>
       </section>
+      ${id === "keaap" ? renderPilotProjectTeaser() : ""}
       ${id === "zamdapp" ? renderZamdappInformationSection() : ""}
       ${id === "trmtrip" ? renderTanzaniaImageGallery() : ""}
       <section class="section section-muted">
@@ -870,10 +873,146 @@
     `;
   }
 
+
+  // Pilot projects are independent records, not core KEAAP project numbers or grants.
+  function pilotProjects() {
+    const seen = new Set();
+    return (SITE_DATA.pilotProjects || []).filter(p => {
+      const valid = p && p.approved === true && typeof p.id === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.id)
+        && !seen.has(p.id) && typeof p.title === "string" && p.title.trim()
+        && Array.isArray(p.countries) && p.countries.length > 0 && p.countries.length <= 2
+        && new Set(p.countries).size === p.countries.length && p.countries.every(c => ["Zambia","Tanzania"].includes(c))
+        && Array.isArray(p.principalInvestigators) && p.principalInvestigators.some(person => person && (knownPilotProfile(person) || (typeof person.name === "string" && person.name.trim())));
+      if (valid) seen.add(p.id);
+      return valid;
+    });
+  }
+
+  function pilotLocale(en, sw) { return lang === "sw" ? sw : en; }
+  function pilotScope(p) { return p.countries.length === 2 ? "joint" : p.countries[0].toLowerCase(); }
+  function pilotScopeLabel(scope) {
+    return {zambia:pilotLocale("Zambia only","Zambia pekee"),tanzania:pilotLocale("Tanzania only","Tanzania pekee"),joint:pilotLocale("Zambia and Tanzania","Zambia na Tanzania")}[scope] || "";
+  }
+  function knownPilotProfile(person) {
+    return person && typeof person.profileKey === "string" && Object.hasOwn(INVESTIGATOR_PROFILES,person.profileKey) ? INVESTIGATOR_PROFILES[person.profileKey] : null;
+  }
+  function pilotMembershipsForProfile(key) {
+    return pilotProjects().flatMap(p => {
+      const lead = pilotPeople(p.principalInvestigators).find(person=>person.profileKey===key);
+      const member = pilotPeople(p.team).find(person=>person.profileKey===key);
+      const person = lead || member;
+      return person ? [{role:person.role || (lead?"Principal Investigator":"Project team member"),program:p.title,href:"pilot-projects.html#pilot-"+p.id}] : [];
+    });
+  }
+  function pilotPersonName(person) {
+    const profile=knownPilotProfile(person);
+    return profile?.displayName || profile?.name || (typeof person?.name==="string"?person.name:"");
+  }
+  function pilotPeople(people) { return Array.isArray(people) ? people.filter(p=>pilotPersonName(p)) : []; }
+  function renderPilotPerson(person, lead=false) {
+    const p = knownPilotProfile(person), name = pilotPersonName(person);
+    const role = person.role || (lead ? pilotLocale("Principal Investigator","Mtafiti Mkuu") : "");
+    const meta = [role,person.affiliation || p?.affiliation,person.country || p?.country].filter(Boolean).join(" · ");
+    return `<li class="pilot-person"><strong>${p ? `<a href="${profileHref(person.profileKey)}">${esc(name)}</a>` : esc(name)}</strong>${meta?`<span>${esc(meta)}</span>`:""}</li>`;
+  }
+  function renderPilotOutput(o) {
+    const doi = typeof o.doi==="string" ? o.doi.trim().replace(/^https:\/\/doi\.org\//i,"") : "";
+    const candidate = /^10\.\d{4,9}\/[-.\w;()/:]+$/i.test(doi) ? "https://doi.org/"+doi : (typeof o.url==="string"&&/^https:\/\//i.test(o.url)?o.url:"");
+    const href = candidate ? safeHref(candidate) : "#";
+    return `<li class="pilot-output"><strong>${href!=="#"?`<a href="${href}" target="_blank" rel="noopener noreferrer">${esc(o.title)} <span aria-hidden="true">↗</span></a>`:esc(o.title)}</strong>${o.authors?`<p>${esc(o.authors)}</p>`:""}<p class="pilot-meta">${esc([o.type,o.venue,o.year,o.status].filter(Boolean).join(" · "))}</p></li>`;
+  }
+  function renderPilotProjectTeaser() {
+    return `<section class="section section-compact pilot-teaser" aria-labelledby="pilot-teaser-heading"><div class="section-inner">
+      <div class="pilot-teaser-inner"><div><h2 id="pilot-teaser-heading">${pilotLocale("KEAAP Pilot Projects","Miradi ya Majaribio ya KEAAP")}</h2>
+      <p>${pilotLocale("Explore pilot research in Zambia, Tanzania and across both countries, including project leadership, study teams and research outputs.","Chunguza miradi ya majaribio nchini Zambia, Tanzania na katika nchi zote mbili, pamoja na viongozi, timu na matokeo ya utafiti.")}</p></div>
+      <a class="button button-primary" href="pilot-projects.html">${pilotLocale("Explore pilot projects","Tazama miradi ya majaribio")} <span aria-hidden="true">→</span></a></div>
+    </div></section>`;
+  }
+  function renderPilotRecord(p) {
+    const leads = pilotPeople(p.principalInvestigators), team = pilotPeople(p.team);
+    const outputs = (Array.isArray(p.outputs)?p.outputs:[]).filter(o=>o && typeof o.title==="string" && o.title.trim());
+    const aims = (Array.isArray(p.aims)?p.aims:[]).filter(x=>typeof x==="string"&&x.trim());
+    const institutions = (Array.isArray(p.institutions)?p.institutions:[]).filter(x=>typeof x==="string"&&x.trim());
+    return `<article id="pilot-${esc(p.id)}" class="pilot-record" data-scope="${pilotScope(p)}" data-status="${esc(p.status||"")}">
+      <div class="pilot-record-heading"><div><div class="pilot-record-meta"><span class="pilot-scope">${esc(pilotScopeLabel(pilotScope(p)))}</span>${p.status?`<span>${esc(p.status)}</span>`:""}${p.period?`<span>${esc(p.period)}</span>`:""}</div>
+      <h2>${esc(p.title)}</h2></div><a class="pilot-record-link" href="#pilot-${esc(p.id)}" aria-label="${esc(pilotLocale("Link to project: ","Kiungo cha mradi: ")+p.title)}">${pilotLocale("Project link","Kiungo cha mradi")} <span aria-hidden="true">↗</span></a></div>
+      ${p.summary?`<p class="pilot-summary">${esc(p.summary)}</p>`:""}
+      <section class="pilot-leads"><h3>${pilotLocale(leads.length===1?"Principal Investigator":"Principal Investigators",leads.length===1?"Mtafiti Mkuu":"Watafiti Wakuu")}</h3><ul class="pilot-people">${leads.map(x=>renderPilotPerson(x,true)).join("")}</ul></section>
+      <details id="pilot-details-${esc(p.id)}" class="pilot-details"><summary>${pilotLocale("Project details, team and research outputs","Maelezo ya mradi, timu na matokeo ya utafiti")}</summary><div class="pilot-detail-body">
+      ${aims.length?`<section><h3>${pilotLocale("Research aims","Malengo ya utafiti")}</h3><ul class="pilot-aims">${aims.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></section>`:""}
+      ${institutions.length?`<section><h3>${pilotLocale("Partner institutions","Taasisi washirika")}</h3><ul class="pilot-aims">${institutions.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></section>`:""}
+      <section><h3>${pilotLocale("Project team","Timu ya mradi")}</h3>${team.length?`<ul class="pilot-people">${team.map(x=>renderPilotPerson(x)).join("")}</ul>`:`<p class="pilot-meta">${pilotLocale("No additional team members listed.","Hakuna washiriki wengine walioorodheshwa.")}</p>`}</section>
+      <section><h3>${pilotLocale("Research outputs","Matokeo ya utafiti")}</h3>${outputs.length?`<ul class="pilot-outputs">${outputs.map(renderPilotOutput).join("")}</ul>`:`<p class="pilot-meta">${pilotLocale("No research outputs listed.","Hakuna matokeo ya utafiti yaliyoorodheshwa.")}</p>`}</section>
+      </div></details>
+    </article>`;
+  }
+  function renderPilotProjects() {
+    const projects = pilotProjects();
+    const statuses = [...new Set(projects.map(p=>p.status).filter(s=>typeof s==="string"&&s.trim()))].sort();
+    const title = pilotLocale("KEAAP Pilot Projects","Miradi ya Majaribio ya KEAAP");
+    const scopeOptions = ["zambia","tanzania","joint"];
+    return `${pageHero({title,intro:pilotLocale("Pilot studies conducted in Zambia, Tanzania, or jointly across both countries.","Tafiti za majaribio zinazofanywa nchini Zambia, Tanzania, au kwa pamoja katika nchi zote mbili.")})}
+      <section class="section pilot-directory"><div class="section-inner">
+      <nav class="pilot-back" aria-label="${pilotLocale("Related pages","Kurasa zinazohusiana")}"><a href="keaap.html">${pilotLocale("KEAAP programme","Programu ya KEAAP")}</a><span aria-hidden="true"> / </span><a href="projects.html">${pilotLocale("Project portfolio","Orodha ya miradi")}</a></nav>
+      <form id="pilot-filter" class="pilot-filter" role="search">
+        <label>${pilotLocale("Search pilot projects","Tafuta miradi ya majaribio")}<input name="query" type="search" placeholder="${pilotLocale("Title, investigator or topic","Jina, mtafiti au mada")}"></label>
+        <label>${pilotLocale("Study location","Eneo la utafiti")}<select name="scope"><option value="">${pilotLocale("All locations","Maeneo yote")}</option>${scopeOptions.map(x=>`<option value="${x}">${esc(pilotScopeLabel(x))}</option>`).join("")}</select></label>
+        ${statuses.length?`<label>${pilotLocale("Status","Hali")}<select name="status"><option value="">${pilotLocale("All statuses","Hali zote")}</option>${statuses.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("")}</select></label>`:""}
+        <button class="button button-secondary" type="reset">${pilotLocale("Clear filters","Futa vichujio")}</button>
+      </form>
+      <p id="pilot-count" class="pilot-count" role="status" aria-live="polite">${projects.length} ${pilotLocale(projects.length===1?"pilot project":"pilot projects","miradi ya majaribio")}</p>
+      <div id="pilot-results" class="pilot-results">${projects.map(renderPilotRecord).join("")}</div>
+      <div id="pilot-empty" class="pilot-empty"${projects.length?" hidden":""}><h2>${pilotLocale(projects.length?"No matching pilot projects":"No pilot projects are listed yet",projects.length?"Hakuna miradi inayolingana":"Hakuna miradi ya majaribio iliyoorodheshwa bado")}</h2><p>${pilotLocale(projects.length?"Try another search or clear the filters.":"Project records will appear here once their information is confirmed.",projects.length?"Jaribu utafutaji mwingine au futa vichujio.":"Taarifa za miradi zitaonekana hapa baada ya kuthibitishwa.")}</p></div>
+      </div></section>`;
+  }
+  function pilotMatches(p,filters) {
+    const list = v => Array.isArray(v)?v:[];
+    const query = String(filters.query||"").trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().split(/\s+/).filter(Boolean);
+    const strings = [p.title,p.summary,p.status,p.period,...p.countries,...list(p.aims),...list(p.institutions),
+      ...[...pilotPeople(p.principalInvestigators),...pilotPeople(p.team)].flatMap(x=>[pilotPersonName(x),x.role,x.affiliation,knownPilotProfile(x)?.affiliation,x.country]), 
+      ...list(p.outputs).filter(Boolean).flatMap(x=>[x.title,x.authors,x.venue,x.type,x.year,x.status])];
+    const hay = strings.filter(Boolean).join(" ").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+    return query.every(q=>hay.includes(q)) && (!filters.scope || pilotScope(p)===filters.scope) && (!filters.status || p.status===filters.status);
+  }
+  function bindPilotProjects() {
+    const projects = pilotProjects(), form = $("#pilot-filter"), count = $("#pilot-count"), empty=$("#pilot-empty");
+    const cards = new Map($$(".pilot-record").map(c=>[c.id,c]));
+    const scope = new URLSearchParams(location.search).get("scope");
+    if (["zambia","tanzania","joint"].includes(scope)) form.elements.scope.value=scope;
+    const update = () => {
+      const filters={query:form.elements.query.value,scope:form.elements.scope.value,status:form.elements.status?.value||""};
+      let shown=0;
+      for(const project of projects) {
+        const card=cards.get("pilot-"+project.id);
+        const match=pilotMatches(project,filters);card.hidden=!match;if(match)shown++;
+      }
+      count.textContent=pilotLocale(`${shown} of ${projects.length} pilot projects`,`${shown} kati ya ${projects.length} miradi ya majaribio`);
+      empty.hidden=shown>0;
+    };
+    const openAnchor = () => {
+      const id=location.hash.slice(1);
+      const card=cards.get(id);
+      if(!card) return;
+      if(card.hidden){form.reset();update();}
+      const details=card.querySelector("details");if(details)details.open=true;
+      requestAnimationFrame(()=>card.scrollIntoView({block:"start"}));
+    };
+    form.addEventListener("submit",e=>e.preventDefault());
+    form.addEventListener("input",update); form.addEventListener("change",update);
+    form.addEventListener("reset",()=>setTimeout(update,0));
+    // Setting the property replaces the former handler on language switches.
+    window.onhashchange=openAnchor;
+    for (const card of cards.values()) {
+      card.querySelector(".pilot-record-link").addEventListener("click",()=>{ const details=card.querySelector("details"); if(details)details.open=true; });
+    }
+    update(); openAnchor();
+  }
+
   function renderProjects() {
     const copy = pageCopy("projects");
     return `
       ${pageHero({...copy, intro:""})}
+      ${renderPilotProjectTeaser()}
       <section class="section project-portfolio-section">
         <div class="section-inner">
           ${renderFilterBar("projects")}
@@ -951,7 +1090,8 @@
       "data-core": "Data Management and Integration Core"
     };
     const source = SITE_DATA.organizationChart.sections.find(section => section.title === sourceTitles[project.id]);
-    const people = source ? source.people : [];
+    const namedLeadership = SITE_DATA.projectLeadership?.[project.id] || [];
+    const people = source ? source.people : namedLeadership;
     const groupLabels = {
       "Consortium investigators": sw ? "Watafiti wa muungano" : "Consortium investigators",
       "Program mentors": sw ? "Washauri wa programu" : "Program mentors",
@@ -969,7 +1109,7 @@
           <div class="project-org-connector" aria-hidden="true"></div>
           <div class="project-org-members">
             <h3>${people.length ? (sw ? "Timu ya mradi" : "Project team") : (sw ? "Washiriki wa mradi" : "Contributors")}</h3>
-            <ul class="project-org-people">${people.length ? people.map(renderOrganizationPerson).join("") : `<li class="project-org-group"><strong>${esc(documentedGroup)}</strong><a href="${safeHref(directoryHref)}">${sw ? "Orodha ya watafiti" : "Researcher directory"} <span aria-hidden="true">↗</span></a></li>`}</ul>
+            <ul class="project-org-people">${people.map(renderOrganizationPerson).join("")}${!source || !people.length ? `<li class="project-org-group"><strong>${esc(documentedGroup)}</strong><a href="${safeHref(directoryHref)}">${sw ? "Orodha ya watafiti" : "Researcher directory"} <span aria-hidden="true">↗</span></a></li>` : ""}</ul>
           </div>
         </div>
 
@@ -1380,14 +1520,14 @@
     return `
       <li class="org-person">
         <div class="org-portrait" aria-hidden="true">${image && !image.endsWith("profile-placeholder.svg") ? `<img src="${esc(image)}" alt="" loading="lazy" data-portrait-fallback><div class="org-portrait-fallback" hidden>${placeholder}</div>` : placeholder}</div>
-        <div class="org-person-details"><strong>${esc(investigatorProfile(person).displayName || person.name)}</strong>
+        <div class="org-person-details"><strong>${esc(investigatorProfile(person).displayName || person.name)}</strong>${investigatorProfile(person).projectRoles?.length ? `<a href="${profileHref(slug(person.name.replace(/^(Dr|Mr|Mrs|Ms|Prof)\.\s*/i, "")))}">${lang==="sw"?"Wasifu":"Profile"} ↗</a>` : ""}
         ${collective ? (details ? `<span>${esc(details)}</span>` : "") : `${person.role ? `<span>${esc(person.role)}</span>` : ""}${investigatorMetadata(person)}`}</div>
       </li>
     `;
   }
 
   function teamDirectory() {
-    const records = Object.entries(INVESTIGATOR_PROFILES).map(([key, profile]) => ({...profile, key, assignments: [], roles: []}));
+    const records = Object.entries(INVESTIGATOR_PROFILES).map(([key, profile]) => ({...profile, key, assignments: [...(profile.additionalGroups || [])], roles: []}));
     const byKey = new Map(records.map(p => [p.key, p]));
     const add = (person, group) => {
       const key = slug(person.name.replace(/^(Dr|Mr|Mrs|Ms|Prof)\.\s*/i, ""));
@@ -1399,6 +1539,13 @@
     const g = SITE_DATA.teamGovernance;
     for (const [key, title] of [["administration", "Administration"], ["zambiaAdministrativeCore", "Zambia Administrative Core"], ["steeringAdvisory", "Steering / Advisory Committee"]]) g[key].forEach(p => add(p,title));
     SITE_DATA.organizationChart.sections.forEach(section => section.people.forEach(p => add(p, section.title)));
+    for (const person of records) {
+      const memberships=pilotMembershipsForProfile(person.key);
+      if (memberships.length) {
+        if(!person.assignments.includes("KEAAP Pilot Projects")) person.assignments.push("KEAAP Pilot Projects");
+        person.pilotRoles=memberships;
+      }
+    }
     return records.sort((a,b) => a.name.localeCompare(b.name));
   }
 
@@ -1444,16 +1591,18 @@
   }
 
   function renderExtendedInvestigator(p) {
-    if (!p.biography && !p.interests?.length && !p.publications?.length) return "";
+    if (!p.biography && !p.interests?.length && !p.publications?.length && !p.pilotRoles?.length && !p.projectRoles?.length) return "";
     const sw = lang === "sw";
     const items = (p.publications || []).filter(x => x.journal);
     const other = (p.publications || []).filter(x => !x.journal);
     const citation = x => `<li><strong>${esc(x.title)}</strong><span>${esc(x.authors)}</span><span><i>${esc(x.journal)}</i>${esc([x.year, x.volume ? x.volume + (x.issue ? `(${x.issue})` : "") : "", x.pages].filter(Boolean).join(" · ") ? " · " + [x.year, x.volume ? x.volume + (x.issue ? `(${x.issue})` : "") : "", x.pages].filter(Boolean).join(" · ") : "")}</span>${x.type !== "Journal article" ? `<span>${esc(x.type)}</span>` : ""}${typeof x.url === "string" && /^https:\/\//i.test(x.url) ? `<span><a href="${safeHref(x.url)}" target="_blank" rel="noopener noreferrer">${sw ? "Kiungo cha chapisho" : "Research output link"} ↗</a></span>` : ""}</li>`;
     return `<details class="team-extended"><summary>${sw ? "Wasifu kamili" : "View full profile"}</summary><div class="team-extended-body" lang="en">
       ${p.qualifications ? `<p class="team-qualifications">${esc(p.qualifications)}</p>` : ""}
+      ${p.projectRoles?.length ? `<h4>Leadership and programme affiliations</h4><ul class="team-interests">${p.projectRoles.map(r=>`<li><strong>${esc(r.role)}</strong> · <a href="${safeHref(r.href)}">${esc(r.program)}</a></li>`).join("")}</ul>` : ""}
+      ${p.pilotRoles?.length ? `<h4>KEAAP Pilot Projects</h4><ul class="team-interests">${p.pilotRoles.map(r=>`<li><strong>${esc(r.role)}</strong> · <a href="${safeHref(r.href)}">${esc(r.program)}</a></li>`).join("")}</ul>` : ""}
       ${p.biography ? `<h4>Biography</h4><p>${esc(p.biography)}</p>` : ""}
       ${p.interests?.length ? `<h4>Research interests</h4><ul class="team-interests">${p.interests.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-      ${items.length ? `<h4>Publications and conference abstracts (${items.length})</h4><p class="team-citation-note">Bibliographic details supplied by the investigator; author lists may be incomplete.</p><ol class="team-citations">${items.map(citation).join("")}</ol>` : ""}
+      ${items.length ? `<h4>${p.publicationSource ? "Selected publications" : "Publications and conference abstracts"} (${items.length})</h4><p class="team-citation-note">${esc(p.publicationSource || "Bibliographic details supplied by the investigator; author lists may be incomplete.")}</p><ol class="team-citations">${items.map(citation).join("")}</ol>` : ""}
       ${other.length ? `<h4>Other research outputs</h4><p class="team-citation-note">Publication status not confirmed.</p><ol class="team-citations">${other.map(citation).join("")}</ol>` : ""}
       </div></details>`;
   }
@@ -1469,7 +1618,7 @@
       const group = form.elements.group.value;
       let count = 0;
       records.forEach(p=>{
-        const hay = normalize([p.name,p.displayName,p.professionalTitle,p.affiliation,p.country,p.orcid,...p.roles,...p.assignments,...(p.interests || [])].join(" "));
+        const hay = normalize([p.name,p.displayName,p.professionalTitle,p.affiliation,p.country,p.orcid,...p.roles,...p.assignments,...(p.pilotRoles || []).flatMap(r=>[r.role,r.program]),...(p.interests || [])].join(" "));
         const match = query.every(q=>hay.includes(q)) && (!country || p.country === country) && (!group || p.assignments.includes(group));
         cards.get(p.key).hidden = !match;
         if (match) count++;

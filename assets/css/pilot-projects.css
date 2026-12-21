@@ -1,0 +1,51 @@
+/* KEAAP pilot studies: same Swiss/editorial system as the consortium project portfolio. */
+#main .pilot-teaser{padding-block:clamp(24px,3vw,40px);background:#fff}
+#main .pilot-teaser-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(16px,4vw,56px);align-items:center;background:#f5f7fc;border-top:2px solid #202020;border-left:3px solid var(--blue,#0030d5);padding:clamp(20px,3vw,34px)}
+#main .pilot-teaser h2{margin:0 0 8px;font-family:var(--heading);font-size:var(--type-h2);line-height:1.15}
+#main .pilot-teaser p{margin:0;color:#444;max-width:65ch}
+#main .pilot-teaser .button{justify-self:start;text-align:center;white-space:normal}
+#main .pilot-directory{padding-block:clamp(32px,5vw,64px)}
+#main .pilot-back{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 22px;font-size:var(--type-meta)}
+#main .pilot-back a,#main .pilot-record a{color:var(--blue,#0030d5);text-decoration:underline;text-underline-offset:3px}
+#main .pilot-filter{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;padding:20px;background:#f5f7fc;border-top:2px solid #202020}
+#main .pilot-filter label{display:grid;gap:6px;flex:1 1 170px;min-width:0;font-weight:600;font-size:var(--type-meta)}
+#main .pilot-filter label:first-child{flex:2 1 260px}
+#main .pilot-filter :is(input,select){font:inherit;color:#202020;background:#fff;border:1px solid #909090;min-width:0;width:100%;border-radius:0;padding:12px;min-height:44px}
+#main .pilot-filter button{min-height:44px;flex:0 0 auto}
+#main .pilot-filter :focus-visible,#main .pilot-record :focus-visible,#main .pilot-back a:focus-visible{outline:2px solid #0030d5;outline-offset:3px}
+#main .pilot-count{font-size:var(--type-meta);color:#505050;margin:20px 0}
+#main .pilot-results{display:grid;gap:clamp(20px,3vw,36px)}
+#main .pilot-record{min-width:0;padding:clamp(20px,3vw,32px);border-top:2px solid #202020;background:#fff;box-shadow:inset 0 -1px 0 #d1d5df;scroll-margin-top:120px;overflow-wrap:anywhere}
+#main .pilot-record[hidden],#main .pilot-empty[hidden]{display:none!important}
+#main .pilot-record-heading{display:flex;gap:20px;justify-content:space-between;align-items:flex-start}
+#main .pilot-record-heading>div{min-width:0;flex:1}
+#main .pilot-record-heading h2{font-family:var(--heading);font-size:var(--type-h2);line-height:1.2;margin:12px 0}
+#main .pilot-record-meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:var(--type-meta);color:#505050}
+#main .pilot-scope{border-left:3px solid #0030d5;padding:4px 10px;background:#f5f7fc;color:#132144;font-weight:600}
+#main .pilot-record-link{flex-shrink:0;font-size:var(--type-meta);min-height:44px;display:flex;align-items:center;gap:6px}
+#main .pilot-summary{max-width:82ch;margin:0 0 20px;line-height:1.65}
+#main .pilot-leads h3,#main .pilot-detail-body h3{font-size:var(--type-subheading);margin:0 0 12px;line-height:1.35}
+#main .pilot-leads{margin:20px 0;padding:16px 0;border-top:1px solid #d1d5df}
+#main .pilot-people,#main .pilot-outputs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+#main .pilot-people{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+#main .pilot-person{display:grid;gap:4px;align-content:start;padding:14px;background:#f5f7fc;border-left:2px solid #0030d5}
+#main .pilot-person span,#main .pilot-meta{color:#505050;font-size:var(--type-meta);line-height:1.45}
+#main .pilot-details{border-top:1px solid #d1d5df;padding-top:12px}
+#main .pilot-details summary{cursor:pointer;color:#0030d5;font-weight:600;min-height:44px;padding:10px 0}
+#main .pilot-detail-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,32px);padding-top:20px}
+#main .pilot-detail-body>section{min-width:0}
+#main .pilot-detail-body>section:last-child{grid-column:1/-1}
+#main .pilot-aims{margin:0;padding-left:20px}
+#main .pilot-output{border-top:1px solid #d1d5df;padding:14px 0}
+#main .pilot-output p{margin:4px 0}
+#main .pilot-empty{padding:clamp(22px,4vw,38px);background:#f5f7fc;border-top:2px solid #202020}
+#main .pilot-empty h2{font-family:var(--heading);font-size:var(--type-subheading);margin:0 0 8px}
+#main .pilot-empty p{margin:0;color:#505050}
+#main .pilot-country-link{margin:16px 0 0}
+@media(max-width:680px){
+ #main .pilot-teaser-inner{grid-template-columns:1fr}
+ #main .pilot-filter{padding:16px}
+ #main .pilot-filter label,#main .pilot-filter label:first-child,#main .pilot-filter button{flex-basis:100%}
+ #main .pilot-record-heading{display:block}
+ #main .pilot-detail-body{grid-template-columns:1fr}
+}

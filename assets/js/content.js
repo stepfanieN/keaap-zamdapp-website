@@ -525,7 +525,7 @@ const SITE_DATA = {
     ],
     administration: [
       { name: "Dr. Charles Wood", role: "Principal Investigator", affiliation: "LSU", image: "assets/img/profile-placeholder.svg", orcid: "" },
-      { name: "Dr. Owen Ngalamika", role: "Principal Investigator", affiliation: "University Teaching Hospitals", image: "assets/img/profile-placeholder.svg", orcid: "" },
+      { name: "Dr. Owen Ngalamika", role: "Multiple Principal Investigator (MPI)", affiliation: "University Teaching Hospitals", image: "assets/img/profile-placeholder.svg", orcid: "0000-0002-0648-4128" },
       { name: "Dr. Julius Mwaiselage", role: "Principal Investigator", affiliation: "Ocean Road Cancer Institute", image: "assets/img/profile-placeholder.svg", orcid: "" },
       { name: "Dr. Salum Lidenge", role: "Program Coordinator, Tanzania", affiliation: "Ocean Road Cancer Institute, Dar es Salaam, Tanzania", image: "assets/img/profile-placeholder.svg", orcid: "" }
     ],
@@ -552,7 +552,7 @@ const SITE_DATA = {
         type: "Leadership",
         people: [
           { name: "Charles Wood", affiliation: "LSU" },
-          { name: "Owen Ngalamika", affiliation: "UTH" },
+          { name: "Owen Ngalamika", affiliation: "UTH", role: "Multiple Principal Investigator (MPI)" },
           { name: "Julius Mwaiselage", affiliation: "ORCI" }
         ]
       },
@@ -612,7 +612,7 @@ const SITE_DATA = {
         title: "Project 3: KS reservoirs",
         type: "Project",
         people: [
-          { name: "Peter Julius", affiliation: "UTH" },
+          { name: "Peter Julius", affiliation: "UTH", role: "Co-Principal Investigator (Co-PI)" },
           { name: "For Yue Tso", affiliation: "LSU" },
           { name: "Angela Mlole", affiliation: "ORCI" }
         ]
@@ -1108,10 +1108,91 @@ const INVESTIGATOR_PROFILES = {
   },
   "owen-ngalamika": {
     "name": "Owen Ngalamika",
-    "affiliation": "University Teaching Hospitals",
+    "displayName": "Dr. Owen Ngalamika",
+    "affiliation": "University of Zambia School of Medicine / University Teaching Hospitals",
     "country": "Zambia",
-    "orcid": "",
-    "image": ""
+    "orcid": "0000-0002-0648-4128",
+    "image": "",
+    "professionalTitle": "Consultant Dermatologist and Senior Lecturer",
+    "qualifications": "MBBS, MMed",
+    "biography": "Dr. Owen Ngalamika is a clinician-scientist, consultant dermatologist and senior lecturer affiliated with the University of Zambia and University Teaching Hospitals. His research encompasses HIV-associated malignancies, tumour immunology, viral oncology and clinical treatment outcomes in sub-Saharan Africa. He serves as a Multiple Principal Investigator for KEAAP and as Principal Investigator for the Kaposi Sarcoma and HIV Treatment Outcomes research programme. He is also an AMTRIP alumni fellow. His work integrates clinical and molecular research to investigate determinants of disease progression, treatment response and recurrence, with particular emphasis on HIV-associated Kaposi sarcoma and other virus-associated malignancies.",
+    "interests": [
+      "HIV-associated malignancies",
+      "Kaposi sarcoma",
+      "KSHV / HHV-8",
+      "Tumour immunology",
+      "HIV and cancer treatment outcomes",
+      "HPV-associated cancers",
+      "Dermatology"
+    ],
+    "projectRoles": [
+      {
+        "role": "Multiple Principal Investigator (MPI)",
+        "program": "KEAAP",
+        "href": "keaap.html"
+      },
+      {
+        "role": "Principal Investigator (PI)",
+        "program": "Kaposi Sarcoma and HIV Treatment Outcomes Research",
+        "href": "project-zamdapp-ks-art.html"
+      },
+      {
+        "role": "Alumni Fellow",
+        "program": "AMTRIP",
+        "href": "training.html?program=AMTRIP#fellows-directory"
+      }
+    ],
+    "additionalGroups": [
+      "Kaposi Sarcoma and HIV Treatment Outcomes Research",
+      "AMTRIP Alumni"
+    ],
+    "publicationSource": "Selected publications verified against PubMed. Author lists may be abbreviated.",
+    "publications": [
+      {
+        "title": "The effects of HIV and oncogenic human papillomavirus on the tumor immune microenvironment of penile squamous cell carcinoma",
+        "authors": "Mumba C, Muhimbe Z, Mapulanga V, Kawimbe M, Mutale K, Hamasuku A, Musumali J, Mwale NK, Ngalamika O",
+        "journal": "PLOS ONE",
+        "year": "2024",
+        "volume": "19",
+        "issue": "5",
+        "pages": "e0300729",
+        "type": "Journal article",
+        "url": "https://doi.org/10.1371/journal.pone.0300729"
+      },
+      {
+        "title": "SARS-CoV-2-Specific T Cell Immunity in HIV-Associated Kaposi Sarcoma Patients in Zambia",
+        "authors": "Ngalamika O, Mukasine MC, Kamanzi P, Kawimbe M, Mujajati A, Tso FY, Lidenge SJ, Mumba C",
+        "journal": "Journal of Immunology Research",
+        "year": "2022",
+        "volume": "2022",
+        "issue": "",
+        "pages": "2114285",
+        "type": "Journal article",
+        "url": "https://doi.org/10.1155/2022/2114285"
+      },
+      {
+        "title": "Viral and immunological markers of HIV-associated Kaposi sarcoma recurrence",
+        "authors": "Ngalamika O, Mukasine MC, Kawimbe M, Vally F",
+        "journal": "PLOS ONE",
+        "year": "2021",
+        "volume": "16",
+        "issue": "7",
+        "pages": "e0254177",
+        "type": "Journal article",
+        "url": "https://doi.org/10.1371/journal.pone.0254177"
+      },
+      {
+        "title": "Outcome markers of ART-treated HIV+ patients with early stage Kaposi's sarcoma",
+        "authors": "Ngalamika O, Tso FY, Lidenge S, Munsaka S, Shea D, Wood C, West J",
+        "journal": "PLOS ONE",
+        "year": "2020",
+        "volume": "15",
+        "issue": "7",
+        "pages": "e0235865",
+        "type": "Journal article",
+        "url": "https://doi.org/10.1371/journal.pone.0235865"
+      }
+    ]
   },
   "julius-mwaiselage": {
     "name": "Julius Mwaiselage",
@@ -1481,10 +1562,85 @@ const INVESTIGATOR_PROFILES = {
   },
   "peter-julius": {
     "name": "Peter Julius",
-    "affiliation": "University Teaching Hospitals",
+    "displayName": "Dr. Peter Julius",
+    "affiliation": "University of Zambia School of Medicine / University Teaching Hospitals",
     "country": "Zambia",
-    "orcid": "",
-    "image": ""
+    "orcid": "0000-0002-7187-6101",
+    "image": "",
+    "professionalTitle": "Pathologist, Head of Department and Lecturer",
+    "qualifications": "BScHB, MBChB, MMed (Pathology), University of Zambia",
+    "biography": "Dr. Peter Julius is a pathologist and researcher at the University of Zambia School of Medicine, where he is listed as Head of the Department of Pathology and Microbiology and Lecturer. His research focuses on cancer pathology, infection-associated malignancies and molecular diagnostics, including ocular surface squamous neoplasia (OSSN), tumour biomarkers and tissue-based HIV research. He serves as Co-Principal Investigator for KEAAP Project 3: KSHV Reservoirs and as Principal Investigator for the POT and OSSN research projects. He is also an AMTRIP alumnus. His work brings together histopathology, immunohistochemistry and molecular research to improve the characterization of infection-associated cancers and strengthen diagnostic research in Zambia.",
+    "interests": [
+      "Anatomical and molecular pathology",
+      "Ocular surface squamous neoplasia (OSSN)",
+      "HIV-associated and infection-associated malignancies",
+      "Tumour biomarkers and immunohistochemistry",
+      "HIV and KSHV tissue reservoirs",
+      "Diagnostic pathology"
+    ],
+    "projectRoles": [
+      {
+        "role": "Co-Principal Investigator (Co-PI)",
+        "program": "KEAAP Project 3: KSHV Reservoirs",
+        "href": "project-keaap-kshv-reservoirs.html"
+      },
+      {
+        "role": "Principal Investigator (PI)",
+        "program": "POT / Pathology Research",
+        "href": "project-pot-pathology.html"
+      },
+      {
+        "role": "Principal Investigator (PI)",
+        "program": "OSSN Pathology and Diagnostic Research",
+        "href": "project-ossn-pathology.html"
+      },
+      {
+        "role": "Alumni Fellow",
+        "program": "AMTRIP",
+        "href": "training.html?program=AMTRIP#fellows-directory"
+      }
+    ],
+    "additionalGroups": [
+      "POT / Pathology Research",
+      "OSSN Pathology and Diagnostic Research",
+      "AMTRIP Alumni"
+    ],
+    "publicationSource": "Selected publications verified against PubMed. Author lists may be abbreviated.",
+    "publications": [
+      {
+        "title": "Yes-associated protein-1 overexpression in ocular surface squamous neoplasia; a potential diagnostic marker and therapeutic target",
+        "authors": "Julius P, Siyumbwa SN, Maate F, Moonga P, Kang G, Kaile T, West JT, Wood C, Angeletti PC",
+        "journal": "Frontiers in Oncology",
+        "year": "2023",
+        "volume": "13",
+        "issue": "",
+        "pages": "1213426",
+        "type": "Journal article",
+        "url": "https://doi.org/10.3389/fonc.2023.1213426"
+      },
+      {
+        "title": "Epstein-Barr Virus, But Not Human Papillomavirus, Is Associated With Preinvasive and Invasive Ocular Surface Squamous Neoplasias in Zambian Patients",
+        "authors": "Julius P, Siyumbwa SN, Moonga P, Maate F, Kaile T, et al.",
+        "journal": "Frontiers in Oncology",
+        "year": "2022",
+        "volume": "12",
+        "issue": "",
+        "pages": "864066",
+        "type": "Journal article",
+        "url": "https://doi.org/10.3389/fonc.2022.864066"
+      },
+      {
+        "title": "Clinical and Pathologic Presentation of Primary Ocular Surface Tumors among Zambians",
+        "authors": "Julius P, Siyumbwa SN, Moonga P, Maate F, Kaile T, Kang G, West JT, Wood C, Angeletti PC",
+        "journal": "Ocular Oncology and Pathology",
+        "year": "2021",
+        "volume": "7",
+        "issue": "2",
+        "pages": "108–120",
+        "type": "Journal article",
+        "url": "https://doi.org/10.1159/000511610"
+      }
+    ]
   },
   "for-yue-tso": {
     "name": "For Yue Tso",
@@ -1504,6 +1660,32 @@ const INVESTIGATOR_PROFILES = {
 
 // Confirmed public fellow profiles only. See README for schema.
 SITE_DATA.fellowDirectory = [
+  {
+    "name": "Dr. Owen Ngalamika",
+    "program": "AMTRIP",
+    "country": "Zambia",
+    "affiliation": "University of Zambia School of Medicine / University Teaching Hospitals",
+    "status": "Alumni",
+    "cohort": "",
+    "orcid": "0000-0002-0648-4128",
+    "image": "",
+    "approved": true,
+    "photoApproved": false,
+    "interests": "HIV-associated malignancies; Kaposi sarcoma; KSHV / HHV-8; Tumour immunology; HIV and cancer treatment outcomes; HPV-associated cancers; Dermatology"
+  },
+  {
+    "name": "Dr. Peter Julius",
+    "program": "AMTRIP",
+    "country": "Zambia",
+    "affiliation": "University of Zambia School of Medicine / University Teaching Hospitals",
+    "status": "Alumni",
+    "cohort": "",
+    "orcid": "0000-0002-7187-6101",
+    "image": "",
+    "approved": true,
+    "photoApproved": false,
+    "interests": "Anatomical and molecular pathology; Ocular surface squamous neoplasia (OSSN); HIV-associated and infection-associated malignancies; Tumour biomarkers and immunohistochemistry; HIV and KSHV tissue reservoirs; Diagnostic pathology"
+  },
   {
     "name": "Dr Cordelia Maria Himwaze",
     "program": "AMTRIP",
@@ -1877,3 +2059,20 @@ const SITE_POLICIES = {
     }
   }
 };
+
+// Confirmed project leadership, with no inferred reporting relationships.
+SITE_DATA.projectLeadership = {
+  "zamdapp-ks-art": [{name: "Owen Ngalamika", role: "Principal Investigator (PI)", affiliation: "UTH"}],
+  "pot-pathology": [{name: "Peter Julius", role: "Principal Investigator (PI)", affiliation: "UTH"}],
+  "ossn-pathology": [{name: "Peter Julius", role: "Principal Investigator (PI)", affiliation: "UTH"}]
+};
+
+// KEAAP pilot project directory: insert only public, verified and approved records.
+// Every record has a unique lower-case hyphenated id, title, countries (Zambia and/or
+// Tanzania), principalInvestigators, and approved: true. Optional fields: summary,
+// aims (strings), institutions (strings), status, period, team and outputs (arrays).
+// Each person: {name, role, affiliation, country, profileKey}; profileKey is optional
+// and points to an existing INVESTIGATOR_PROFILES entry, not another biography.
+// Each output: {title, type, year, authors, venue, status, doi, url}. Use public URLs
+// and verified publication details. Do not include unpublished private information in this file.
+SITE_DATA.pilotProjects = [];

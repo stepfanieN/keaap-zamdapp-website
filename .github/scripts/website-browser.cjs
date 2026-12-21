@@ -100,6 +100,30 @@ async function main() {
               if(!await layout.isVisible() || await page.locator('.project-directory-row:visible').count()!==10)
                 record(errors,phase,'cleared project search does not restore all records');
             }
+            if (file === 'pilot-projects.html') {
+              const scope = page.locator('#pilot-filter select[name="scope"]');
+              const values = await scope.locator('option').evaluateAll(nodes=>nodes.map(x=>x.value));
+              if (values.join(',') !== ',zambia,tanzania,joint') record(errors,phase,'pilot geography options missing');
+              const records = page.locator('.pilot-record');
+              const total = await records.count();
+              for (const value of ['zambia','tanzania','joint','']) {
+                await scope.selectOption(value);
+                const visible = await page.locator('.pilot-record:visible').count();
+                const expected = value ? await page.locator('.pilot-record[data-scope="'+value+'"]').count() : total;
+                if (visible!==expected) record(errors,phase,'pilot geography filter mismatch');
+                if ((await page.locator('#pilot-empty').isVisible()) !== (expected===0)) record(errors,phase,'pilot empty-state mismatch');
+              }
+              if (total) {
+                const recordCard=records.first(), id=await recordCard.getAttribute('id');
+                await recordCard.locator('.pilot-record-link').click();
+                if (!(await recordCard.locator('details').evaluate(d=>d.open)) || !page.url().endsWith('#'+id)) record(errors,phase,'pilot record permalink/detail state mismatch');
+              }
+              const search=page.locator('#pilot-filter input[name="query"]');
+              await search.fill('zzzxxyynotapilotproject');
+              if (await page.locator('.pilot-record:visible').count() || !(await page.locator('#pilot-empty').isVisible())) record(errors,phase,'pilot search empty state mismatch');
+              await search.fill('');
+              if (await page.locator('.pilot-record:visible').count()!==total) record(errors,phase,'pilot search clear mismatch');
+            }
             if (file === 'index.html') {
               const cta = page.locator('.cs-hero .cs-primary');
               const ctaInfo = await cta.evaluate(n => ({
