@@ -91,6 +91,15 @@ async function main() {
               });
               if(editorial.cards!==2 || editorial.metrics!==4 || !editorial.feature || editorial.overflow)
                 record(errors,phase,'homepage editorial publications or metric layout regression');
+              const themes = await page.evaluate(() => {
+                const groups=[...document.querySelectorAll('.cs-themes .home-theme-domain')];
+                return {groups:groups.length,topics:groups.map(g=>g.querySelectorAll('li').length),
+                  titleColors:groups.map(g=>getComputedStyle(g.querySelector('h3')).color),
+                  overflow:groups.some(g=>g.scrollWidth>g.clientWidth+2)};
+              });
+              if(themes.groups!==3 || JSON.stringify(themes.topics)!==JSON.stringify([3,3,3]) ||
+                  themes.overflow || themes.titleColors.some(c=>c!=='rgb(0, 39, 178)'))
+                record(errors,phase,'minimal research theme directory regression');
               const ribbon = await page.evaluate(async () => {
                 const art=document.querySelector('.cs-ribbon-art');
                 const links=[...document.querySelectorAll('.cs-community-ribbon .cs-ribbon-link')];
