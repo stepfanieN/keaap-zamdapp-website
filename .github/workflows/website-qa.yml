@@ -126,4 +126,15 @@ jobs:
             sleep 1
           done
           curl -fsS http://127.0.0.1:8765/ -o /dev/null
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            export QA_VISUAL_DIR="$RUNNER_TEMP/website-visual"
+          fi
           NODE_PATH="$RUNNER_TEMP/website-qa/node_modules" node .github/scripts/website-browser.cjs
+      - name: Save public browser-rendered visual review
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: website-visual-review
+          path: ${{ runner.temp }}/website-visual/*.png
+          retention-days: 3
+          if-no-files-found: error

@@ -300,3 +300,38 @@ body,#main,body[data-page] #main{background:#fff;--heading:var(--discovery-serif
   #main .cs-home .cs-themes .home-theme-domain h3 {margin-bottom:10px}
   #main .cs-home .cs-themes .home-theme-domain ul {gap:6px}
 }
+
+/* v0.15.2 — project directory: compact editorial rows beside a single
+   decorative illustration inspired by the tumour microenvironment. */
+body[data-page="projects"] #main .project-portfolio-section {background:#fff}
+#main .project-directory-layout {display:grid;grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);gap:clamp(24px,3vw,42px);align-items:start}
+#main .project-directory-layout[hidden],#main .project-directory-layout .project-group[hidden],#main .project-directory-row[hidden] {display:none!important}
+#main .project-directory-layout .project-groups {display:grid;min-width:0;gap:clamp(26px,3.2vw,46px)}
+#main .project-directory-layout .project-group {min-width:0;display:grid;gap:12px;border-top:0;padding:0}
+#main .project-directory-layout .project-group-header {display:block;max-width:none;border-bottom:1px solid var(--black);padding:0 0 14px}
+#main .project-directory-layout .project-group-header h2 {padding-left:13px;border-left:3px solid var(--blue);margin:0;font-size:var(--type-h2)!important;line-height:1.18!important}
+#main .project-directory-rows {display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+#main .project-directory-row {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 16px;min-height:0;min-width:0;padding:17px 14px;border:0;border-left:3px solid transparent;border-bottom:1px solid var(--line);background:#fff;box-shadow:none}
+#main .project-directory-row:hover,#main .project-directory-row:focus-within {background:#f1f4ff;border-left-color:var(--blue)}
+#main .project-directory-copy {min-width:0}
+#main .project-directory-row h3 {font-family:var(--discovery-serif);font-size:clamp(1.15rem,1.65vw,1.5rem)!important;line-height:1.25!important;color:var(--black);margin:0 0 8px;overflow-wrap:anywhere}
+#main .project-directory-meta {display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 12px;font-family:var(--font-swiss);font-size:var(--type-control);line-height:1.5;color:var(--ink)}
+#main .project-directory-meta > * {min-width:0;overflow-wrap:anywhere}
+#main .project-directory-meta > span {border-left:1px solid var(--line);padding-left:12px}
+#main .project-directory-link {min-height:44px;display:inline-flex;gap:8px;align-items:center;justify-content:flex-end;color:var(--blue-dark);font-family:var(--font-swiss);font-weight:700;white-space:normal;text-decoration:none;font-size:var(--type-control)}
+#main .project-directory-link:hover,#main .project-directory-link:focus-visible {text-decoration:underline;text-underline-offset:3px}
+#main .project-directory-link:focus-visible {outline:3px solid var(--blue-dark);outline-offset:3px}
+#main .project-directory-link span {flex-shrink:0}
+#main .project-directory-art {position:sticky;top:96px;min-width:0;margin:0;background:var(--black)}
+#main .project-directory-art img {display:block;width:100%;height:auto;aspect-ratio:3/4;max-height:76vh;object-fit:cover;object-position:center}
+@media(max-width:1050px) {
+  #main .project-directory-layout {grid-template-columns:minmax(0,1fr)}
+  #main .project-directory-art {position:static;grid-row:1}
+  #main .project-directory-art img {aspect-ratio:16/5;max-height:235px;object-position:50% 55%}
+}
+@media(max-width:650px) {
+  #main .project-directory-row {grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 9px}
+  #main .project-directory-link {justify-self:start;justify-content:flex-start}
+  #main .project-directory-meta {gap:4px 8px}
+  #main .project-directory-meta > span {padding-left:8px}
+}

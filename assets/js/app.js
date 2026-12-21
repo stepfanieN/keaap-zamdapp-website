@@ -877,7 +877,9 @@
       <section class="section project-portfolio-section">
         <div class="section-inner">
           ${renderFilterBar("projects")}
-          <div class="project-groups result-grid" id="project-results">${renderProjectGroups()}</div>
+          <div class="project-directory-layout"><div class="project-groups result-grid" id="project-results">${renderProjectGroups()}</div>
+            <figure class="project-directory-art" aria-hidden="true"><img src="assets/img/project-directory-cells.webp" width="900" height="1200" alt="" loading="lazy" decoding="async"></figure>
+          </div>
           <p class="empty-state" id="project-empty" hidden>${esc(label("noResults"))}</p>
         </div>
       </section>
@@ -1610,6 +1612,21 @@
     `;
   }
 
+  function renderProjectDirectoryRow(project) {
+    const detailHref = projectPageHref(project);
+    return `
+      <article class="card project-card project-directory-row" id="${esc(project.id)}" data-program="${esc(project.program)}" data-country="${esc(project.countries.join("|"))}" data-theme="${esc(project.theme)}" data-status="${esc(project.status)}">
+        <div class="project-directory-copy">
+          <h3>${esc(project.title)}</h3>
+          <div class="project-directory-meta">
+            <strong>${esc(project.theme)}</strong><span>${esc(project.countries.join(" · "))}</span><span><span class="sr-only">${esc(label("projectStatus"))}: </span>${esc(project.status)}</span>
+          </div>
+        </div>
+        <a class="project-directory-link" href="${safeHref(detailHref)}" aria-label="${esc(label("viewDetails")+": "+project.title)}">${esc(label("viewDetails"))} <span aria-hidden="true">→</span></a>
+      </article>
+    `;
+  }
+
   function projectPageHref(project) {
     return `project-${project.id}.html`;
   }
@@ -1626,7 +1643,7 @@
             <h2 id="${esc(group.id)}-heading">${esc(groupCopy.title)}</h2>
             
           </div>
-          <div class="grid three">${projects.map(renderProjectCard).join("")}</div>
+          <div class="grid project-directory-rows">${projects.map(renderProjectDirectoryRow).join("")}</div>
         </section>
       `;
     }).join("");
@@ -1809,7 +1826,7 @@
     const groups = $$("#project-results .project-group");
     bindGenericFilter(form, search, cards, empty, (card, filters, query) => {
       const project = SITE_DATA.projects.find(item => item.id === card.id);
-      const text = [card.textContent, project?.description || "", project?.detail || ""].join(" ").toLowerCase();
+      const text = [card.textContent, card.dataset.program, card.dataset.country, card.dataset.theme, card.dataset.status, project?.description || "", project?.detail || ""].join(" ").toLowerCase();
       const matchQuery = !query || text.includes(query);
       const matchProgram = !filters.program || card.dataset.program === filters.program;
       const matchCountry = !filters.country || card.dataset.country.includes(filters.country);
@@ -1820,6 +1837,8 @@
       groups.forEach((group) => {
         group.hidden = $$(".project-card", group).every((card) => card.hidden);
       });
+      const layout = $(".project-directory-layout");
+      if (layout) layout.hidden = cards.every(card => card.hidden);
     });
   }
 
