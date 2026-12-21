@@ -169,11 +169,11 @@ body,#main,body[data-page] #main{background:#fff;--heading:var(--discovery-serif
 }
 #main .cs-home .cs-node {
   flex:0 0 auto;min-width:0;min-height:44px;padding:8px 10px;
-  gap:.4em;font-size:clamp(1rem,1.15vw,1.125rem);font-weight:600;
+  gap:.4em;font-family:var(--discovery-serif);font-size:clamp(1.0625rem,1.25vw,1.25rem);font-weight:400;letter-spacing:-.015em;
   color:#14161b;background:transparent;border:0;border-bottom:2px solid transparent;
   text-decoration:none;flex-wrap:nowrap;
 }
-#main .cs-home .cs-node > span[aria-hidden="true"] {color:var(--blue-dark);font-size:.9em;flex:none}
+#main .cs-home .cs-node > span[aria-hidden="true"] {color:var(--blue-dark);font-family:var(--font-swiss);font-size:.85em;flex:none}
 #main .cs-home .cs-node:hover,#main .cs-home .cs-node[aria-current=true] {
   color:var(--blue-dark);background:transparent;border-bottom-color:var(--blue);
   text-decoration:none;
@@ -182,7 +182,7 @@ body,#main,body[data-page] #main{background:#fff;--heading:var(--discovery-serif
 #main .cs-home .cs-network-panel {border-top:1px solid #dfe3eb}
 @media(max-width:650px){
   #main .cs-home .cs-triangle {gap:4px;padding:6px 10px}
-  #main .cs-home .cs-node {flex:1 1 0;gap:.25em;padding:8px 2px;font-size:clamp(.875rem,3.5vw,1rem)}
+  #main .cs-home .cs-node {flex:1 1 0;gap:.25em;padding:8px 2px;font-size:clamp(1rem,3.8vw,1.125rem)}
 }
 
 /* v0.15.2: original selected editorial feature and compact impact row. */

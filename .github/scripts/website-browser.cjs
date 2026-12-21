@@ -136,8 +136,12 @@ async function main() {
                 record(errors,phase,'community ribbon ignores reduced-motion preference');
               await page.emulateMedia({reducedMotion:'no-preference'});
               // All three countries stay compact and keyboard/touch accessible.
+              await page.evaluate(() => document.fonts.ready);
               const countryNav = await page.locator('#research-network .cs-node').evaluateAll(nodes => ({
                 targets: nodes.length,
+                headingFont: getComputedStyle(document.querySelector('#main h1')).fontFamily,
+                fonts: nodes.map(n=>getComputedStyle(n.querySelector('.cs-node-name')).fontFamily),
+                weights: nodes.map(n=>getComputedStyle(n.querySelector('.cs-node-name')).fontWeight),
                 minHeight: Math.min(...nodes.map(n => n.getBoundingClientRect().height)),
                 minWidth: Math.min(...nodes.map(n => n.getBoundingClientRect().width)),
                 overflow: nodes.some(n => n.scrollWidth > n.clientWidth + 2),
@@ -146,6 +150,8 @@ async function main() {
               if (countryNav.targets !== 3 || countryNav.minHeight < 44 ||
                   countryNav.minWidth < 44 || countryNav.overflow || countryNav.navHeight > 76)
                 record(errors,phase,'country navigation is not compact or accessible');
+              if (!countryNav.headingFont.includes('Bodoni Moda') || countryNav.fonts.some(f=>f!==countryNav.headingFont) || countryNav.weights.some(w=>w!=='400'))
+                record(errors,phase,'country navigation typography differs from editorial headings');
               // Exercise the interactive network and main navigation by keyboard only.
               const site = page.locator('[data-country-node="Tanzania"]');
               await site.focus();
@@ -218,10 +224,11 @@ async function main() {
         await p.locator('.project-directory-layout').screenshot({path:path.join(output,'projects-desktop.png'),animations:'disabled'});
         await p.goto(origin+'/index.html',{waitUntil:'load'});
         await p.evaluate(async()=>{await document.fonts.ready; const im=document.querySelector('.cs-ribbon-art');im.loading='eager';await im.decode();});
-        for (const [sel,name] of [['.cs-publications','publications'],['.cs-metrics','metrics'],['.cs-themes','themes'],['.cs-community','community']]) {
+        for (const [sel,name] of [['.cs-network','countries'],['.cs-publications','publications'],['.cs-metrics','metrics'],['.cs-themes','themes'],['.cs-community','community']]) {
           await p.locator(sel).screenshot({path:path.join(output,name+'-desktop.png'),animations:'disabled'});
         }
         await p.setViewportSize({width:390,height:844});
+        await p.locator('.cs-network').screenshot({path:path.join(output,'countries-mobile.png'),animations:'disabled'});
         await p.goto(origin+'/projects.html',{waitUntil:'load'});
         await p.evaluate(async()=>{await document.fonts.ready;const im=document.querySelector('.project-directory-art img');im.loading='eager';await im.decode();});
         await p.locator('.project-directory-layout').screenshot({path:path.join(output,'projects-mobile.png'),animations:'disabled'});
