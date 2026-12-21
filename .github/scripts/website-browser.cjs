@@ -91,6 +91,22 @@ async function main() {
               });
               if(editorial.cards!==2 || editorial.metrics!==4 || !editorial.feature || editorial.overflow)
                 record(errors,phase,'homepage editorial publications or metric layout regression');
+              const ribbon = await page.evaluate(async () => {
+                const art=document.querySelector('.cs-ribbon-art');
+                const links=[...document.querySelectorAll('.cs-community-ribbon .cs-ribbon-link')];
+                if(art) { art.loading='eager'; try {await art.decode();} catch {} }
+                return {targets:links.map(a=>a.getAttribute('href')),
+                  minHeight:Math.min(...links.map(a=>a.getBoundingClientRect().height)),
+                  overflow:links.some(a=>a.scrollWidth>a.clientWidth+2),
+                  image:!!art?.naturalWidth && art.getAttribute('alt')==='' && art.getAttribute('aria-hidden')==='true'};
+              });
+              if(JSON.stringify(ribbon.targets)!==JSON.stringify(['team.html','training.html','contact.html']) ||
+                  ribbon.minHeight<44 || ribbon.overflow || !ribbon.image)
+                record(errors,phase,'community ribbon links or image regression');
+              await page.emulateMedia({reducedMotion:'reduce'});
+              if(await page.locator('.cs-ribbon-art').evaluate(n=>getComputedStyle(n).animationName)!=='none')
+                record(errors,phase,'community ribbon ignores reduced-motion preference');
+              await page.emulateMedia({reducedMotion:'no-preference'});
               // All three countries stay compact and keyboard/touch accessible.
               const countryNav = await page.locator('#research-network .cs-node').evaluateAll(nodes => ({
                 targets: nodes.length,

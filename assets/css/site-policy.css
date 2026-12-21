@@ -246,3 +246,41 @@ body,#main,body[data-page] #main{background:#fff;--heading:var(--discovery-serif
   #main .cs-home .cs-publication h3 {font-size:1.35rem!important;line-height:1.3!important}
   #main .cs-home .cs-metric strong {font-size:2.1rem}
 }
+
+/* v0.15.2: a continuous optical ribbon connects the three community pathways.
+   The image is decorative; headings and links remain real, selectable text. */
+#main .cs-home .cs-community {padding-block:clamp(24px,3.2vw,48px);background:#fff}
+#main .cs-community-ribbon {position:relative;isolation:isolate;max-width:var(--cs-max);margin-inline:auto;display:grid;gap:0;background:#fff;min-width:0}
+#main .cs-ribbon-art {display:block;width:100%;height:auto;aspect-ratio:2170/725;object-fit:contain;pointer-events:none}
+#main .cs-ribbon-link {display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-width:0;padding:14px clamp(20px,4vw,48px);color:var(--black);text-decoration:none;overflow-wrap:anywhere;background:#fff}
+#main .cs-community .cs-ribbon-link h2 {font-family:var(--discovery-serif);font-size:clamp(1.35rem,2.1vw,2.1rem)!important;line-height:1.2!important;color:var(--black);margin:0;font-weight:400;letter-spacing:-.025em!important}
+#main .cs-ribbon-action {min-height:44px;display:inline-flex;gap:12px;align-items:center;border-bottom:1px solid var(--blue);font-family:var(--font-swiss);font-size:var(--type-control);font-weight:700;color:var(--blue-dark);line-height:1.35}
+#main .cs-ribbon-action span {display:inline-block;transition:transform .2s ease;flex:none}
+#main .cs-ribbon-link:hover .cs-ribbon-action,#main .cs-ribbon-link:focus-visible .cs-ribbon-action {text-decoration:underline;text-underline-offset:4px}
+#main .cs-ribbon-link:hover .cs-ribbon-action span,#main .cs-ribbon-link:focus-visible .cs-ribbon-action span {transform:translateX(4px)}
+#main .cs-ribbon-link:focus-visible {outline:3px solid var(--blue-dark);outline-offset:3px;z-index:2}
+@media(min-width:1100px) {
+  #main .cs-community-ribbon {grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:1fr 1fr;aspect-ratio:2170/725;min-height:365px;padding:clamp(28px,4.5vw,65px) 4.5% clamp(18px,2.5vw,36px)}
+  #main .cs-ribbon-art {position:absolute;inset:0;z-index:-1;height:100%;object-fit:contain}
+  #main .cs-ribbon-link {width:fit-content;max-width:100%;padding:5px 8px;justify-content:flex-start;align-self:start}
+  #main .cs-ribbon-people {grid-column:1/6;grid-row:1}
+  #main .cs-ribbon-training {grid-column:5/10;grid-row:2;align-self:end}
+  #main .cs-ribbon-contact {grid-column:10/13;grid-row:1}
+}
+@media(max-width:1099px) {
+  #main .cs-community-ribbon {max-width:760px;padding:0 clamp(16px,4vw,40px)}
+  #main .cs-ribbon-art {max-height:230px;margin:0 auto 8px}
+  #main .cs-ribbon-link {padding:14px 4px 16px;border-bottom:1px solid var(--line)}
+  #main .cs-ribbon-link:last-child {border-bottom:0}
+}
+/* Motion is progressive enhancement and never hides or moves actionable text. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion:no-preference) {
+    #main .cs-ribbon-art {animation:cs-ribbon-reveal linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+  }
+}
+@keyframes cs-ribbon-reveal {from {clip-path:inset(0 32% 0 0);opacity:.7} to {clip-path:inset(0 0 0 0);opacity:1}}
+@media(prefers-reduced-motion:reduce) {
+  #main .cs-ribbon-art {animation:none;clip-path:none;opacity:1}
+  #main .cs-ribbon-action span {transition:none;transform:none!important}
+}

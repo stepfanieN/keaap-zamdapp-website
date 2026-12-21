@@ -326,12 +326,11 @@
       <section class="cs-section cs-publications"><div class="cs-wrap"><div class="cs-heading"><h2>${esc(copy.publicationsTitle)}</h2><a class="cs-text-link cs-all-publications" href="publications.html">${sw?"Machapisho yote":"View all"} <span aria-hidden="true">↗</span></a></div><div class="cs-publication-grid">${latestPublications(2).map(pub=>{const url=publicationArticleUrl(pub,publicationIds(pub));return `<article class="cs-publication" lang="en"><p class="cs-journal">${esc(pub.journal)}</p><h3>${esc(pub.title)}</h3>${url?`<a class="cs-text-link" href="${safeHref(url)}" target="_blank" rel="noopener noreferrer" lang="${lang}">${sw?"Soma makala":"View article"} <span aria-hidden="true">↗</span></a>`:""}</article>`;}).join("")}</div></div></section>
       <section class="cs-section cs-metrics"><div class="cs-wrap"><div class="cs-heading"><h2>${esc(copy.impactTitle)}</h2></div><div class="cs-metric-grid">${values.map((value,i)=>`<div class="cs-metric"><strong>${value}</strong><h3>${esc(metricLabels[i])}</h3></div>`).join("")}</div></div></section>
       <section class="cs-section cs-themes"><div class="cs-wrap"><div class="cs-heading"><h2>${esc(copy.themeTitle)}</h2></div>${renderHomeThemeDomains()}</div></section>
-      <section class="cs-section cs-community" aria-label="${sw?"Ushirikiano na maendeleo ya watafiti":"People, training and collaboration"}"><div class="cs-wrap cs-community-grid">
-        <article class="cs-community-feature"><a class="cs-community-link" href="team.html"><div><h2>${sw?"Watu wanaoendeleza sayansi":"The people behind the science"}</h2></div><span class="cs-community-action">${sw?"Fahamu timu":"Meet the team"} <span aria-hidden="true">→</span></span></a></article>
-        <div class="cs-community-pathways">
-          <article><a class="cs-community-link" href="training.html"><div><h2>${sw?"Kujenga kizazi kijacho":"Building the next generation"}</h2></div><span class="cs-community-action">${sw?"Chunguza mafunzo":"Explore training"} <span aria-hidden="true">→</span></span></a></article>
-          <article><a class="cs-community-link" href="contact.html"><div><h2>${sw?"Shirikiana nasi":"Collaborate with us"}</h2></div><span class="cs-community-action">${sw?"Wasiliana nasi":"Get in touch"} <span aria-hidden="true">→</span></span></a></article>
-        </div>
+      <section class="cs-section cs-community" aria-label="${sw?"Ushirikiano na maendeleo ya watafiti":"People, training and collaboration"}"><div class="cs-community-ribbon">
+        <img class="cs-ribbon-art" src="assets/img/community-ribbon.webp" width="2170" height="725" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <a class="cs-ribbon-link cs-ribbon-people" href="team.html"><h2>${sw?"Watu wanaoendeleza sayansi":"The people behind the science"}</h2><span class="cs-ribbon-action">${sw?"Fahamu timu":"Meet the team"} <span aria-hidden="true">→</span></span></a>
+        <a class="cs-ribbon-link cs-ribbon-training" href="training.html"><h2>${sw?"Kujenga kizazi kijacho":"Building the next generation"}</h2><span class="cs-ribbon-action">${sw?"Chunguza mafunzo":"Explore training"} <span aria-hidden="true">→</span></span></a>
+        <a class="cs-ribbon-link cs-ribbon-contact" href="contact.html"><h2>${sw?"Shirikiana nasi":"Collaborate with us"}</h2><span class="cs-ribbon-action">${sw?"Wasiliana nasi":"Get in touch"} <span aria-hidden="true">→</span></span></a>
       </div></section>
     </div>`;
   }
