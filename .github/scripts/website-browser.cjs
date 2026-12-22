@@ -136,6 +136,16 @@ async function main() {
                   await page.locator('main .pilot-output').count()!==0)
                 record(errors,phase,'CHE programme, investigators, portrait, or outputs incorrect');
             }
+            if (file === 'training.html') {
+              await page.locator('#fellows-filter select[data-filter="program"]').selectOption('AMTRIP');
+              await page.locator('#fellows-filter select[data-filter="status"]').selectOption('Alumni');
+              for (const profile of ['profile-jane-musumali-musonda.html','profile-watson-zulu.html']) {
+                const matched=page.locator('.fellow-record:visible').filter({has:page.locator('a[href="'+profile+'"]')});
+                if (await matched.count()!==1) record(errors,phase,'confirmed AMTRIP alumni missing from status filter');
+              }
+              await page.locator('#fellows-filter select[data-filter="status"]').selectOption('');
+              await page.locator('#fellows-filter select[data-filter="program"]').selectOption('');
+            }
             if (file === 'profile-jane-musumali-musonda.html') {
               if (await page.locator('main a[href="https://orcid.org/0000-0002-2248-0776"]').count()!==1 ||
                   await page.locator('main img[src="assets/img/jane-musumali.webp"]').count()!==1 ||
