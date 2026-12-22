@@ -1135,11 +1135,17 @@ const INVESTIGATOR_PROFILES = {
         "role": "Laboratory base",
         "program": "Kaposi Sarcoma Clinic, Zambia",
         "href": "project-keaap-kshv-reservoirs.html#zambia-ks-clinic"
+      },
+      {
+        "role": "Alumni Fellow",
+        "program": "AMTRIP",
+        "href": "training.html?program=AMTRIP#fellows-directory"
       }
     ],
     "additionalGroups": [
       "Pathology and laboratory research",
-      "AMTRIP"
+      "AMTRIP",
+      "AMTRIP Alumni"
     ],
     "publicationSource": "Selected publications listed in the investigator-supplied CV.",
     "publications": [
@@ -1178,7 +1184,15 @@ const INVESTIGATOR_PROFILES = {
     "name": "Watson Zulu",
     "professionalTitle": "CHE Co-Principal Investigator",
     "additionalGroups": [
-      "AMTRIP"
+      "AMTRIP",
+      "AMTRIP Alumni"
+    ],
+    "projectRoles": [
+      {
+        "role": "Alumni Fellow",
+        "program": "AMTRIP",
+        "href": "training.html?program=AMTRIP#fellows-directory"
+      }
     ]
   },
   "michael-paraskevas": {
@@ -1882,6 +1896,30 @@ SITE_DATA.fellowDirectory = [
     "photoApproved": true,
     "bio": "",
     "publicationRecords": []
+  },
+  {
+    "name": "Jane Musumali-Musonda",
+    "program": "AMTRIP",
+    "country": "Zambia",
+    "affiliation": "University Teaching Hospitals, Department of Pathology and Microbiology",
+    "status": "Alumni",
+    "cohort": "",
+    "orcid": "0000-0002-2248-0776",
+    "image": "assets/img/jane-musumali.webp",
+    "approved": true,
+    "photoApproved": true
+  },
+  {
+    "name": "Watson Zulu",
+    "program": "AMTRIP",
+    "country": "",
+    "affiliation": "",
+    "status": "Alumni",
+    "cohort": "",
+    "orcid": "",
+    "image": "",
+    "approved": true,
+    "photoApproved": false
   }
 ];
 
