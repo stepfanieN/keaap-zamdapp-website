@@ -100,7 +100,7 @@ async function main() {
               if(!await layout.isVisible() || await page.locator('.project-directory-row:visible').count()!==10)
                 record(errors,phase,'cleared project search does not restore all records');
             }
-            if (file === 'pilot-projects.html') {
+            if (file === 'pilot-projects.html' || file === 'amtrip-pilot-projects.html') {
               const scope = page.locator('#pilot-filter select[name="scope"]');
               const values = await scope.locator('option').evaluateAll(nodes=>nodes.map(x=>x.value));
               if (values.join(',') !== ',zambia,tanzania,joint') record(errors,phase,'pilot geography options missing');
@@ -114,15 +114,53 @@ async function main() {
                 if ((await page.locator('#pilot-empty').isVisible()) !== (expected===0)) record(errors,phase,'pilot empty-state mismatch');
               }
               if (total) {
-                const recordCard=records.first(), id=await recordCard.getAttribute('id');
-                await recordCard.locator('.pilot-record-link').click();
-                if (!(await recordCard.locator('details').evaluate(d=>d.open)) || !page.url().endsWith('#'+id)) record(errors,phase,'pilot record permalink/detail state mismatch');
+                const recordCard=records.first(), href=await recordCard.locator('.pilot-record-link').getAttribute('href');
+                if (!/^pilot-study-[a-z0-9-]+\.html$/.test(href)) record(errors,phase,'pilot study detail link missing');
+                const parent = page.locator('#pilot-filter select[name="parent"]');
+                const parentId=await recordCard.getAttribute('data-parent');
+                await parent.selectOption(parentId);
+                if (!(await recordCard.isVisible())) record(errors,phase,'pilot parent filter mismatch');
+                await parent.selectOption('');
               }
               const search=page.locator('#pilot-filter input[name="query"]');
               await search.fill('zzzxxyynotapilotproject');
               if (await page.locator('.pilot-record:visible').count() || !(await page.locator('#pilot-empty').isVisible())) record(errors,phase,'pilot search empty state mismatch');
               await search.fill('');
               if (await page.locator('.pilot-record:visible').count()!==total) record(errors,phase,'pilot search clear mismatch');
+            }
+            if (file === 'pilot-study-che.html') {
+              if (await page.locator('main .pilot-person-card').count()!==3 ||
+                  await page.locator('main .pilot-person-role').allTextContents().then(roles=>roles.some(r=>r!=='Co-Principal Investigator')) ||
+                  await page.locator('main a[href="zamdapp/amtrip/index.html"]').count()<1 ||
+                  await page.locator('main img[src="assets/img/jane-musumali.webp"]').count()!==1 ||
+                  await page.locator('main .pilot-output').count()!==0)
+                record(errors,phase,'CHE programme, investigators, portrait, or outputs incorrect');
+            }
+            if (file === 'profile-jane-musumali-musonda.html') {
+              if (await page.locator('main a[href="https://orcid.org/0000-0002-2248-0776"]').count()!==1 ||
+                  await page.locator('main img[src="assets/img/jane-musumali.webp"]').count()!==1 ||
+                  await page.locator('main a[href="pilot-study-che.html"]').count()!==1)
+                record(errors,phase,'Jane profile or CHE linkage missing');
+            }
+            if (file === 'pilot-study-seroreversion.html') {
+              const arms=page.locator('main .pilot-arm');
+              if (await arms.count()!==2 || await page.locator('#pilot-arm-zambia .pilot-person-card').count()!==3)
+                record(errors,phase,'Seroreversion country teams missing');
+              if (await page.locator('main a[href="project-keaap-kshv-reservoirs.html"]').count()<1 ||
+                  await page.locator('main a[href="profile-michael-paraskevas.html"]').count()<1 ||
+                  await page.locator('main img[src="assets/img/michael-paraskevas.webp"]').count()!==1)
+                record(errors,phase,'Seroreversion hierarchy or portrait missing');
+              if (await page.locator('.pilot-study-outputs .pilot-output').count()!==0 ||
+                  await page.locator('.pilot-planned').count()!==0)
+                record(errors,phase,'unapproved research outputs visible');
+            }
+            if (file === 'profile-michael-paraskevas.html' || file === 'profile-dr-cordelia-maria-himwaze.html') {
+              const michael=file === 'profile-michael-paraskevas.html';
+              const id=michael?'0009-0009-4548-8074':'0000-0003-3989-0314';
+              if (await page.locator('main a[href="https://orcid.org/'+id+'"]').count()!==1)
+                record(errors,phase,'ORCID profile link missing');
+              if (michael && await page.locator('main img[src="assets/img/michael-paraskevas.webp"]').count()!==1)
+                record(errors,phase,'Michael portrait missing');
             }
             if (file === 'index.html') {
               const cta = page.locator('.cs-hero .cs-primary');

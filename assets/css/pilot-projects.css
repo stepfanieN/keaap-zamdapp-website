@@ -49,3 +49,41 @@
  #main .pilot-record-heading{display:block}
  #main .pilot-detail-body{grid-template-columns:1fr}
 }
+/* Nested pilot study directory and detail pages */
+#main .pilot-parent-group[hidden]{display:none!important}
+#main .pilot-parent-group>h2{font-family:var(--heading);font-size:var(--type-h2);margin:0 0 18px}
+#main .pilot-parent-group>h2 a,#main .pilot-detail-page a:not(.button),#main .pilot-children-top a{color:var(--blue,#0030d5);text-decoration:underline;text-underline-offset:3px}
+#main .pilot-record-heading h3{font-family:var(--heading);font-size:var(--type-h2);line-height:1.2;margin:12px 0}
+#main .pilot-subtitle{font-weight:600;margin:0 0 14px}
+#main .pilot-summary-team{margin:0 0 10px}
+#main .pilot-review-notice{font-size:var(--type-meta);color:#535353;background:#f5f7fc;border-left:2px solid #687da5;padding:10px 14px;margin:16px 0 0}
+#main .pilot-children{background:#f5f7fc}
+#main .pilot-children-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:24px}
+#main .pilot-children-top h2{margin:0}
+#main .pilot-detail-page{padding-block:clamp(26px,5vw,64px)}
+#main .pilot-detail-page .pilot-review-notice{margin:0 0 28px}
+#main .pilot-detail-overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,52px);align-items:start;margin-bottom:clamp(30px,5vw,60px)}
+#main .pilot-detail-overview h2,#main .pilot-detail-page h2{font:600 var(--type-h2)/1.18 var(--heading);margin:0 0 18px}
+#main .pilot-detail-facts{padding:24px;background:#f5f7fc;border-top:2px solid #202020}
+#main .pilot-detail-facts h2{font-size:var(--type-subheading)}
+#main .pilot-detail-facts dl{margin:0}
+#main .pilot-detail-facts dt{font-weight:600;color:#505050;font-size:var(--type-meta);margin:14px 0 4px}
+#main .pilot-detail-facts dd{margin:0;line-height:1.5}
+#main .pilot-study-jump{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:24px}
+#main .pilot-arms{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:24px;align-items:start;margin:0 0 44px}
+#main .pilot-arm{min-width:0;border-top:3px solid #0030d5;background:#f5f7fc;padding:clamp(20px,3vw,32px);scroll-margin-top:120px}
+#main .pilot-arm-title{font-weight:600;line-height:1.45}
+#main .pilot-arm h3,#main .pilot-planned h3{font-size:var(--type-subheading);line-height:1.3;margin:26px 0 12px}
+#main .pilot-aims li{margin-bottom:8px}
+#main .pilot-site-people{grid-template-columns:1fr}
+#main .pilot-person-card{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;align-items:start;background:#fff;padding:16px;overflow-wrap:anywhere}
+#main .pilot-person-portrait{width:54px;height:54px;display:grid;place-items:center;background:#e1e8fb;color:#0030d5;font-weight:700;font-size:18px;overflow:hidden}
+#main .pilot-person-portrait img{width:100%;height:100%;object-fit:cover;object-position:center top}
+#main .pilot-person-card>div:last-child{display:grid;gap:4px}
+#main .pilot-person-card .pilot-person-role{font-weight:600;color:#202020}
+#main .pilot-person-card .pilot-profile-link{font-size:var(--type-meta);margin-top:5px}
+#main .pilot-study-outputs{border-top:2px solid #202020;padding:28px 0 36px;scroll-margin-top:120px}
+#main .pilot-planned{padding:22px;background:#f5f7fc;margin-top:22px}
+#main .pilot-planned h3{margin-top:0}
+#main .pilot-shared-team{margin-bottom:28px}
+@media(max-width:800px){#main .pilot-detail-overview,#main .pilot-arms{grid-template-columns:1fr}}
