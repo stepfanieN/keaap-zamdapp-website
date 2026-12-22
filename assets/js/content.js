@@ -1099,6 +1099,13 @@ const SITE_I18N = {
 
 // Shared investigator metadata. Add verified ORCID IDs or https://orcid.org/ URLs here.
 const INVESTIGATOR_PROFILES = {
+  "michael-paraskevas": {
+    "name": "Michael Paraskevas",
+    "country": "Zambia",
+    "orcid": "0009-0009-4548-8074",
+    "image": "assets/img/michael-paraskevas.webp",
+    "professionalTitle": "MSc Researcher, Clinical Pathology"
+  },
   "charles-wood": {
     "name": "Charles Wood",
     "affiliation": "LSU Health New Orleans",
@@ -1693,7 +1700,7 @@ SITE_DATA.fellowDirectory = [
     "affiliation": "Office of the State Forensic Pathologist, Lusaka",
     "status": "",
     "cohort": "",
-    "orcid": "",
+    "orcid": "0000-0003-3989-0314",
     "image": "assets/img/cordelia-himwaze.jpg",
     "approved": true,
     "photoApproved": true,
@@ -2069,10 +2076,57 @@ SITE_DATA.projectLeadership = {
 
 // KEAAP pilot project directory: insert only public, verified and approved records.
 // Every record has a unique lower-case hyphenated id, title, countries (Zambia and/or
-// Tanzania), principalInvestigators, and approved: true. Optional fields: summary,
+// Tanzania), a confirmed research team and/or principal investigators, and approved: true. Optional fields: summary,
 // aims (strings), institutions (strings), status, period, team and outputs (arrays).
 // Each person: {name, role, affiliation, country, profileKey}; profileKey is optional
 // and points to an existing INVESTIGATOR_PROFILES entry, not another biography.
 // Each output: {title, type, year, authors, venue, status, doi, url}. Use public URLs
 // and verified publication details. Do not include unpublished private information in this file.
-SITE_DATA.pilotProjects = [];
+// Published pilot studies; explicit approval is required for inclusion.
+SITE_DATA.pilotPreview = false;
+SITE_DATA.pilotProjects = [
+  {
+    "id": "seroreversion",
+    "parentProjectId": "keaap-kshv-reservoirs",
+    "page": "pilot-study-seroreversion.html",
+    "title": "Seroreversion",
+    "countries": [
+      "Zambia",
+      "Tanzania"
+    ],
+    "status": "Ongoing",
+    "approved": true,
+    "principalInvestigators": [],
+    "team": [],
+    "arms": [
+      {
+        "country": "Zambia",
+        "principalInvestigators": [],
+        "team": [
+          {
+            "name": "Michael Paraskevas",
+            "profileKey": "michael-paraskevas",
+            "role": "MSc researcher, Clinical Pathology"
+          },
+          {
+            "name": "Dr Peter Julius",
+            "profileKey": "peter-julius",
+            "role": "Supervisor"
+          },
+          {
+            "name": "Professor Charles Wood",
+            "profileKey": "charles-wood",
+            "role": "Co-supervisor"
+          }
+        ]
+      },
+      {
+        "country": "Tanzania",
+        "principalInvestigators": [],
+        "team": [],
+        "summary": "Research team information is not yet listed."
+      }
+    ],
+    "outputs": []
+  }
+];
