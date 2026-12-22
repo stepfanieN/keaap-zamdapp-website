@@ -100,7 +100,7 @@ async function main() {
               if(!await layout.isVisible() || await page.locator('.project-directory-row:visible').count()!==10)
                 record(errors,phase,'cleared project search does not restore all records');
             }
-            if (file === 'pilot-projects.html') {
+            if (file === 'pilot-projects.html' || file === 'amtrip-pilot-projects.html') {
               const scope = page.locator('#pilot-filter select[name="scope"]');
               const values = await scope.locator('option').evaluateAll(nodes=>nodes.map(x=>x.value));
               if (values.join(',') !== ',zambia,tanzania,joint') record(errors,phase,'pilot geography options missing');
@@ -127,6 +127,20 @@ async function main() {
               if (await page.locator('.pilot-record:visible').count() || !(await page.locator('#pilot-empty').isVisible())) record(errors,phase,'pilot search empty state mismatch');
               await search.fill('');
               if (await page.locator('.pilot-record:visible').count()!==total) record(errors,phase,'pilot search clear mismatch');
+            }
+            if (file === 'pilot-study-che.html') {
+              if (await page.locator('main .pilot-person-card').count()!==3 ||
+                  await page.locator('main .pilot-person-role').allTextContents().then(roles=>roles.some(r=>r!=='Co-Principal Investigator')) ||
+                  await page.locator('main a[href="zamdapp/amtrip/index.html"]').count()<1 ||
+                  await page.locator('main img[src="assets/img/jane-musumali.webp"]').count()!==1 ||
+                  await page.locator('main .pilot-output').count()!==0)
+                record(errors,phase,'CHE programme, investigators, portrait, or outputs incorrect');
+            }
+            if (file === 'profile-jane-musumali-musonda.html') {
+              if (await page.locator('main a[href="https://orcid.org/0000-0002-2248-0776"]').count()!==1 ||
+                  await page.locator('main img[src="assets/img/jane-musumali.webp"]').count()!==1 ||
+                  await page.locator('main a[href="pilot-study-che.html"]').count()!==1)
+                record(errors,phase,'Jane profile or CHE linkage missing');
             }
             if (file === 'pilot-study-seroreversion.html') {
               const arms=page.locator('main .pilot-arm');

@@ -1099,6 +1099,88 @@ const SITE_I18N = {
 
 // Shared investigator metadata. Add verified ORCID IDs or https://orcid.org/ URLs here.
 const INVESTIGATOR_PROFILES = {
+  "jane-musumali-musonda": {
+    "name": "Jane Musumali-Musonda",
+    "affiliation": "University Teaching Hospitals, Department of Pathology and Microbiology",
+    "country": "Zambia",
+    "orcid": "0000-0002-2248-0776",
+    "image": "assets/img/jane-musumali.webp",
+    "professionalTitle": "Clinical Pathology Specialist and Senior Biomedical Scientist",
+    "qualifications": "PhD candidate (Cellular and Molecular Pathology), University of Zambia; MSc (Clinical Pathology), University of Zambia; BSc (Biomedical Sciences), University of Zambia; Diploma (Biomedical Sciences), Evelyn Hone College",
+    "biography": "Jane Musumali-Musonda is a clinical pathology specialist, senior biomedical scientist and research scholar at University Teaching Hospitals in Lusaka, Zambia. She has experience in histopathology, cytology, molecular pathology, laboratory quality management and biomedical science mentorship. She leads tissue processing, immunohistochemistry, tissue block storage and shipping in support of OSSN, POT and KEAAP Project 3 at the Kaposi Sarcoma Clinic. Her research interests encompass HIV tissue reservoirs, oncogenic viruses, cancer and diagnostic innovations.",
+    "interests": [
+      "HIV reservoirs and cure strategies",
+      "Oncogenic viruses and cancer",
+      "Diagnostic innovations in pathology",
+      "Biobanking",
+      "Quality improvement and patient safety"
+    ],
+    "projectRoles": [
+      {
+        "role": "Biomedical Scientist in Charge — tissue processing, immunohistochemistry, tissue block storage and shipping",
+        "program": "OSSN Pathology and Diagnostic Research",
+        "href": "project-ossn-pathology.html"
+      },
+      {
+        "role": "Biomedical Scientist in Charge — tissue processing, immunohistochemistry, tissue block storage and shipping",
+        "program": "POT / Pathology Research",
+        "href": "project-pot-pathology.html"
+      },
+      {
+        "role": "Biomedical Scientist in Charge — tissue processing, immunohistochemistry, tissue block storage and shipping",
+        "program": "KEAAP Project 3: KSHV Reservoirs",
+        "href": "project-keaap-kshv-reservoirs.html"
+      },
+      {
+        "role": "Laboratory base",
+        "program": "Kaposi Sarcoma Clinic, Zambia",
+        "href": "project-keaap-kshv-reservoirs.html#zambia-ks-clinic"
+      }
+    ],
+    "additionalGroups": [
+      "Pathology and laboratory research",
+      "AMTRIP"
+    ],
+    "publicationSource": "Selected publications listed in the investigator-supplied CV.",
+    "publications": [
+      {
+        "title": "The effects of HIV and oncogenic human papillomavirus on the tumor immune microenvironment of penile squamous cell carcinoma",
+        "authors": "Mumba, C., Muhimbe, Z., Mapulanga, V., Kawimbe, M., Mutale, K., Hamasuku, A., Musumali, J., Mwale, N. K., and Ngalamika, O.",
+        "year": "2024",
+        "journal": "PLOS ONE",
+        "volume": "19",
+        "issue": "5",
+        "pages": "e0300729",
+        "type": "Journal article"
+      },
+      {
+        "title": "Co-infection and co-localization of Kaposi sarcoma-associated herpesvirus and Epstein-Barr virus in HIV-associated Kaposi sarcoma: a case report",
+        "authors": "Julius, P., Kang, G., Siyumbwa, S., Musumali, J., Tso, F. Y., Ngalamika, O., Kaile, T., Maate, F., Moonga, P., West, J. T., and Angeletti, P.",
+        "year": "2023",
+        "journal": "Frontiers in Cellular and Infection Microbiology",
+        "volume": "13",
+        "pages": "1270935",
+        "type": "Journal article"
+      },
+      {
+        "title": "Systematic post-mortem analysis of brain tissue from an HIV-1 Subtype C viremic decedent revealed a paucity of infection and pathology",
+        "authors": "Musumali, J., Julius, P., Siyumbwa, S. N., Yalcin, D., Kang, G., Munsaka, S., West, J. T., and Wood, C.",
+        "year": "2022",
+        "journal": "Journal of NeuroVirology",
+        "volume": "28",
+        "issue": "4",
+        "pages": "527–536",
+        "type": "Journal article"
+      }
+    ]
+  },
+  "watson-zulu": {
+    "name": "Watson Zulu",
+    "professionalTitle": "CHE Co-Principal Investigator",
+    "additionalGroups": [
+      "AMTRIP"
+    ]
+  },
   "michael-paraskevas": {
     "name": "Michael Paraskevas",
     "country": "Zambia",
@@ -2128,5 +2210,64 @@ SITE_DATA.pilotProjects = [
       }
     ],
     "outputs": []
+  },
+  {
+    "id": "che",
+    "parentProgramId": "amtrip",
+    "page": "pilot-study-che.html",
+    "title": "CHE",
+    "countries": [
+      "Zambia"
+    ],
+    "status": "Publication stage",
+    "approved": true,
+    "principalInvestigators": [
+      {
+        "name": "Jane Musumali-Musonda",
+        "profileKey": "jane-musumali-musonda",
+        "role": "Co-Principal Investigator"
+      },
+      {
+        "name": "Stepfanie Siyumbwa",
+        "profileKey": "stepfanie-siyumbwa",
+        "role": "Co-Principal Investigator"
+      },
+      {
+        "name": "Watson Zulu",
+        "profileKey": "watson-zulu",
+        "role": "Co-Principal Investigator"
+      }
+    ],
+    "team": [],
+    "arms": [],
+    "outputs": [],
+    "subtitle": "Interrelationships between HIV-1 and Cancers as Observed at Cancer Disease Hospital (CDH), Lusaka, Zambia"
   }
 ];
+
+SITE_DATA.projectLabRoles = {
+  "keaap-kshv-reservoirs": [
+    {
+      "name": "Jane Musumali-Musonda",
+      "profileKey": "jane-musumali-musonda",
+      "role": "Biomedical Scientist in Charge — tissue processing, immunohistochemistry, tissue block storage and shipping",
+      "affiliation": "Kaposi Sarcoma Clinic, Zambia"
+    }
+  ],
+  "ossn-pathology": [
+    {
+      "name": "Jane Musumali-Musonda",
+      "profileKey": "jane-musumali-musonda",
+      "role": "Biomedical Scientist in Charge — tissue processing, immunohistochemistry, tissue block storage and shipping",
+      "affiliation": "Kaposi Sarcoma Clinic, Zambia"
+    }
+  ],
+  "pot-pathology": [
+    {
+      "name": "Jane Musumali-Musonda",
+      "profileKey": "jane-musumali-musonda",
+      "role": "Biomedical Scientist in Charge — tissue processing, immunohistochemistry, tissue block storage and shipping",
+      "affiliation": "Kaposi Sarcoma Clinic, Zambia"
+    }
+  ]
+};
