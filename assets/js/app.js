@@ -298,6 +298,31 @@
     }));
   }
 
+  function renderUsResearchTeam() {
+    const sw = lang === "sw", team = SITE_DATA.usResearchTeam;
+    const labels = sw ? {title:"Timu ya utafiti na maabara ya Marekani",institution:"LSU Health New Orleans",labs:"Maabara za utafiti",ops:"Usimamizi wa maabara",research:"Watafiti na vitengo vya utafiti",governance:"Uongozi na washauri",source:"Utafiti wa LSU",profile:"Wasifu"} : {title:"U.S. Research & Laboratory Team",institution:"LSU Health New Orleans",labs:"Laboratory research",ops:"Laboratory operations",research:"Research and core collaborators",governance:"Steering and advisory committee",source:"LSU research profile",profile:"View profile"};
+    const person = (record, kind) => {
+      const p = INVESTIGATOR_PROFILES[record.key];
+      const name = p.displayName || p.name;
+      return `<article class="us-team-card us-team-${kind}" data-us-person="${esc(record.key)}">
+        <div class="us-team-card-head">${p.image ? `<img class="us-team-photo" src="${esc(p.image)}" alt="" loading="lazy">` : ""}
+        <div><h4><a href="${profileHref(record.key)}">${esc(name)} <span aria-hidden="true">↗</span></a></h4><p class="us-team-role" lang="en">${esc(record.role)}</p>${kind==="advisor"?`<p class="us-team-affiliation" lang="en">${esc(p.affiliation)}</p>`:""}</div></div>
+        ${record.focus.length ? `<ul class="us-team-focus" lang="en">${record.focus.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>` : ""}
+        ${record.source ? `<p class="us-team-source"><a href="${safeHref(record.source)}" target="_blank" rel="noopener noreferrer">${labels.source} ↗</a></p>` : ""}
+      </article>`;
+    };
+    return `<section id="us-research-team" class="cs-section us-research-team" aria-labelledby="us-team-title"><div class="cs-wrap">
+      <div class="cs-heading"><h2 id="us-team-title">${labels.title}</h2></div>
+      <div class="us-team-map">
+        <div class="us-team-hub"><p>${labels.institution}</p><h3>${labels.labs}</h3></div>
+        <div class="us-team-branches">${team.labs.map(r=>person(r,"lead")).join("")}</div>
+        <div class="us-team-operations"><h3>${labels.ops}</h3>${person(team.operations,"manager")}</div>
+      </div>
+      <div class="us-team-related"><h3>${labels.research}</h3><div class="us-team-related-grid">${team.research.map(r=>person(r,"collaborator")).join("")}</div></div>
+      <div class="us-team-related"><h3>${labels.governance}</h3><div class="us-team-related-grid">${team.governance.map(r=>person(r,"advisor")).join("")}</div></div>
+    </div></section>`;
+  }
+
   function renderCountryPortfolio(country) {
     const sw = lang === "sw", site = SITE_DATA.sites.find(s=>s.country===country);
     const labels = portfolioLabels();
@@ -306,12 +331,13 @@
     const people = teamDirectory().filter(p=>p.country===country);
     const fellowRecords = (SITE_DATA.fellowDirectory||[]).filter(f=>f.approved===true && f.country===country);
     const mergedPeople = new Map(people.map(p=>[p.key,{name:p.displayName||p.name,detail:p.professionalTitle||p.roles.join(" · "),affiliation:p.affiliation}]));
-    fellowRecords.forEach(f=>{const key=fellowKey(f); if(!mergedPeople.has(key)) mergedPeople.set(key,{name:f.name,detail:f.program,affiliation:f.affiliation}); else {const p=mergedPeople.get(key); p.detail=[p.detail,[f.program,f.status==="Alumni"?"Alumni":""].filter(Boolean).join(" ")].filter(Boolean).join(" · ");}});
+    fellowRecords.forEach(f=>{const key=fellowKey(f); if(!mergedPeople.has(key)) mergedPeople.set(key,{name:f.name,detail:f.program,affiliation:f.affiliation}); else {const p=mergedPeople.get(key); p.detail=[p.detail,[f.program,f.status==="Alumni"?"Alumni":f.status==="Current fellow"?"Current fellow":""].filter(Boolean).join(" ")].filter(Boolean).join(" · ");}});
     const facilities = SITE_DATA.labFacilities.filter(f=>f.location.includes(country)||f.location==="Cross-site");
     const rows=(items,render)=>`<ul class="cs-directory-list">${items.map(render).join("")}</ul>`;
     const linkRow=(href,title,detail="",extra="")=>`<li><a href="${safeHref(href)}">${esc(title)} <span aria-hidden="true">→</span></a>${detail?`<p lang="en">${esc(detail)}</p>`:""}${extra?`<p class="cs-caption" lang="en">${esc(extra)}</p>`:""}</li>`;
     const section=(id,title,html)=>`<section id="${id}" class="cs-section"><div class="cs-wrap"><div class="cs-heading"><h2>${esc(title)}</h2></div>${html}</div></section>`;
-    return `<div class="cs-country-page"><section class="cs-country-hero"><div class="cs-wrap"><p class="cs-caption"><a href="index.html#research-network">${sw?"Mtandao wa utafiti":"Research network"}</a></p>${reviewBanner()}<h1>${esc(countryName(country))}</h1><p>${esc(countrySummary(site))}</p><nav class="cs-country-jump" aria-label="${sw?"Sehemu za ukurasa":"On this page"}">${["programs","projects","people","institutions"].map((id,i)=>`<a href="#${id}">${esc(labels[i])}</a>`).join("")}</nav></div></section>
+    return `<div class="cs-country-page"><section class="cs-country-hero"><div class="cs-wrap"><p class="cs-caption"><a href="index.html#research-network">${sw?"Mtandao wa utafiti":"Research network"}</a></p>${reviewBanner()}<h1>${esc(countryName(country))}</h1><p>${esc(countrySummary(site))}</p><nav class="cs-country-jump" aria-label="${sw?"Sehemu za ukurasa":"On this page"}">${["programs","projects","people","institutions"].map((id,i)=>`<a href="#${id}">${esc(labels[i])}</a>`).join("")}${country==="United States"?'<a href="#us-research-team">'+(sw?"Timu ya maabara":"Laboratory team")+'</a>':""}</nav></div></section>
+      ${country==="United States"?renderUsResearchTeam():""}
       ${section("programs",labels[0],rows(programs,p=>linkRow(p.page,p.name,p.fullName,p.countries.map(countryName).join(" · "))))}
       ${section("projects",labels[1],rows(projects,p=>linkRow(projectPageHref(p),p.title,"",p.countries.map(countryName).join(" · ")))+ (["Zambia","Tanzania"].includes(country)?`<p class="pilot-country-link"><a class="cs-text-link" href="pilot-projects.html?scope=${slugCountry(country)}">${esc(lang==="sw"?"Miradi ya majaribio ya KEAAP nchini "+country:country+"-only KEAAP pilot projects")} →</a> · <a class="cs-text-link" href="pilot-projects.html?scope=joint">${sw?"Miradi ya pamoja":"Joint Zambia–Tanzania pilots"} →</a></p>`:""))}
       ${section("people",labels[2],mergedPeople.size?rows([...mergedPeople],([key,p])=>linkRow(profileHref(key),p.name,p.detail,p.affiliation)):`<p>${sw?"Hakuna wasifu uliorodheshwa kwa sasa.":"No profiles currently listed for this country."}</p>`)}
@@ -891,7 +917,7 @@
   function pilotScope(p) { return p.countries.length===2?"joint":p.countries[0].toLowerCase(); }
   function pilotScopeLabel(scope) { return {zambia:pilotLocale("Zambia only","Zambia pekee"),tanzania:pilotLocale("Tanzania only","Tanzania pekee"),joint:pilotLocale("Zambia and Tanzania","Zambia na Tanzania")}[scope]||""; }
   function knownPilotProfile(person) { return person&&typeof person.profileKey==="string"&&Object.hasOwn(INVESTIGATOR_PROFILES,person.profileKey)?INVESTIGATOR_PROFILES[person.profileKey]:null; }
-  function pilotPersonName(person) { const p=knownPilotProfile(person);return (typeof person?.name==="string"&&person.name.trim()?person.name:"")||p?.displayName||p?.name||""; }
+  function pilotPersonName(person) { const p=knownPilotProfile(person);return (typeof person?.name==="string"&&/^Prof(?:essor|\.)?\s/i.test(person.name.trim())?person.name:"")||p?.displayName||(typeof person?.name==="string"&&person.name.trim()?person.name:"")||p?.name||""; }
   function pilotPeople(v) { return Array.isArray(v)?v.filter(x=>pilotPersonName(x)):[]; }
   function pilotArms(p) { return Array.isArray(p.arms)?p.arms.filter(a=>a&&p.countries.includes(a.country)):[]; }
   function pilotAllPeople(p) { return [...pilotPeople(p.principalInvestigators),...pilotPeople(p.team),...pilotArms(p).flatMap(a=>[...pilotPeople(a.principalInvestigators),...pilotPeople(a.team)])]; }
@@ -1505,6 +1531,7 @@
       <section class="section organization-directory-section" aria-labelledby="org-directory-heading">
         <div class="section-inner">
           <div class="section-header"><h2 id="org-directory-heading">${esc(copy.directoryTitle)}</h2></div>
+          <p><a class="button button-outline" href="country-united-states.html#us-research-team">${sw?"Timu ya maabara ya Marekani":"Explore the U.S. laboratory team"} ↗</a></p>
           <nav class="org-jump" aria-label="${sw ? "Sehemu za orodha" : "Directory sections"}">
             ${groups.map(([type, title]) => `<a href="#org-${slug(type)}">${esc(title)} <span aria-hidden="true">↓</span></a>`).join("")}
           </nav>
@@ -1590,8 +1617,7 @@
   }
 
   function teamGroupLabel(value) {
-    return lang === "sw" && value === "Laboratory and Research Operations"
-      ? "Shughuli za maabara na utafiti" : value;
+    return lang === "sw" ? ({"Laboratory and Research Operations":"Shughuli za maabara na utafiti","AMTRIP Current Fellows":"Watafiti wa sasa wa AMTRIP"}[value] || value) : value;
   }
 
   function renderTeam() {
@@ -1602,6 +1628,7 @@
       ${pageHero({eyebrow: sw ? "Watu" : "People", title: sw ? "Timu na Washirika" : "Team and Collaborators", intro: ""})}
       <section class="section team-directory"><div class="section-inner">
         <h2>${sw ? "Orodha ya timu ya utafiti" : "Research Team Directory"}</h2>
+        <p><a class="button button-outline" href="country-united-states.html#us-research-team">${sw?"Timu ya maabara ya Marekani":"U.S. laboratory team and research areas"} ↗</a></p>
         <form id="team-filter" class="team-filters" role="search">
           <label>${sw ? "Tafuta" : "Search"}<input name="query" type="search" placeholder="${sw ? "Jina, taasisi au jukumu" : "Name, institution or role"}"></label>
           <label>${sw ? "Nchi" : "Country"}<select name="country"><option value="">${sw ? "Zote" : "All countries"}</option>${options(people.map(p=>p.country))}</select></label>
@@ -1683,11 +1710,11 @@
     return `
       <article class="card profile-card governance-card">
         <figure>
-          <img src="${esc(image)}" alt="${esc(person.name)} profile image">
+          <img src="${esc(image)}" alt="${esc(investigatorProfile(person).displayName || person.name)} profile image">
         </figure>
         <div class="profile-card-body">
           <p class="tag">${esc(person.role)}</p>
-          <h3>${esc(person.name)}</h3>
+          <h3>${esc(investigatorProfile(person).displayName || person.name)}</h3>
           ${investigatorMetadata(person)}
         </div>
       </article>

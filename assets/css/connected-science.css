@@ -154,3 +154,37 @@
 
 /* Preserve the full approved consortium illustration in the About spotlight. */
 .about-hero-image[data-fit="illustration"] img{object-fit:contain;height:auto;aspect-ratio:1670/941;background:#202020}
+
+/* United States laboratory portfolio: research branches and operational roles. */
+.us-research-team{scroll-margin-top:130px;background:#f3f4fa}
+.us-team-map{padding:clamp(16px,3vw,36px);background:#fff;border:1px solid #dfe3ee}
+.us-team-hub{position:relative;margin:0 auto 40px;padding:22px 28px;max-width:440px;text-align:center;background:#11172b;color:#fff}
+#main .us-team-hub p{margin:0 0 5px;color:#d7dff7;font-size:var(--type-control);font-weight:600}
+#main .us-team-hub h3{color:#fff;margin:0;font-size:var(--type-subheading)}
+.us-team-hub::after{content:"";height:22px;position:absolute;left:50%;top:100%;border-left:1px solid #aeb8d2}
+.us-team-branches{display:grid;position:relative;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.us-team-branches::before{content:"";position:absolute;top:-18px;left:25%;right:25%;height:18px;border:1px solid #aeb8d2;border-bottom:0}
+.us-team-card{min-width:0;display:flex;flex-direction:column;padding:clamp(16px,2.3vw,26px);border:1px solid #dfe3ee;background:#fff;overflow-wrap:anywhere}
+.us-team-lead{border-top:4px solid #0030d5}
+.us-team-card-head{display:flex;align-items:center;gap:16px;min-width:0}
+.us-team-card-head>div{min-width:0}
+#main .us-team-card h4{font-size:var(--type-subheading);line-height:1.22;margin:0 0 7px}
+#main .us-team-card h4 a{color:#11172b;text-decoration:none}
+#main .us-team-card h4 a:hover{text-decoration:underline;color:#0030d5}
+.us-team-card h4 span{font:600 .85rem system-ui,sans-serif;color:#0030d5;margin-left:3px}
+#main .us-team-card .us-team-role{font-size:var(--type-control);font-weight:600;color:#0030a7;margin:0;line-height:1.5}
+#main .us-team-card .us-team-affiliation{font-size:var(--type-control);margin:8px 0 0;color:#50596b}
+.us-team-photo{width:100px;height:112px;flex:0 0 100px;object-fit:cover;object-position:center 35%;background:#dfe3ee}
+.us-team-focus{margin:18px 0 0;padding-left:19px;line-height:1.65;font-size:var(--type-body);color:#35415a}
+.us-team-focus li+li{margin-top:6px}
+#main .us-team-source{font-size:var(--type-control);margin:auto 0 0;padding-top:18px}
+#main .us-team-source a{color:#0030d5;text-decoration:underline}
+.us-team-operations{border-top:1px solid #dfe3ee;margin-top:30px;padding-top:24px}
+#main .us-team-operations h3,#main .us-team-related h3{margin:0 0 16px;font-size:var(--type-subheading)}
+.us-team-manager{background:#f3f5fb;border-left:4px solid #0030d5;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:16px}
+.us-team-manager .us-team-focus{margin:0}
+.us-team-related{margin-top:30px}
+.us-team-related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#main .us-team-related .us-team-card h4{font-size:var(--type-card-heading,var(--type-subheading))}
+@media(max-width:850px){.us-team-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.us-team-manager{grid-template-columns:1fr}}
+@media(max-width:580px){.us-team-map{padding:14px}.us-team-hub{margin-bottom:18px;padding:18px}.us-team-hub::after,.us-team-branches::before{display:none}.us-team-branches,.us-team-related-grid{grid-template-columns:minmax(0,1fr);gap:12px}.us-team-photo{width:74px;height:90px;flex-basis:74px}.us-team-manager{gap:12px}.us-team-operations{margin-top:22px;padding-top:18px}}
