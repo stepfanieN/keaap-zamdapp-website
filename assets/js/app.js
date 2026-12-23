@@ -1278,19 +1278,34 @@
 
   function renderTraining() {
     const copy = pageCopy("training");
+    const t = (en, sw) => lang === "sw" ? sw : en;
+    const pathways = [
+      {href:"#fellows-directory",title:t("Fellows and alumni","Watafiti na wahitimu"),description:t("Discover the people behind our research.","Fahamu watu wanaofanya utafiti wetu.")},
+      {href:"#training-areas",title:t("Mentorship and training","Ushauri na mafunzo"),description:t("Explore research methods, clinical science and laboratory skills.","Gundua mbinu za utafiti, sayansi ya kliniki na ujuzi wa maabara.")},
+      {href:"publications.html",title:t("Research publications","Machapisho ya utafiti"),description:t("Explore the consortium’s published research and abstracts.","Gundua tafiti na muhtasari uliochapishwa na muungano.")}
+    ];
     return `
-      ${pageHero({...copy, intro:""})}
-      <section class="section">
-        <div class="section-inner">
-          ${sectionHeader("Training community")}
-          <div class="grid three">
-            ${renderInfoCard("Fellows and trainees", "Training activities support emerging investigators and technical teams working in HIV-associated cancer research, pathology, diagnostics, epidemiology, and data systems.")}
-            ${renderInfoCard("Mentorship and workshops", "Mentorship, short courses, and workshops support scientific writing, research methods, ethics, biostatistics, bioinformatics, pathology, and laboratory methods.")}
-            ${renderInfoCard(lang === "sw" ? "Machapisho" : "Research publications", "", "publications.html")}
+      <section class="training-feature" aria-labelledby="training-heading">
+        <div class="section-inner training-feature-inner">
+          <div class="training-feature-story">
+            <div class="training-feature-copy">
+              <h1 id="training-heading">${esc(copy.title)}</h1>
+              <p class="training-feature-lead">${esc(t("Supporting emerging investigators and technical teams through mentorship, degree training, workshops and hands-on research.","Kusaidia watafiti chipukizi na timu za kiufundi kupitia ushauri, mafunzo ya shahada, warsha na utafiti kwa vitendo."))}</p>
+              <div class="training-feature-programmes">
+                <a href="zamdapp/amtrip/index.html">${esc(t("AMTRIP Zambia","AMTRIP Zambia"))} <span aria-hidden="true">↗</span></a>
+                <a href="trmtrip.html">${esc(t("TRMTRIP/TAMTRP Tanzania","TRMTRIP/TAMTRP Tanzania"))} <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <figure class="training-feature-photo">
+              <img src="assets/img/amtrip-fellowship-meeting.webp" alt="${esc(t("Group photograph of AMTRIP Zambia fellowship meeting participants","Picha ya pamoja ya washiriki wa mkutano wa AMTRIP Zambia"))}" width="2048" height="1536" decoding="async" fetchpriority="high">
+            </figure>
           </div>
+          <nav class="training-pathways" aria-label="${esc(t("Explore training and research","Gundua mafunzo na utafiti"))}">
+            ${pathways.map(p=>`<a class="training-pathway" href="${safeHref(p.href)}"><span class="training-pathway-title">${esc(p.title)} <span class="training-pathway-arrow" aria-hidden="true">↗</span></span><span class="training-pathway-description">${esc(p.description)}</span></a>`).join("")}
+          </nav>
         </div>
       </section>
-      <section class="section section-muted">
+      <section class="section section-muted" id="training-areas">
         <div class="section-inner">
           ${sectionHeader(label("trainingAreas"))}
           ${renderThemeGrid(SITE_DATA.trainingAreas)}
