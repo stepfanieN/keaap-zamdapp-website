@@ -137,6 +137,18 @@ async function main() {
                 record(errors,phase,'CHE programme, investigators, portrait, or outputs incorrect');
             }
             if (file === 'training.html') {
+              const feature=page.locator('.training-feature');
+              if (await feature.count()!==1 || await feature.locator('h1').count()!==1 ||
+                  await feature.locator('img[src="assets/img/amtrip-fellowship-meeting.webp"]').count()!==1 ||
+                  await feature.locator('.training-pathway').count()!==3)
+                record(errors,phase,'Training feature or pathways missing');
+              for (const href of ['#fellows-directory','#training-areas','publications.html']) {
+                if (await feature.locator('.training-pathway[href="'+href+'"]').count()!==1)
+                  record(errors,phase,'Training pathway destination missing');
+              }
+              if (await page.locator('#training-areas').count()!==1 || await page.locator('#fellows-directory').count()!==1)
+                record(errors,phase,'Training anchor target missing');
+
               await page.locator('#fellows-filter select[data-filter="program"]').selectOption('AMTRIP');
               await page.locator('#fellows-filter select[data-filter="status"]').selectOption('Alumni');
               for (const profile of ['profile-jane-musumali-musonda.html','profile-watson-zulu.html']) {
