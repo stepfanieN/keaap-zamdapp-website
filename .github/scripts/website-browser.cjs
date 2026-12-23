@@ -180,6 +180,10 @@ async function main() {
                 const matched=page.locator('.fellow-record:visible').filter({has:page.locator('a[href="'+profile+'"]')});
                 if (await matched.count()!==1) record(errors,phase,'confirmed AMTRIP alumni missing from status filter');
               }
+              await page.locator('#fellows-filter select[data-filter="status"]').selectOption('Current fellow');
+              const bwanga=page.locator('.fellow-record:visible').filter({has:page.locator('a[href="profile-alick-bwanga.html"]')});
+              if (await bwanga.count()!==1 || !(await bwanga.innerText()).includes('Dr. Alick Bwanga'))
+                record(errors,phase,'Dr. Bwanga missing from current AMTRIP fellows');
               await page.locator('#fellows-filter select[data-filter="status"]').selectOption('');
               await page.locator('#fellows-filter select[data-filter="program"]').selectOption('');
             }
@@ -223,6 +227,20 @@ async function main() {
                   await profile.locator('a[href^="https://orcid.org/"]').count()!==0)
                 record(errors,phase,'Danielle profile incorrectly rendered');
             }
+            if (file === 'country-united-states.html') {
+              const chart=page.locator('#us-research-team');
+              const manager=chart.locator('.us-team-manager');
+              if (await chart.locator('.us-team-card').count()!==9 ||
+                  await chart.locator('.us-team-branches .us-team-card').count()!==2 ||
+                  await manager.locator('a[href="profile-danielle-shea.html"]').count()!==1 ||
+                  await manager.locator('img[src="assets/img/danielle-shea-portrait.webp"]').count()!==1 ||
+                  await chart.locator('a[href="profile-charles-wood.html"]').count()!==1 ||
+                  await chart.locator('a[href="profile-john-west.html"]').count()!==1)
+                record(errors,phase,'U.S. laboratory team roles or profile links missing');
+            }
+            if (['team.html','organization.html','profile-danielle-shea.html'].includes(file) &&
+                await page.locator('main a[href="country-united-states.html#us-research-team"]').count()===0)
+              record(errors,phase,'U.S. laboratory team navigation missing');
             if (file === 'country-united-states.html' &&
                 await page.locator('main #people a[href="profile-danielle-shea.html"]').count()!==1)
               record(errors,phase,'Danielle missing from United States portfolio');
@@ -231,7 +249,8 @@ async function main() {
               if (await profile.locator('a[href="https://orcid.org/0000-0002-4831-1022"]').count()!==1 ||
                   await profile.locator('img[src="assets/img/alick-bwanga-portrait.webp"]').count()!==1 ||
                   await profile.locator('.team-citations li').count()!==5 ||
-                  !((await profile.innerText()).includes('Consultant General Surgeon')))
+                  !((await profile.innerText()).includes('Consultant General Surgeon')) ||
+                  !((await profile.innerText()).includes('Current Fellow')))
                 record(errors,phase,'Dr. Bwanga profile or verified publications missing');
             }
             if (file === 'profile-watson-zulu.html') {

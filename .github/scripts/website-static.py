@@ -10,7 +10,7 @@ from urllib.parse import urljoin, urlsplit, unquote
 from xml.etree import ElementTree as ET
 
 ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
-ORIGIN = "https://stepfanien.github.io/keaap-zamdapp-website/"
+ORIGIN = "https://hacrc.org/"
 ORIGIN_URL = urlsplit(ORIGIN)
 errors, warnings, counts = set(), set(), Counter()
 # Construct markers in pieces so the rule source itself does not resemble a credential.

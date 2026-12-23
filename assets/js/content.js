@@ -1,4 +1,76 @@
 const SITE_DATA = {
+  usResearchTeam: {
+    "labs": [
+      {
+        "key": "charles-wood",
+        "role": "Consortium Principal Investigator · Wood Lab",
+        "focus": [
+          "HIV and KSHV transmission and pathogenesis",
+          "Viral oncology and Kaposi sarcoma",
+          "International research partnerships and capacity building"
+        ],
+        "source": "https://medschool.lsuhsc.edu/interdisciplinary_oncology/labs/wood_lab.aspx"
+      },
+      {
+        "key": "john-west",
+        "role": "Associate Director, Administrative Core · West Lab",
+        "focus": [
+          "Immune responses in HIV-associated cancers",
+          "Kaposi sarcoma tumor microenvironment and T-cell biology",
+          "Immune biomarkers, treatment response and vaccine research"
+        ],
+        "source": "https://www.medschool.lsuhsc.edu/interdisciplinary_oncology/labs/west_lab.aspx"
+      }
+    ],
+    "operations": {
+      "key": "danielle-shea",
+      "role": "Laboratory Manager",
+      "focus": [
+        "U.S. laboratory management"
+      ]
+    },
+    "research": [
+      {
+        "key": "for-yue-tso",
+        "role": "KEAAP Project 3 · Tso Lab",
+        "focus": [
+          "KSHV tissue reservoirs and viral coinfections",
+          "Therapeutic and vaccine development"
+        ],
+        "source": "https://medschool.lsuhsc.edu/interdisciplinary_oncology/labs/tso_lab.aspx"
+      },
+      {
+        "key": "tekeda-ferguson",
+        "role": "Director, Data Management and Integration Core",
+        "focus": []
+      },
+      {
+        "key": "mike-hagensee",
+        "role": "Viral oncology researcher",
+        "focus": [
+          "Human papillomavirus immunology and structure"
+        ],
+        "source": "https://www.medschool.lsuhsc.edu/mgi/research.aspx"
+      }
+    ],
+    "governance": [
+      {
+        "key": "augusto-ochoa",
+        "role": "Chair, Steering / Advisory Committee",
+        "focus": []
+      },
+      {
+        "key": "victoria-seewaldt",
+        "role": "Steering / Advisory Committee Member",
+        "focus": []
+      },
+      {
+        "key": "william-bertrand",
+        "role": "Steering / Advisory Committee Member",
+        "focus": []
+      }
+    ]
+  },
   programs: [
     {
       id: "keaap",
@@ -1122,8 +1194,11 @@ const INVESTIGATOR_PROFILES = {
       "Surgical education and mentorship"
     ],
     "additionalGroups": [
-      "Clinical and surgical research"
+      "Clinical and surgical research",
+      "AMTRIP",
+      "AMTRIP Current Fellows"
     ],
+    "projectRoles": [{ "role": "Current Fellow", "program": "AMTRIP", "href": "training.html?program=AMTRIP#fellows-directory" }],
     "publicationSource": "Selected journal articles verified against published bibliographic records.",
     "publications": [
       {
@@ -1182,6 +1257,7 @@ const INVESTIGATOR_PROFILES = {
   "danielle-shea": {
     "name": "Danielle Shea",
     "professionalTitle": "Laboratory Manager",
+    "projectRoles": [{"role":"Laboratory Manager","program":"U.S. Research & Laboratory Team","href":"country-united-states.html#us-research-team"}],
     "affiliation": "LSU Health New Orleans",
     "country": "United States",
     "image": "assets/img/danielle-shea-portrait.webp",
@@ -1343,6 +1419,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "charles-wood": {
     "name": "Charles Wood",
+    "displayName": "Dr. Charles Wood",
     "affiliation": "LSU Health New Orleans",
     "country": "United States",
     "orcid": "",
@@ -1439,6 +1516,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "julius-mwaiselage": {
     "name": "Julius Mwaiselage",
+    "displayName": "Dr. Julius Mwaiselage",
     "affiliation": "Ocean Road Cancer Institute",
     "country": "Tanzania",
     "orcid": "",
@@ -1446,6 +1524,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "salum-lidenge": {
     "name": "Salum Lidenge",
+    "displayName": "Dr. Salum Lidenge",
     "affiliation": "Ocean Road Cancer Institute, Dar es Salaam, Tanzania",
     "country": "Tanzania",
     "orcid": "",
@@ -1482,6 +1561,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "augusto-ochoa": {
     "name": "Augusto Ochoa",
+    "displayName": "Dr. Augusto Ochoa",
     "affiliation": "Department of Interdisciplinary Oncology, LSU Health New Orleans",
     "country": "United States",
     "orcid": "",
@@ -1489,6 +1569,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "mary-mayige": {
     "name": "Mary Mayige",
+    "displayName": "Dr. Mary Mayige",
     "affiliation": "Tanzania National Institute for Medical Research",
     "country": "Tanzania",
     "orcid": "",
@@ -1496,6 +1577,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "andrea-pembe": {
     "name": "Andrea Pembe",
+    "displayName": "Dr. Andrea Pembe",
     "affiliation": "Muhimbili University of Health and Allied Sciences (MUHAS)",
     "country": "Tanzania",
     "orcid": "",
@@ -1503,6 +1585,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "khamza-maunda": {
     "name": "Khamza Maunda",
+    "displayName": "Dr. Khamza Maunda",
     "affiliation": "Ocean Road Cancer Institute (ORCI)",
     "country": "Tanzania",
     "orcid": "",
@@ -1510,6 +1593,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "nicolas-mwale": {
     "name": "Nicolas Mwale",
+    "displayName": "Dr. Nicholas Mwale",
     "affiliation": "Assistant Dean, University of Zambia School of Medicine",
     "country": "Zambia",
     "orcid": "",
@@ -1517,6 +1601,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "victoria-seewaldt": {
     "name": "Victoria Seewaldt",
+    "displayName": "Dr. Victoria Seewaldt",
     "affiliation": "Department of Population Sciences, City of Hope",
     "country": "United States",
     "orcid": "",
@@ -1524,6 +1609,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "william-bertrand": {
     "name": "William Bertrand",
+    "displayName": "Dr. William Bertrand",
     "affiliation": "School of Public Health, Tulane University",
     "country": "United States",
     "orcid": "",
@@ -1531,6 +1617,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "aaron-mujajati": {
     "name": "Aaron Mujajati",
+    "displayName": "Dr. Aaron Mujajati",
     "affiliation": "Consultant Internal Medicine Physician, University of Zambia School of Medicine",
     "country": "Zambia",
     "orcid": "",
@@ -1538,6 +1625,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "john-west": {
     "name": "John West",
+    "displayName": "Dr. John West",
     "affiliation": "LSU Health New Orleans",
     "country": "United States",
     "orcid": "",
@@ -1545,6 +1633,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "catherine-chunda-liyoka": {
     "name": "Catherine Chunda-Liyoka",
+    "displayName": "Dr. Catherine Chunda-Liyoka",
     "affiliation": "University Teaching Hospitals",
     "country": "Zambia",
     "orcid": "",
@@ -1552,6 +1641,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "john-ngowi": {
     "name": "John Ngowi",
+    "displayName": "Dr. John Ngowi",
     "affiliation": "Ocean Road Cancer Institute",
     "country": "Tanzania",
     "orcid": "",
@@ -1559,6 +1649,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "tekeda-ferguson": {
     "name": "Tekeda Ferguson",
+    "displayName": "Dr. Tekeda Ferguson",
     "affiliation": "LSU Health New Orleans",
     "country": "United States",
     "orcid": "",
@@ -1789,6 +1880,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "chacha-mwita": {
     "name": "Chacha Mwita",
+    "displayName": "Dr. Chacha Mwita",
     "affiliation": "Ocean Road Cancer Institute",
     "country": "Tanzania",
     "orcid": "",
@@ -1796,6 +1888,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "chipepo-kankasa": {
     "name": "Chipepo Kankasa",
+    "displayName": "Dr. Chipepo Kankasa",
     "affiliation": "University Teaching Hospitals",
     "country": "Zambia",
     "orcid": "",
@@ -1803,6 +1896,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "susan-msadabwe": {
     "name": "Susan Msadabwe",
+    "displayName": "Dr. Susan Msadabwe",
     "affiliation": "Cancer Diseases Hospital",
     "country": "Zambia",
     "orcid": "",
@@ -1810,6 +1904,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "mike-hagensee": {
     "name": "Mike Hagensee",
+    "displayName": "Dr. Mike Hagensee",
     "affiliation": "LSU Health New Orleans",
     "country": "United States",
     "orcid": "",
@@ -1900,6 +1995,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "for-yue-tso": {
     "name": "For Yue Tso",
+    "displayName": "Dr. For Yue Tso",
     "affiliation": "LSU Health New Orleans",
     "country": "United States",
     "orcid": "",
@@ -1907,6 +2003,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "angela-mlole": {
     "name": "Angela Mlole",
+    "displayName": "Dr. Angela Mlole",
     "affiliation": "Ocean Road Cancer Institute",
     "country": "Tanzania",
     "orcid": "",
@@ -1916,6 +2013,20 @@ const INVESTIGATOR_PROFILES = {
 
 // Confirmed public fellow profiles only. See README for schema.
 SITE_DATA.fellowDirectory = [
+  {
+    "name": "Dr. Alick Bwanga",
+    "program": "AMTRIP",
+    "country": "Zambia",
+    "affiliation": "University Teaching Hospitals / University of Zambia",
+    "status": "Current fellow",
+    "cohort": "",
+    "orcid": "0000-0002-4831-1022",
+    "image": "assets/img/alick-bwanga-portrait.webp",
+    "approved": true,
+    "photoApproved": true,
+    "qualifications": "MBChB, MMed (General Surgery), FACS, FCS(ECSA), FZCMS",
+    "interests": "Surgical oncology; Tumour microenvironment; Translational cancer research; General and gastrointestinal surgery; Surgical education and mentorship"
+  },
   {
     "name": "Dr. Owen Ngalamika",
     "program": "AMTRIP",
@@ -1943,7 +2054,7 @@ SITE_DATA.fellowDirectory = [
     "interests": "Anatomical and molecular pathology; Ocular surface squamous neoplasia (OSSN); HIV-associated and infection-associated malignancies; Tumour biomarkers and immunohistochemistry; HIV and KSHV tissue reservoirs; Diagnostic pathology"
   },
   {
-    "name": "Dr Cordelia Maria Himwaze",
+    "name": "Dr. Cordelia Maria Himwaze",
     "program": "AMTRIP",
     "country": "Zambia",
     "affiliation": "Office of the State Forensic Pathologist, Lusaka",
@@ -1955,7 +2066,7 @@ SITE_DATA.fellowDirectory = [
     "photoApproved": true,
     "qualifications": "Medical degree, Ryazan State Medical University; MMed in Pathology, University of Zambia; clinical fellowship training in forensic pathology, University of Toronto",
     "interests": "Forensic pathology; medicolegal autopsy research; HIV tissue reservoirs and viral genetics; infectious disease pathology; pathology education and training",
-    "bio": "Dr Cordelia Maria Himwaze is a forensic pathologist in Lusaka, Zambia, affiliated with the Office of the State Forensic Pathologist. Her work encompasses medicolegal autopsies, pathology education and research on infectious diseases, including HIV tissue reservoirs and post-mortem investigations. She contributes to forensic pathology training and research capacity strengthening in Zambia.",
+    "bio": "Dr. Cordelia Maria Himwaze is a forensic pathologist in Lusaka, Zambia, affiliated with the Office of the State Forensic Pathologist. Her work encompasses medicolegal autopsies, pathology education and research on infectious diseases, including HIV tissue reservoirs and post-mortem investigations. She contributes to forensic pathology training and research capacity strengthening in Zambia.",
     "publicationRecords": [
       {
         "year": "2025",
@@ -2384,7 +2495,7 @@ SITE_DATA.pilotProjects = [
             "role": "MSc researcher, Clinical Pathology"
           },
           {
-            "name": "Dr Peter Julius",
+            "name": "Dr. Peter Julius",
             "profileKey": "peter-julius",
             "role": "Supervisor"
           },
