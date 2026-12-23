@@ -458,7 +458,7 @@ const SITE_DATA = {
   homeImpactStats: [
     { value: "3", label: "Partner countries", text: "Zambia, Tanzania, and the United States." },
     { value: "4", label: "Research and training platforms", text: "KEAAP, ZAMDAPP, AMTRIP Zambia, and TRMTRIP/TAMTRP Tanzania." },
-    { value: "27", label: "Publication records", text: "Current citations listed in the publications database." },
+    { value: "32", label: "Publication records", text: "Current citations listed in the publications database." },
     { value: "5", label: "Structured project areas", text: "Research, training, pathology, tissue research capacity, and data systems." }
   ],
   nihFunding: {
@@ -620,33 +620,38 @@ const SITE_DATA = {
     ]
   },
   publications: [
-    { title: "Disseminated iatrogenic upper gastrointestinal Kaposi sarcoma following prolonged steroid use in a patient with Crohn's disease: a case report", authors: "Makupa G, Serventi F, Mwakipunda L, Nnko G, Liwa E, Lidenge SJ, Herman A, Gasper L, Mwasamwaja A, Kombole B, Mremi A", year: "2026", journal: "J Med Case Rep. 2026 Mar 12;20(1):244", doi: "10.1186/s13256-026-05937-9", pubmed: "PMID: 41821115; PMCID: PMC13147781", program: "KEAAP", topic: "Kaposi sarcoma", country: "Tanzania" },
-    { title: "Institutional management factors influencing compliance with National Cancer Treatment Guidelines for cervical cancer: a case study from ocean road cancer institute, Tanzania", authors: "Tupa F, Ruwaichi T, Luoga P, Mwaiselage J, Lidenge SJ, Tungu M", year: "2025", journal: "BMC Cancer. 2025 Aug 2;25(1):1259", doi: "10.1186/s12885-025-14702-y", pubmed: "PMID: 40753383; PMCID: PMC12317438", program: "KEAAP", topic: "Cervical cancer", country: "Tanzania" },
-    { title: "Genotype distribution of human papillomavirus among women with cervical cancer stratified by HIV status in Tanzania", authors: "Mrema A, Ngoma M, Lugina EL, Kahakwa A, Mwita CJ, Iddy S, Rugengamizi E, Samwel K, Ngowi J, Lidenge SJ, Wood C, Mwaiselage J", year: "2025", journal: "PLoS One. 2025 Aug 1;20(8):e0322311", doi: "10.1371/journal.pone.0322311", pubmed: "PMID: 40748896; PMCID: PMC12316304", program: "KEAAP", topic: "Cervical cancer", country: "Tanzania" },
-    { title: "Prevalence and impact on quality of life of dermatological disorders and their associated factors among the elderly in urban areas of Dar es Salaam, Tanzania", authors: "Muki U, Shayo G, Minja E, Bakari M, Kazema A, Lidenge SJ", year: "2025", journal: "Sci Rep. 2025 Jul 18;15(1):26019", doi: "10.1038/s41598-025-06166-8", pubmed: "PMID: 40676040; PMCID: PMC12271310", program: "KEAAP", topic: "Dermatology", country: "Tanzania" },
-    { title: "Factors associated with depression among women living with HIV and cervical cancer in Tanzania: a cross-sectional study", authors: "Mrema A, Tarimo Q, Lidenge SJ, Shungu R, Noah H", year: "2026", journal: "Ecancermedicalscience. 2026", doi: "DOI not added", pubmed: "PubMed not added", program: "KEAAP", topic: "Cervical cancer", country: "Tanzania" },
-    { title: "The social and clinical profile of patients with ocular surface squamous cell carcinoma in Tanzania", authors: "Malangwa G, Banzi MO, Makupa G, Nnko G, Mwakipunda L, Rugengemanzi E, Karia A, Ramadhan A, Mashashi G, Idrisa C, Gisiri M, Kashabano J, Mabruk NA, Moturi M, Mushi B, Ndumbalo J, Kahesa C, Maunda K, DeBoer RJ, Mmbaga E, Lugina EL", year: "2026", journal: "BMC Cancer. 2026 May 30. Epub ahead of print", doi: "10.1186/s12885-026-16178-w", pubmed: "PMID: 42218433", program: "KEAAP", topic: "OSSN", country: "Tanzania" },
-    { title: "Clinical and Pathologic Presentation of Primary Ocular Surface Tumors among Zambians", authors: "Julius P, Siyumbwa SN, Moonga P, Maate F, Kaile T, Kang G, West JT, Wood C, Angeletti PC", year: "2021", journal: "Ocular Oncology and Pathology. 2021;7(2):108-120", doi: "10.1159/000511610", pmid: "33869164", pmcid: "PMC8024974", program: "ZAMDAPP", topic: "OSSN", country: "Zambia", categoryIds: ["ossn-pathology-viral-etiology"] },
-    { title: "Epstein-Barr Virus, but not human Papillomavirus, is associated with preinvasive and invasive ocular surface squamous neoplasia in Zambian patients", authors: "Julius P, Siyumbwa SN, Moonga P, Maate F, Kaile T, Haynatski G, Minhas V, Snow J, Peterson K, Gihozo P, Streeter S", year: "2022", journal: "Frontiers in Oncology. 2022;12:864066", doi: "10.3389/fonc.2022.864066", pmid: "35494029", pmcid: "PMC9047892", program: "ZAMDAPP", topic: "OSSN", country: "Zambia", categoryIds: ["ossn-pathology-viral-etiology"] },
-    { title: "Yes-associated protein-1 overexpression in ocular surface squamous neoplasia; a potential diagnostic marker and therapeutic target", authors: "Julius P, Siyumbwa SN, Maate F, Moonga P, Kang G, Kaile T, West JT, Wood C, Angeletti PC", year: "2023", journal: "Frontiers in Oncology. 2023;13:1213426", doi: "10.3389/fonc.2023.1213426", pmid: "37476371", pmcid: "PMC10354641", program: "ZAMDAPP", topic: "OSSN", country: "Zambia", categoryIds: ["ossn-pathology-viral-etiology"] },
-    { title: "Co-infection and Co-localization of Kaposi sarcoma-associated herpesvirus and Epstein-Barr virus in HIV-Associated Kaposi Sarcoma: A Case Report", authors: "Julius P, Kang G, Siyumbwa S, Musumali J, Tso Y, Ngalamika O, Kaile T, Maate F, Moonga P, West JT, Angeletti P", year: "2023", journal: "Frontiers in Cellular and Infection Microbiology. 2023;13:1270935", doi: "10.3389/fcimb.2023.1270935", pmid: "37928187", pmcid: "PMC10623342", program: "ZAMDAPP", topic: "Kaposi sarcoma", country: "Zambia", categoryIds: ["ks-hiv-treatment-outcomes", "ossn-pathology-viral-etiology"] },
-    { title: "Accuracy of diagnosing early ocular surface squamous neoplasia using methylene blue in Zambia", authors: "Morapelo A, Julius PD, Munachonga EM, Siyumbwa SN, Moonga P", year: "2024", journal: "African Vision and Eye Health. 2024;83(1):897", doi: "10.4102/aveh.v83i1.897", pmid: "", pmcid: "", program: "ZAMDAPP", topic: "OSSN", country: "Zambia", categoryIds: ["ossn-pathology-viral-etiology"] },
-    { title: "Upregulation of cell surface glycoproteins in correlation with KSHV LANA in the Kaposi sarcoma tumor microenvironment", authors: "Privatt SR, Ngalamika O, Zhang J, Li Q, Wood C, West JT", year: "2023", journal: "Cancers. 2023;15(7):2171", doi: "", pmid: "", pmcid: "", program: "ZAMDAPP", topic: "Kaposi sarcoma", country: "Zambia", categoryIds: ["ks-hiv-treatment-outcomes"] },
-    { title: "Elevated iNOS and 3'-nitrotyrosine in Kaposi's sarcoma tumors and mouse model", authors: "Vladimirova O, Soldan S, Su C, Kossenkov A, Ngalamika O, Tso FY, West JT, Wood C, Lieberman PM", year: "2023", journal: "Tumour Virus Research. 2023;15:200259", doi: "", pmid: "", pmcid: "", program: "ZAMDAPP", topic: "Kaposi sarcoma", country: "Zambia", categoryIds: ["ks-hiv-treatment-outcomes"] },
-    { title: "Antibody profiling and predictive modeling discriminate between Kaposi sarcoma and asymptomatic KSHV infection", authors: "Bennett SJ, Yalcin D, Privatt SR, Ngalamika O, Lidenge SJ, West JT, Wood C", year: "2024", journal: "PLoS Pathogens. 2024;20(2):e1012023", doi: "", pmid: "", pmcid: "", program: "ZAMDAPP", topic: "KSHV", country: "Zambia", categoryIds: ["ks-hiv-treatment-outcomes"] },
-    { title: "Brain is a potential sanctuary for subtype C HIV-1 irrespective of ART treatment outcome", authors: "Tso FY, Kang G, Kwon EH, Julius P, Li Q, West JT, Wood C", year: "2018", journal: "PLoS One. 2018;13(7)", doi: "", pmid: "", pmcid: "", program: "ZAMDAPP", topic: "HIV neuropathogenesis", country: "Zambia", categoryIds: ["hiv-neuropathogenesis-coinfections"] },
-    { title: "Prevalence of Human Immunodeficiency Virus, Hepatitis B, and Hepatitis C viral infections among forensic autopsy cases at the University Teaching Hospital in Lusaka, Zambia", authors: "Himwaze C, Mucheleng'anga L, Siyumbwa SN, Kaile T, Julius P", year: "2020", journal: "Forensic Science International: Reports. 2020;2:100133", doi: "", pmid: "", pmcid: "", program: "ZAMDAPP", topic: "Coinfections", country: "Zambia", categoryIds: ["hiv-neuropathogenesis-coinfections"] },
-    { title: "Systematic post-mortem analysis of brain tissue from an HIV-1 subtype C viremic decedent revealed a paucity of infection and pathology", authors: "Musumali J, Julius P, Siyumbwa SN, Yalcin D, Kang G, Munsaka S, West JT, Wood C", year: "2022", journal: "Journal of NeuroVirology. 2022;28(4-6):527-536", doi: "", pmid: "", pmcid: "", program: "ZAMDAPP", topic: "HIV neuropathogenesis", country: "Zambia", categoryIds: ["hiv-neuropathogenesis-coinfections"] },
-    { title: "Subtype C HIV-1 reservoirs throughout the body in ART-suppressed individuals", authors: "Liu Z, Julius P, Kang G, West JT, Wood C", year: "2022", journal: "JCI Insight. 2022;7(20)", doi: "", pmid: "", pmcid: "", program: "ZAMDAPP", topic: "HIV reservoirs", country: "Zambia", categoryIds: ["hiv-neuropathogenesis-coinfections"] },
-    { title: "High-risk human papillomavirus-associated vulvar neoplasia among women living with human immunodeficiency virus in Zambia", authors: "Maate F, Julius P, Siyumbwa S, Pinder L, Kaile T, Mwanahamuntu M, Parham G", year: "2022", journal: "African Journal of Laboratory Medicine. 2022;11(1):1-10", doi: "", pmid: "", pmcid: "", program: "ZAMDAPP", topic: "HPV-associated cancer", country: "Zambia", categoryIds: ["hiv-neuropathogenesis-coinfections"] },
-    { title: "Cannabis use associates with reduced proviral burden and inflammatory cytokine in tissues from men with clade C HIV-1 on suppressive antiretroviral therapy", authors: "Liu Z, Julius P, Himwaze CM, Mucheleng'anga LA, Chapple AG, West JT, Wood C", year: "2024", journal: "The Journal of Infectious Diseases. 2024;229(5):1306-1316", doi: "", pmid: "", pmcid: "", program: "ZAMDAPP", topic: "HIV reservoirs", country: "Zambia", categoryIds: ["hiv-neuropathogenesis-coinfections"] },
-    { title: "Limited HIV-associated neuropathologies and lack of immune activation in Sub-Saharan African individuals with late-stage subtype C HIV-1 infection", authors: "Liu Z, Julius P, Mudenda V, Kang G, Del Valle L, West JT, Wood C", year: "2024", journal: "Journal of NeuroVirology. 2024;30(3):303-315", doi: "", pmid: "", pmcid: "", program: "ZAMDAPP", topic: "HIV neuropathogenesis", country: "Zambia", categoryIds: ["hiv-neuropathogenesis-coinfections"] },
-    { title: "A rare presentation of a 17-year-old female with primary colon lymphoma, presenting as intussusception: a case report", authors: "Uledi MA, Mvugalo AA, Nyondo HC, Kashabano JJ, Mashaka AB, Lugina EL", year: "2026", journal: "Ann Med Surg (Lond). 2026 May 14;88(6):3658-3662", doi: "10.1097/MS9.0000000000005139", pubmed: "PMID: 42254171; PMCID: PMC13236291", program: "KEAAP", topic: "Lymphoma", country: "Tanzania" },
-    { title: "Insights Into Kaposi Sarcoma-Associated Herpesvirus-Specific Humoral Responses", authors: "Yalcin D, Eymard ED, Kiran K, Kibanga W, Liu Z, Wood C, Tso FY", year: "2025", journal: "J Med Virol. 2025 Sep;97(9):e70597", doi: "10.1002/jmv.70597", pubmed: "PMID: 40916576", program: "KEAAP", topic: "KSHV", country: "Multi-country" },
-    { title: "Primary Orbital Extranodal Natural Killer/T-Cell Lymphoma in a Young African Male: A Case Report", authors: "Pupwe G, Julius P, Mumba C, Guobin K, Munsaka S, Ngalamika O", year: "2026", journal: "Case Rep Oncol. 2026 Jan 2;19(1):211-217", doi: "10.1159/000550181", pubmed: "PMID: 41613514; PMCID: PMC12851611", program: "KEAAP", topic: "Lymphoma", country: "Zambia" },
-    { title: "CD4 and CD8 T-cell lymphocytes from penile squamous cell carcinoma tumors are more differentiated with higher PD-1 expression compared to lymphocytes in peripheral circulation", authors: "Mumba C, Mwale NK, Mapulanga V, Ngalamika O", year: "2026", journal: "Immunol Lett. 2026 Feb;277:107099", doi: "DOI not added", pubmed: "PubMed not added", program: "KEAAP", topic: "Penile cancer", country: "Zambia" },
-    { title: "Low yield of pathological lymph node metastasis among patients with invasive penile squamous cell carcinoma in the context of high HIV burden: evidence from a prospective cohort study in Zambia", authors: "Mapulanga V, Ngalamika O, Mumba C, Muhimbe Z, Pettaway CA, Bowa K, Sinkala E", year: "2026", journal: "Front Urol. 2026 Feb 13;6:1727689", doi: "DOI not added", pubmed: "PubMed not added", program: "KEAAP", topic: "Penile cancer", country: "Zambia" },
-    { title: "Smoking and presence of human papillomavirus correlates with lymphocyte density in the stroma of penile squamous cell carcinoma", authors: "Mumba C, Mapulanga V, Mwale NK, Ngalamika O", year: "2025", journal: "Front Oncol. 2025 Mar 31;15:1568764", doi: "DOI not added", pubmed: "PubMed not added", program: "KEAAP", topic: "Penile cancer", country: "Zambia" }
+    {"title":"Disseminated iatrogenic upper gastrointestinal Kaposi sarcoma following prolonged steroid use in a patient with Crohn's disease: a case report","authors":"Makupa G, Serventi F, Mwakipunda L, Nnko G, Liwa E, Lidenge SJ, Herman A, Gasper L, Mwasamwaja A, Kombole B, Mremi A","year":"2026","journal":"J Med Case Rep. 2026 Mar 12;20(1):244","doi":"10.1186/s13256-026-05937-9","pubmed":"PMID: 41821115; PMCID: PMC13147781","program":"KEAAP","topic":"Kaposi sarcoma","country":"Tanzania"},
+    {"title":"Institutional management factors influencing compliance with National Cancer Treatment Guidelines for cervical cancer: a case study from ocean road cancer institute, Tanzania","authors":"Tupa F, Ruwaichi T, Luoga P, Mwaiselage J, Lidenge SJ, Tungu M","year":"2025","journal":"BMC Cancer. 2025 Aug 2;25(1):1259","doi":"10.1186/s12885-025-14702-y","pubmed":"PMID: 40753383; PMCID: PMC12317438","program":"KEAAP","topic":"Cervical cancer","country":"Tanzania"},
+    {"title":"Genotype distribution of human papillomavirus among women with cervical cancer stratified by HIV status in Tanzania","authors":"Mrema A, Ngoma M, Lugina EL, Kahakwa A, Mwita CJ, Iddy S, Rugengamizi E, Samwel K, Ngowi J, Lidenge SJ, Wood C, Mwaiselage J","year":"2025","journal":"PLoS One. 2025 Aug 1;20(8):e0322311","doi":"10.1371/journal.pone.0322311","pubmed":"PMID: 40748896; PMCID: PMC12316304","program":"KEAAP","topic":"Cervical cancer","country":"Tanzania"},
+    {"title":"Prevalence and impact on quality of life of dermatological disorders and their associated factors among the elderly in urban areas of Dar es Salaam, Tanzania","authors":"Muki U, Shayo G, Minja E, Bakari M, Kazema A, Lidenge SJ","year":"2025","journal":"Sci Rep. 2025 Jul 18;15(1):26019","doi":"10.1038/s41598-025-06166-8","pubmed":"PMID: 40676040; PMCID: PMC12271310","program":"KEAAP","topic":"Dermatology","country":"Tanzania"},
+    {"title":"Factors associated with depression among women living with HIV and cervical cancer in Tanzania: a cross-sectional study","authors":"Mrema A, Tarimo Q, Lidenge SJ, Shungu R, Noah H","year":"2026","journal":"Ecancermedicalscience. 2026","doi":"DOI not added","pubmed":"PubMed not added","program":"KEAAP","topic":"Cervical cancer","country":"Tanzania"},
+    {"title":"The social and clinical profile of patients with ocular surface squamous cell carcinoma in Tanzania","authors":"Malangwa G, Banzi MO, Makupa G, Nnko G, Mwakipunda L, Rugengemanzi E, Karia A, Ramadhan A, Mashashi G, Idrisa C, Gisiri M, Kashabano J, Mabruk NA, Moturi M, Mushi B, Ndumbalo J, Kahesa C, Maunda K, DeBoer RJ, Mmbaga E, Lugina EL","year":"2026","journal":"BMC Cancer. 2026 May 30. Epub ahead of print","doi":"10.1186/s12885-026-16178-w","pubmed":"PMID: 42218433","program":"KEAAP","topic":"OSSN","country":"Tanzania"},
+    {"title":"Clinical and Pathologic Presentation of Primary Ocular Surface Tumors among Zambians","authors":"Julius P, Siyumbwa SN, Moonga P, Maate F, Kaile T, Kang G, West JT, Wood C, Angeletti PC","year":"2021","journal":"Ocular Oncology and Pathology. 2021;7(2):108-120","doi":"10.1159/000511610","pmid":"33869164","pmcid":"PMC8024974","program":"ZAMDAPP","topic":"OSSN","country":"Zambia","categoryIds":["ossn-pathology-viral-etiology"]},
+    {"title":"Epstein-Barr Virus, But Not Human Papillomavirus, Is Associated With Preinvasive and Invasive Ocular Surface Squamous Neoplasias in Zambian Patients","authors":"Julius P, Siyumbwa SN, Moonga P, Maate F, Kaile T, Haynatski G, Minhas V, Snow J, Peterson K, Gihozo P, Streeter S, Kaur S, Evans A, Gonzalez D, Samwel K, Kang G, West JT, Wood C, Angeletti PC","year":"2022","journal":"Frontiers in Oncology. 2022;12:864066","doi":"10.3389/fonc.2022.864066","pmid":"35494029","pmcid":"PMC9047892","program":"ZAMDAPP","topic":"OSSN","country":"Zambia","categoryIds":["ossn-pathology-viral-etiology"]},
+    {"title":"Yes-associated protein-1 overexpression in ocular surface squamous neoplasia; a potential diagnostic marker and therapeutic target","authors":"Julius P, Siyumbwa SN, Maate F, Moonga P, Kang G, Kaile T, West JT, Wood C, Angeletti PC","year":"2023","journal":"Frontiers in Oncology. 2023;13:1213426","doi":"10.3389/fonc.2023.1213426","pmid":"37476371","pmcid":"PMC10354641","program":"ZAMDAPP","topic":"OSSN","country":"Zambia","categoryIds":["ossn-pathology-viral-etiology"]},
+    {"title":"Co-infection and Co-localization of Kaposi sarcoma-associated herpesvirus and Epstein-Barr virus in HIV-Associated Kaposi Sarcoma: A Case Report","authors":"Julius P, Kang G, Siyumbwa S, Musumali J, Tso FY, Ngalamika O, Kaile T, Maate F, Moonga P, West JT, Angeletti P, Wood C","year":"2023","journal":"Frontiers in Cellular and Infection Microbiology. 2023;13:1270935","doi":"10.3389/fcimb.2023.1270935","pmid":"37928187","pmcid":"PMC10623342","program":"ZAMDAPP","topic":"Kaposi sarcoma","country":"Zambia","categoryIds":["ks-hiv-treatment-outcomes","ossn-pathology-viral-etiology"]},
+    {"title":"Accuracy of diagnosing early ocular surface squamous neoplasia using methylene blue in Zambia","authors":"Morapelo A, Julius PD, Munachonga EM, Siyumbwa SN, Moonga P","year":"2024","journal":"African Vision and Eye Health. 2024;83(1):897","doi":"10.4102/aveh.v83i1.897","pmid":"","pmcid":"","program":"ZAMDAPP","topic":"OSSN","country":"Zambia","categoryIds":["ossn-pathology-viral-etiology"]},
+    {"title":"Upregulation of cell surface glycoproteins in correlation with KSHV LANA in the Kaposi sarcoma tumor microenvironment","authors":"Privatt SR, Ngalamika O, Zhang J, Li Q, Wood C, West JT","year":"2023","journal":"Cancers. 2023;15(7):2171","doi":"","pmid":"","pmcid":"","program":"ZAMDAPP","topic":"Kaposi sarcoma","country":"Zambia","categoryIds":["ks-hiv-treatment-outcomes"]},
+    {"title":"Elevated iNOS and 3'-nitrotyrosine in Kaposi's sarcoma tumors and mouse model","authors":"Vladimirova O, Soldan S, Su C, Kossenkov A, Ngalamika O, Tso FY, West JT, Wood C, Lieberman PM","year":"2023","journal":"Tumour Virus Research. 2023;15:200259","doi":"","pmid":"","pmcid":"","program":"ZAMDAPP","topic":"Kaposi sarcoma","country":"Zambia","categoryIds":["ks-hiv-treatment-outcomes"]},
+    {"title":"Antibody profiling and predictive modeling discriminate between Kaposi sarcoma and asymptomatic KSHV infection","authors":"Bennett SJ, Yalcin D, Privatt SR, Ngalamika O, Lidenge SJ, West JT, Wood C","year":"2024","journal":"PLoS Pathogens. 2024;20(2):e1012023","doi":"","pmid":"","pmcid":"","program":"ZAMDAPP","topic":"KSHV","country":"Zambia","categoryIds":["ks-hiv-treatment-outcomes"]},
+    {"title":"Brain is a potential sanctuary for subtype C HIV-1 irrespective of ART treatment outcome","authors":"Tso FY, Kang G, Kwon EH, Julius P, Li Q, West JT, Wood C","year":"2018","journal":"PLoS One. 2018;13(7)","doi":"","pmid":"","pmcid":"","program":"ZAMDAPP","topic":"HIV neuropathogenesis","country":"Zambia","categoryIds":["hiv-neuropathogenesis-coinfections"]},
+    {"title":"Prevalence of Human Immunodeficiency Virus, Hepatitis B, and Hepatitis C viral infections among forensic autopsy cases at the University Teaching Hospital in Lusaka, Zambia","authors":"Himwaze C, Mucheleng'anga L, Siyumbwa SN, Kaile T, Julius P","year":"2020","journal":"Forensic Science International: Reports. 2020;2:100133","doi":"","pmid":"","pmcid":"","program":"ZAMDAPP","topic":"Coinfections","country":"Zambia","categoryIds":["hiv-neuropathogenesis-coinfections"]},
+    {"title":"Systematic post-mortem analysis of brain tissue from an HIV-1 subtype C viremic decedent revealed a paucity of infection and pathology","authors":"Musumali J, Julius P, Siyumbwa SN, Yalcin D, Kang G, Munsaka S, West JT, Wood C","year":"2022","journal":"Journal of NeuroVirology. 2022;28(4-6):527-536","doi":"10.1007/s13365-022-01099-8","pmid":"36198990","pmcid":"PMC11307658","program":"ZAMDAPP","topic":"HIV neuropathogenesis","country":"Zambia","categoryIds":["hiv-neuropathogenesis-coinfections"]},
+    {"title":"Subtype C HIV-1 reservoirs throughout the body in ART-suppressed individuals","authors":"Liu Z, Julius P, Kang G, West JT, Wood C","year":"2022","journal":"JCI Insight. 2022;7(20)","doi":"","pmid":"","pmcid":"","program":"ZAMDAPP","topic":"HIV reservoirs","country":"Zambia","categoryIds":["hiv-neuropathogenesis-coinfections"]},
+    {"title":"High-risk human papillomavirus-associated vulvar neoplasia among women living with human immunodeficiency virus in Zambia","authors":"Maate F, Julius P, Siyumbwa S, Pinder L, Kaile T, Mwanahamuntu M, Parham G","year":"2022","journal":"African Journal of Laboratory Medicine. 2022;11(1):1-10","doi":"","pmid":"","pmcid":"","program":"ZAMDAPP","topic":"HPV-associated cancer","country":"Zambia","categoryIds":["hiv-neuropathogenesis-coinfections"]},
+    {"title":"Cannabis use associates with reduced proviral burden and inflammatory cytokine in tissues from men with clade C HIV-1 on suppressive antiretroviral therapy","authors":"Liu Z, Julius P, Himwaze CM, Mucheleng'anga LA, Chapple AG, West JT, Wood C","year":"2024","journal":"The Journal of Infectious Diseases. 2024;229(5):1306-1316","doi":"10.1093/infdis/jiad575","pmid":"38243412","pmcid":"PMC11095553","program":"ZAMDAPP","topic":"HIV reservoirs","country":"Zambia","categoryIds":["hiv-neuropathogenesis-coinfections"]},
+    {"title":"Limited HIV-associated neuropathologies and lack of immune activation in Sub-Saharan African individuals with late-stage subtype C HIV-1 infection","authors":"Liu Z, Julius P, Mudenda V, Kang G, Del Valle L, West JT, Wood C","year":"2024","journal":"Journal of NeuroVirology. 2024;30(3):303-315","doi":"","pmid":"","pmcid":"","program":"ZAMDAPP","topic":"HIV neuropathogenesis","country":"Zambia","categoryIds":["hiv-neuropathogenesis-coinfections"]},
+    {"title":"A rare presentation of a 17-year-old female with primary colon lymphoma, presenting as intussusception: a case report","authors":"Uledi MA, Mvugalo AA, Nyondo HC, Kashabano JJ, Mashaka AB, Lugina EL","year":"2026","journal":"Ann Med Surg (Lond). 2026 May 14;88(6):3658-3662","doi":"10.1097/MS9.0000000000005139","pubmed":"PMID: 42254171; PMCID: PMC13236291","program":"KEAAP","topic":"Lymphoma","country":"Tanzania"},
+    {"title":"Insights Into Kaposi Sarcoma-Associated Herpesvirus-Specific Humoral Responses","authors":"Yalcin D, Eymard ED, Kiran K, Kibanga W, Liu Z, Wood C, Tso FY","year":"2025","journal":"J Med Virol. 2025 Sep;97(9):e70597","doi":"10.1002/jmv.70597","pubmed":"PMID: 40916576","program":"KEAAP","topic":"KSHV","country":"Multi-country"},
+    {"title":"Primary Orbital Extranodal Natural Killer/T-Cell Lymphoma in a Young African Male: A Case Report","authors":"Pupwe G, Julius P, Mumba C, Guobin K, Munsaka S, Ngalamika O","year":"2026","journal":"Case Rep Oncol. 2026 Jan 2;19(1):211-217","doi":"10.1159/000550181","pubmed":"PMID: 41613514; PMCID: PMC12851611","program":"KEAAP","topic":"Lymphoma","country":"Zambia"},
+    {"title":"CD4 and CD8 T-cell lymphocytes from penile squamous cell carcinoma tumors are more differentiated with higher PD-1 expression compared to lymphocytes in peripheral circulation","authors":"Mumba C, Mwale NK, Mapulanga V, Ngalamika O","year":"2026","journal":"Immunol Lett. 2026 Feb;277:107099","doi":"DOI not added","pubmed":"PubMed not added","program":"KEAAP","topic":"Penile cancer","country":"Zambia"},
+    {"title":"Low yield of pathological lymph node metastasis among patients with invasive penile squamous cell carcinoma in the context of high HIV burden: evidence from a prospective cohort study in Zambia","authors":"Mapulanga V, Ngalamika O, Mumba C, Muhimbe Z, Pettaway CA, Bowa K, Sinkala E","year":"2026","journal":"Front Urol. 2026 Feb 13;6:1727689","doi":"DOI not added","pubmed":"PubMed not added","program":"KEAAP","topic":"Penile cancer","country":"Zambia"},
+    {"title":"Smoking and presence of human papillomavirus correlates with lymphocyte density in the stroma of penile squamous cell carcinoma","authors":"Mumba C, Mapulanga V, Mwale NK, Ngalamika O","year":"2025","journal":"Front Oncol. 2025 Mar 31;15:1568764","doi":"DOI not added","pubmed":"PubMed not added","program":"KEAAP","topic":"Penile cancer","country":"Zambia"},
+    {"title":"Presence of Kaposi Sarcoma–Associated Herpesvirus Tissue Reservoirs in Seronegative Postmortem Cases From Zambia","authors":"Kibanga W, Lai CY, Julius P, Kang G, Siyumbwa SN, Himwaze C, Mucheleng’anga LA, West JT, Wood C, Tso FY","year":"2026","journal":"The Journal of Infectious Diseases. 2026 Nov 16;jiag560. Advance online publication","doi":"10.1093/infdis/jiag560","pmid":"43038355","pmcid":"","program":"Consortium collaboration","topic":"KSHV","country":"Zambia","type":"Journal article"},
+    {"title":"Absence of tissue evidence for Kaposi sarcoma-associated herpesvirus in osteosarcomna from a KSHV-endemic African setting","authors":"Lidenge SJ, Rukoijo S, Mbezi M, Kibanga WA, Tarimo QG, Ngowi JR, Siyumbwa SN, Mlole AT, Munema A, Kweyamba BB, Kessy G, Noah H, Ernesti Z, Mwaiselage J, West JT, Wood C, Tso FY","year":"2026","journal":"Infectious Agents and Cancer. 2026 Nov 2. Advance online publication (brief report)","doi":"10.1186/s13027-026-00821-z","pmid":"","pmcid":"","program":"KEAAP","topic":"KSHV","country":"Tanzania","type":"Journal article"},
+    {"title":"Abstract C013: Uncovering bacterial taxa associated with ocular surface squamous neoplasia (OSSN) through 16s rRNA gene sequencing","authors":"Kugel K, Julius P, Siyumbwa SN, Maate F, Moonga P, Kang G, Kaile T, West JT, Wood C, Fernando SC, Angeletti PC","year":"2025","journal":"Cancer Epidemiology, Biomarkers & Prevention. 2025 Sep 18;34(9 Suppl):C013. Published conference abstract","doi":"10.1158/1538-7755.disp25-c013","pmid":"","pmcid":"","program":"Consortium collaboration","topic":"OSSN","country":"Zambia","type":"Published conference abstract"},
+    {"title":"Cellular Tropism and Viral Genetics in Appendix Tissue Reservoirs of Subtype C HIV-1–Infected Aviremic Persons","authors":"Liu Z, Julius P, Yalcin D, Kang G, Himwaze CM, Mucheleng’anga LA, Del Valle L, West JT, Wood C","year":"2025","journal":"The Journal of Infectious Diseases. 2025 Jul;232(1):90–100","doi":"10.1093/infdis/jiaf201","pmid":"40279384","pmcid":"PMC12308663","program":"ZAMDAPP","topic":"HIV reservoirs","country":"Zambia","type":"Journal article","categoryIds":["hiv-neuropathogenesis-coinfections"]},
+    {"title":"Outcome markers of ART-treated HIV+ patients with early stage Kaposi’s sarcoma","authors":"Ngalamika O, Tso FY, Lidenge S, Munsaka S, Shea D, Wood C, West J","year":"2020","journal":"PLOS ONE. 2020 Jul 7;15(7):e0235865","doi":"10.1371/journal.pone.0235865","pmid":"32634155","pmcid":"PMC7340279","program":"ZAMDAPP","topic":"Kaposi sarcoma","country":"Zambia","type":"Journal article","categoryIds":["ks-hiv-treatment-outcomes"]}
   ],
   news: [
     { title: "KEAAP progress shared at AORTIC 2025", type: "Dissemination", date: "2025", summary: "KEAAP progress and impact were communicated during the AORTIC meeting held in Tunisia in October 2025." },
@@ -1160,29 +1165,33 @@ const INVESTIGATOR_PROFILES = {
         "type": "Journal article"
       },
       {
-        "title": "Co-infection and co-localization of Kaposi sarcoma-associated herpesvirus and Epstein-Barr virus in HIV-associated Kaposi sarcoma: a case report",
-        "authors": "Julius, P., Kang, G., Siyumbwa, S., Musumali, J., Tso, F. Y., Ngalamika, O., Kaile, T., Maate, F., Moonga, P., West, J. T., and Angeletti, P.",
+        "title": "Co-infection and Co-localization of Kaposi sarcoma-associated herpesvirus and Epstein-Barr virus in HIV-Associated Kaposi Sarcoma: A Case Report",
+        "authors": "Julius P, Kang G, Siyumbwa S, Musumali J, Tso FY, Ngalamika O, Kaile T, Maate F, Moonga P, West JT, Angeletti P, Wood C",
         "year": "2023",
         "journal": "Frontiers in Cellular and Infection Microbiology",
         "volume": "13",
         "pages": "1270935",
-        "type": "Journal article"
+        "type": "Journal article",
+        "url": "https://doi.org/10.3389/fcimb.2023.1270935",
+        "doi": "10.3389/fcimb.2023.1270935"
       },
       {
-        "title": "Systematic post-mortem analysis of brain tissue from an HIV-1 Subtype C viremic decedent revealed a paucity of infection and pathology",
-        "authors": "Musumali, J., Julius, P., Siyumbwa, S. N., Yalcin, D., Kang, G., Munsaka, S., West, J. T., and Wood, C.",
+        "title": "Systematic post-mortem analysis of brain tissue from an HIV-1 subtype C viremic decedent revealed a paucity of infection and pathology",
+        "authors": "Musumali J, Julius P, Siyumbwa SN, Yalcin D, Kang G, Munsaka S, West JT, Wood C",
         "year": "2022",
         "journal": "Journal of NeuroVirology",
         "volume": "28",
         "issue": "4",
         "pages": "527–536",
-        "type": "Journal article"
+        "type": "Journal article",
+        "url": "https://doi.org/10.1007/s13365-022-01099-8",
+        "doi": "10.1007/s13365-022-01099-8"
       }
     ]
   },
   "watson-zulu": {
     "name": "Watson Zulu",
-    "professionalTitle": "CHE Co-Principal Investigator",
+    "professionalTitle": "Medical Statistician, Epidemiologist and Data Manager",
     "additionalGroups": [
       "AMTRIP",
       "AMTRIP Alumni"
@@ -1192,6 +1201,53 @@ const INVESTIGATOR_PROFILES = {
         "role": "Alumni Fellow",
         "program": "AMTRIP",
         "href": "training.html?program=AMTRIP#fellows-directory"
+      }
+    ],
+    "affiliation": "Cancer Diseases Hospital, Lusaka",
+    "country": "Zambia",
+    "orcid": "0000-0002-1907-6625",
+    "image": "assets/img/watson-zulu-portrait.webp",
+    "qualifications": "MSc (Medical Statistics), University of Zambia (2022–2024); Bachelor of Education (Mathematics), Mukuba University (2013–2016)",
+    "biography": "Watson Zulu is a medical statistician, epidemiologist and Data Manager at Cancer Diseases Hospital in Lusaka, Zambia. An AMTRIP Alumni Fellow and Co-Principal Investigator of the CHE pilot project, he holds an MSc in Medical Statistics from the University of Zambia and a Bachelor of Education in Mathematics from Mukuba University. His work includes oncology research data management, REDCap database development, data quality assurance, statistical modelling and the analysis of clinical and public health data. He has experience supporting multidisciplinary cancer research, scientific writing, and retrospective and prospective studies.",
+    "interests": [
+      "Cancer epidemiology",
+      "Hepatitis B and infectious disease epidemiology",
+      "Biostatistics and health outcomes research",
+      "Survival analysis and disease progression modelling",
+      "Clinical and research data management"
+    ],
+    "publicationSource": "Selected publications verified against journal and bibliographic records; author lists follow published records.",
+    "publications": [
+      {
+        "title": "The impact of HIV and antiretroviral therapy on cervical cancer burden in Zambia: a modelling study",
+        "authors": "John Andoh, Herbert Kapesa, Susan Citonje Msadabwe, Albert Manasyan, Paul Kamfwa, Watson Zulu, Cliff Kerr, Matthias Egger, Eliane Rohner, Robyn Stuart, and Cari van Schalkwyk",
+        "journal": "Scientific Reports",
+        "year": "2026",
+        "volume": "16",
+        "pages": "32260",
+        "type": "Journal article",
+        "url": "https://doi.org/10.1038/s41598-026-67046-3"
+      },
+      {
+        "title": "Changes in cervical cancer stage at diagnosis in Zambia over 15 years",
+        "authors": "Rongyi Wu, Mulele Kalima, Susan Msadabwe, Catherine Mwaba, Fred Ng’uni, Zulu Watson, Paul Kamfwa, Simoonga Chonga, Kennedy Lishimpi, Batya Elul, and Amr S. Soliman",
+        "journal": "Cancer Causes & Control",
+        "year": "2026",
+        "volume": "37",
+        "issue": "4",
+        "pages": "65",
+        "type": "Journal article",
+        "url": "https://doi.org/10.1007/s10552-025-02111-2"
+      },
+      {
+        "title": "The use a virtual interactive system to enhance gynecologic oncology multi-disciplinary care in Zambia",
+        "authors": "Katerina Pattee, Susan Msadabwe, Krista Pfaendler, Songwe Mupeta, Emily Lishimpi, Wila Zambezi, Charity Sinkala, Mercy Chipampe, Mutinta Nteeni, Sydney Jere, Mukatimui Kalima-Munalula, Paul Kamfwa, Mulindi Mwanahamuntu, Groesbeck Parham, Watson Zulu, Bernadette Njala, and Dorothy Lombe",
+        "journal": "Journal of Cancer Policy",
+        "year": "2021",
+        "volume": "29",
+        "pages": "100298",
+        "type": "Journal article",
+        "url": "https://doi.org/10.1016/j.jcpo.2021.100298"
       }
     ]
   },
@@ -1285,7 +1341,7 @@ const INVESTIGATOR_PROFILES = {
         "url": "https://doi.org/10.1371/journal.pone.0254177"
       },
       {
-        "title": "Outcome markers of ART-treated HIV+ patients with early stage Kaposi's sarcoma",
+        "title": "Outcome markers of ART-treated HIV+ patients with early stage Kaposi’s sarcoma",
         "authors": "Ngalamika O, Tso FY, Lidenge S, Munsaka S, Shea D, Wood C, West J",
         "journal": "PLOS ONE",
         "year": "2020",
@@ -1293,7 +1349,8 @@ const INVESTIGATOR_PROFILES = {
         "issue": "7",
         "pages": "e0235865",
         "type": "Journal article",
-        "url": "https://doi.org/10.1371/journal.pone.0235865"
+        "url": "https://doi.org/10.1371/journal.pone.0235865",
+        "doi": "10.1371/journal.pone.0235865"
       }
     ]
   },
@@ -1432,209 +1489,221 @@ const INVESTIGATOR_PROFILES = {
     "image": "assets/img/stepfanie-siyumbwa.webp",
     "displayName": "Stepfanie Namatama Siyumbwa",
     "professionalTitle": "Biostatistician and Co-Director, Data Management and Integration Core",
-    "qualifications": "MPH (Biostatistics), Master of Applied Science (Research), BSc (Biotechnology)",
+    "qualifications": "Master of Public Health (concentration in Biostatistics), Master of Applied Science (Research), BSc (Biotechnology)",
     "biography": "Stepfanie Namatama Siyumbwa is a biostatistician and global health researcher serving as Co-Director of the KEAAP Data Management and Integration Core in Zambia. She holds a Master of Public Health with a concentration in Biostatistics from the University of Nebraska Medical Center and a Master of Applied Science by Research from UCSI University. Her research focuses on HIV-associated malignancies, cancer epidemiology, survival analysis and health disparities in sub-Saharan Africa. She combines expertise in quantitative methods, clinical research, digital pathology and research data infrastructure. As a Fogarty AMTRIP fellow, she is committed to research capacity strengthening, mentorship and evidence-based cancer care.",
     "interests": [
-        "HIV-associated cancer epidemiology",
-        "Social determinants of cancer risk and outcomes",
-        "Implementation science and integrated HIV–cancer care",
-        "Digital pathology and research informatics",
-        "Biostatistics and research data management",
-        "Global health and research capacity strengthening"
+      "HIV-associated cancer epidemiology",
+      "Social determinants of cancer risk and outcomes",
+      "Implementation science and integrated HIV–cancer care",
+      "Digital pathology and research informatics",
+      "Biostatistics and research data management",
+      "Global health and research capacity strengthening"
     ],
     "publications": [
-        {
-            "authors": "Lidenge, Salum J; Rukoijo, Siime; Mbezi, Mariam; Kibanga, Wema A; Tarimo, Queen G; Ngowi, John R; Siyumbwa, Stepfanie N; Mlole, Angela T; Munema, Asafu; Kweyamba, Brenda B",
-            "title": "Absence of tissue evidence for Kaposi sarcoma-associated herpesvirus in osteosarcomna from a KSHV-endemic African setting",
-            "journal": "Infectious Agents and Cancer",
-            "year": "2026",
-            "volume": "",
-            "issue": "",
-            "pages": "",
-            "type": "Journal article"
-        },
-        {
-            "authors": "Kibanga, Wema; Lai, Chia Yu; Julius, Peter; Kang, Guobin; Siyumbwa, Stepfanie N; Himwaze, Cordelia; Mucheleng’anga, Luchenga A; West, John T; Wood, Charles; Tso, For Yue",
-            "title": "Presence of Kaposi Sarcoma-Associated Herpesvirus tissue reservoirs in seronegative postmortem cases from Zambia",
-            "journal": "The Journal of Infectious Diseases",
-            "year": "2026",
-            "volume": "",
-            "issue": "",
-            "pages": "jiag560",
-            "type": "Journal article"
-        },
-        {
-            "authors": "Siyumbwa, Stepfanie N; Julius, Peter; Nkhata, Tabitha; Chilyabanyama, Obvious N; Mengist, Abraham; Haynatzki, Gleb; Wood, Charles",
-            "title": "Ocular Surface Squamous Neoplasia (OSSN) Risk Factors in Lusaka, Zambia: The Role of HIV and Socioeconomic Status",
-            "journal": "",
-            "year": "2025",
-            "volume": "",
-            "issue": "",
-            "pages": "",
-            "type": "Research output (publication status unconfirmed)"
-        },
-        {
-            "authors": "Kugel, Ken; Julius, Peter; Siyumbwa, Stepfanie N; Maate, Fred; Moonga, Phyllis; Kang, Guobin; Kaile, Trevor; West, John T; Wood, Charles; Fernando, Samodha",
-            "title": "Abstract C013: Uncovering bacterial taxa associated with ocular surface squamous neoplasia (OSSN) through 16s rRNA gene sequencing",
-            "journal": "Cancer Epidemiology, Biomarkers & Prevention",
-            "year": "2025",
-            "volume": "34",
-            "issue": "9_Supplement",
-            "pages": "C013-C013",
-            "type": "Conference abstract"
-        },
-        {
-            "authors": "Morapelo, Amogelang; Julius, Peter D; Munachonga, Elijah M; Siyumbwa, Stepfanie N; Moonga, Phyllis",
-            "title": "Accuracy of diagnosing early ocular surface squamous neoplasia using methylene blue in Zambia",
-            "journal": "African Vision and Eye Health",
-            "year": "2024",
-            "volume": "83",
-            "issue": "1",
-            "pages": "897",
-            "type": "Journal article"
-        },
-        {
-            "authors": "Kibanga, Wema; Julius, Peter; Siyumbwa, Stepfanie",
-            "title": "Impact of HIV-1 Infection on Kaposi Sarcoma-Associated Herpesvirus Tissue and Cellular Reservoirs: A Postmortem Study",
-            "journal": "",
-            "year": "2024",
-            "volume": "",
-            "issue": "",
-            "pages": "",
-            "type": "Research output (publication status unconfirmed)"
-        },
-        {
-            "authors": "Balachandran, Abbirami; Choi, Sy Bing; Beata, Morak-Młodawska; Małgorzata, Jeleń; Froemming, Gabriele RA; Lavilla Jr, Charlie A; Billacura, Merell P; Siyumbwa, Stepfanie N; Okechukwu, Patrick N",
-            "title": "Antioxidant, wound healing potential and in silico assessment of naringin, eicosane and octacosane",
-            "journal": "Molecules",
-            "year": "2023",
-            "volume": "28",
-            "issue": "3",
-            "pages": "1043",
-            "type": "Journal article"
-        },
-        {
-            "authors": "Balachandran, Abbirami; Siyumbwa, Stepfanie N; Froemming, Gabriele RA; Beata, Morak-Młodawska; Małgorzata, Jeleń; Lavilla Jr, Charlie A; Billacura, Merell P; Okechukwu, Patrick N",
-            "title": "In vitro antioxidant and fibroblast migration activities of fractions eluded from dichloromethane leaf extract of Marantodes pumilum",
-            "journal": "Life",
-            "year": "2023",
-            "volume": "13",
-            "issue": "6",
-            "pages": "1409",
-            "type": "Journal article"
-        },
-        {
-            "authors": "Julius, Peter; Siyumbwa, Stepfanie N; Maate, Fred; Moonga, Phyllis; Kang, Guobin; Kaile, Trevor; West, John T; Wood, Charles; Angeletti, Peter C",
-            "title": "Yes-associated protein-1 overexpression in ocular surface squamous neoplasia; a potential diagnostic marker and therapeutic target",
-            "journal": "Frontiers in Oncology",
-            "year": "2023",
-            "volume": "13",
-            "issue": "",
-            "pages": "1213426",
-            "type": "Journal article"
-        },
-        {
-            "authors": "Julius, Peter; Kang, Guobin; Siyumbwa, Stepfanie; Musumali, Jane; Tso, For Yue; Ngalamika, Owen; Kaile, Trevor; Maate, Fred; Moonga, Phyllis; West, John T",
-            "title": "Co-infection and co-localization of Kaposi sarcoma-associated herpesvirus and Epstein-Barr virus in HIV-associated Kaposi sarcoma: a case report",
-            "journal": "Frontiers in Cellular and Infection Microbiology",
-            "year": "2023",
-            "volume": "13",
-            "issue": "",
-            "pages": "1270935",
-            "type": "Journal article"
-        },
-        {
-            "authors": "Musumali, Jane; Julius, Peter; Siyumbwa, Stepfanie N; Yalcin, Dicle; Kang, Guobin; Munsaka, Sody; West, John T; Wood, Charles",
-            "title": "Systematic post-mortem analysis of brain tissue from an HIV-1 subtype C viremic decedent revealed a paucity of infection and pathology",
-            "journal": "Journal of neurovirology",
-            "year": "2022",
-            "volume": "28",
-            "issue": "4",
-            "pages": "527-536",
-            "type": "Journal article"
-        },
-        {
-            "authors": "Julius, Peter; Siyumbwa, Stepfanie N; Moonga, Phyllis; Maate, Fred; Kaile, Trevor; Haynatski, Gleb; Minhas, Veenu; Snow, Jazmine; Peterson, Kerstin; Gihozo, Patience",
-            "title": "Epstein–barr virus, but not human papillomavirus, is associated with preinvasive and invasive ocular surface squamous neoplasias in Zambian patients",
-            "journal": "Frontiers in oncology",
-            "year": "2022",
-            "volume": "12",
-            "issue": "",
-            "pages": "864066",
-            "type": "Journal article"
-        },
-        {
-            "authors": "Maate, Fred; Julius, Peter; Siyumbwa, Stepfanie; Pinder, Leeya; Kaile, Trevor; Mwanahamuntu, Mulindi; Parham, Groesbeck",
-            "title": "High-risk human papillomavirus-associated vulvar neoplasia among women living with human immunodeficiency virus in Zambia",
-            "journal": "African Journal of Laboratory Medicine",
-            "year": "2022",
-            "volume": "11",
-            "issue": "1",
-            "pages": "1563",
-            "type": "Journal article"
-        },
-        {
-            "authors": "Shilika, Edgar P; Mwale, Maurice; Siyumbwa, Stepfanie N; Julius, Peter",
-            "title": "Kristen rat sarcoma viral oncogene mutations in colorectal carcinomas at the university teaching hospital in Lusaka, Zambia",
-            "journal": "Medical Journal of Zambia",
-            "year": "2022",
-            "volume": "49",
-            "issue": "2",
-            "pages": "128-137",
-            "type": "Journal article"
-        },
-        {
-            "authors": "Julius, Peter; Siyumbwa, Stepfanie N; Moonga, Phyllis; Maate, Fred; Kaile, Trevor; Kang, Guobin; West, John T; Wood, Charles; Angeletti, Peter C",
-            "title": "Clinical and pathologic presentation of primary ocular surface tumors among Zambians",
-            "journal": "Ocular oncology and pathology",
-            "year": "2021",
-            "volume": "7",
-            "issue": "2",
-            "pages": "108-120",
-            "type": "Journal article"
-        },
-        {
-            "authors": "Amadi, Beatrice; Zyambo, Kanekwa; Chandwe, Kanta; Besa, Ellen; Mulenga, Chola; Mwakamui, Simutanyi; Siyumbwa, Stepfanie; Croft, Sophie; Banda, Rose; Chipunza, Miyoba",
-            "title": "Adaptation of the small intestine to microbial enteropathogens in Zambian children with stunting",
-            "journal": "Nature Microbiology",
-            "year": "2021",
-            "volume": "6",
-            "issue": "4",
-            "pages": "445-454",
-            "type": "Journal article"
-        },
-        {
-            "authors": "Siyumbwa, Stepfanie; Ekeuku, Sophia; Amini, Farahnaz; Emerald, Naw; Sharma, Deepali; Okechukwu, Patrick",
-            "title": "Wound healing and antibacterial activities of 2-Pentadecanone in streptozotocin-induced Type 2 diabetic rats.",
-            "journal": "Pharmacognosy Magazine",
-            "year": "2019",
-            "volume": "15",
-            "issue": "62",
-            "pages": "71-71",
-            "type": "Journal article"
-        },
-        {
-            "authors": "Ogechi Ekeuku, Sophia; Nwabueze Okechukwu, Patrick; Akyirem Akowoah, Gabriel; Swee Sen, Teo; Namatama Siyumbwa, Stepfanie; Ruth Anisah Froemming, Gabriele",
-            "title": "Plasma glucose lowering activity of palmatine and its effect on liver, kidney and antioxidant enzymes parameters in STZ induced diabetic rat model",
-            "journal": "Current Bioactive Compounds",
-            "year": "2015",
-            "volume": "11",
-            "issue": "4",
-            "pages": "256-263",
-            "type": "Journal article"
-        },
-        {
-            "authors": "Okechukwu, Patrick; Siyumbwa, Stepfanie; Nomishan, Ngizan",
-            "title": "In vivo Anti‐ulcer and Antioxidant Enzyme Effect of Partially Purified Leaf Extract from Labisia Pumila in Indomethacin‐Induced Ulcer Animal Model (LB585)",
-            "journal": "The FASEB Journal",
-            "year": "2014",
-            "volume": "28",
-            "issue": "",
-            "pages": "LB585",
-            "type": "Conference abstract"
-        }
+      {
+        "authors": "Lidenge SJ, Rukoijo S, Mbezi M, Kibanga WA, Tarimo QG, Ngowi JR, Siyumbwa SN, Mlole AT, Munema A, Kweyamba BB, Kessy G, Noah H, Ernesti Z, Mwaiselage J, West JT, Wood C, Tso FY",
+        "title": "Absence of tissue evidence for Kaposi sarcoma-associated herpesvirus in osteosarcomna from a KSHV-endemic African setting",
+        "journal": "Infectious Agents and Cancer",
+        "year": "2026",
+        "volume": "",
+        "issue": "",
+        "pages": "",
+        "type": "Journal article — advance online publication",
+        "url": "https://doi.org/10.1186/s13027-026-00821-z",
+        "doi": "10.1186/s13027-026-00821-z"
+      },
+      {
+        "authors": "Kibanga W, Lai CY, Julius P, Kang G, Siyumbwa SN, Himwaze C, Mucheleng’anga LA, West JT, Wood C, Tso FY",
+        "title": "Presence of Kaposi Sarcoma–Associated Herpesvirus Tissue Reservoirs in Seronegative Postmortem Cases From Zambia",
+        "journal": "The Journal of Infectious Diseases",
+        "year": "2026",
+        "volume": "",
+        "issue": "",
+        "pages": "jiag560",
+        "type": "Journal article — advance online publication",
+        "url": "https://doi.org/10.1093/infdis/jiag560",
+        "doi": "10.1093/infdis/jiag560"
+      },
+      {
+        "authors": "Siyumbwa, Stepfanie N; Julius, Peter; Nkhata, Tabitha; Chilyabanyama, Obvious N; Mengist, Abraham; Haynatzki, Gleb; Wood, Charles",
+        "title": "Ocular Surface Squamous Neoplasia (OSSN) Risk Factors in Lusaka, Zambia: The Role of HIV and Socioeconomic Status",
+        "journal": "",
+        "year": "2025",
+        "volume": "",
+        "issue": "",
+        "pages": "",
+        "type": "Research output (publication status unconfirmed)"
+      },
+      {
+        "authors": "Kugel K, Julius P, Siyumbwa SN, Maate F, Moonga P, Kang G, Kaile T, West JT, Wood C, Fernando SC, Angeletti PC",
+        "title": "Abstract C013: Uncovering bacterial taxa associated with ocular surface squamous neoplasia (OSSN) through 16s rRNA gene sequencing",
+        "journal": "Cancer Epidemiology, Biomarkers & Prevention",
+        "year": "2025",
+        "volume": "34",
+        "issue": "9 Suppl",
+        "pages": "C013",
+        "type": "Published conference abstract",
+        "url": "https://doi.org/10.1158/1538-7755.disp25-c013",
+        "doi": "10.1158/1538-7755.disp25-c013"
+      },
+      {
+        "authors": "Morapelo, Amogelang; Julius, Peter D; Munachonga, Elijah M; Siyumbwa, Stepfanie N; Moonga, Phyllis",
+        "title": "Accuracy of diagnosing early ocular surface squamous neoplasia using methylene blue in Zambia",
+        "journal": "African Vision and Eye Health",
+        "year": "2024",
+        "volume": "83",
+        "issue": "1",
+        "pages": "897",
+        "type": "Journal article"
+      },
+      {
+        "authors": "Kibanga, Wema; Julius, Peter; Siyumbwa, Stepfanie",
+        "title": "Impact of HIV-1 Infection on Kaposi Sarcoma-Associated Herpesvirus Tissue and Cellular Reservoirs: A Postmortem Study",
+        "journal": "",
+        "year": "2024",
+        "volume": "",
+        "issue": "",
+        "pages": "",
+        "type": "Research output (publication status unconfirmed)"
+      },
+      {
+        "authors": "Balachandran, Abbirami; Choi, Sy Bing; Beata, Morak-Młodawska; Małgorzata, Jeleń; Froemming, Gabriele RA; Lavilla Jr, Charlie A; Billacura, Merell P; Siyumbwa, Stepfanie N; Okechukwu, Patrick N",
+        "title": "Antioxidant, wound healing potential and in silico assessment of naringin, eicosane and octacosane",
+        "journal": "Molecules",
+        "year": "2023",
+        "volume": "28",
+        "issue": "3",
+        "pages": "1043",
+        "type": "Journal article"
+      },
+      {
+        "authors": "Balachandran, Abbirami; Siyumbwa, Stepfanie N; Froemming, Gabriele RA; Beata, Morak-Młodawska; Małgorzata, Jeleń; Lavilla Jr, Charlie A; Billacura, Merell P; Okechukwu, Patrick N",
+        "title": "In vitro antioxidant and fibroblast migration activities of fractions eluded from dichloromethane leaf extract of Marantodes pumilum",
+        "journal": "Life",
+        "year": "2023",
+        "volume": "13",
+        "issue": "6",
+        "pages": "1409",
+        "type": "Journal article"
+      },
+      {
+        "authors": "Julius, Peter; Siyumbwa, Stepfanie N; Maate, Fred; Moonga, Phyllis; Kang, Guobin; Kaile, Trevor; West, John T; Wood, Charles; Angeletti, Peter C",
+        "title": "Yes-associated protein-1 overexpression in ocular surface squamous neoplasia; a potential diagnostic marker and therapeutic target",
+        "journal": "Frontiers in Oncology",
+        "year": "2023",
+        "volume": "13",
+        "issue": "",
+        "pages": "1213426",
+        "type": "Journal article"
+      },
+      {
+        "authors": "Julius P, Kang G, Siyumbwa S, Musumali J, Tso FY, Ngalamika O, Kaile T, Maate F, Moonga P, West JT, Angeletti P, Wood C",
+        "title": "Co-infection and Co-localization of Kaposi sarcoma-associated herpesvirus and Epstein-Barr virus in HIV-Associated Kaposi Sarcoma: A Case Report",
+        "journal": "Frontiers in Cellular and Infection Microbiology",
+        "year": "2023",
+        "volume": "13",
+        "issue": "",
+        "pages": "1270935",
+        "type": "Journal article",
+        "url": "https://doi.org/10.3389/fcimb.2023.1270935",
+        "doi": "10.3389/fcimb.2023.1270935"
+      },
+      {
+        "authors": "Musumali J, Julius P, Siyumbwa SN, Yalcin D, Kang G, Munsaka S, West JT, Wood C",
+        "title": "Systematic post-mortem analysis of brain tissue from an HIV-1 subtype C viremic decedent revealed a paucity of infection and pathology",
+        "journal": "Journal of neurovirology",
+        "year": "2022",
+        "volume": "28",
+        "issue": "4",
+        "pages": "527-536",
+        "type": "Journal article",
+        "url": "https://doi.org/10.1007/s13365-022-01099-8",
+        "doi": "10.1007/s13365-022-01099-8"
+      },
+      {
+        "authors": "Julius P, Siyumbwa SN, Moonga P, Maate F, Kaile T, Haynatski G, Minhas V, Snow J, Peterson K, Gihozo P, Streeter S, Kaur S, Evans A, Gonzalez D, Samwel K, Kang G, West JT, Wood C, Angeletti PC",
+        "title": "Epstein-Barr Virus, But Not Human Papillomavirus, Is Associated With Preinvasive and Invasive Ocular Surface Squamous Neoplasias in Zambian Patients",
+        "journal": "Frontiers in oncology",
+        "year": "2022",
+        "volume": "12",
+        "issue": "",
+        "pages": "864066",
+        "type": "Journal article",
+        "url": "https://doi.org/10.3389/fonc.2022.864066",
+        "doi": "10.3389/fonc.2022.864066"
+      },
+      {
+        "authors": "Maate, Fred; Julius, Peter; Siyumbwa, Stepfanie; Pinder, Leeya; Kaile, Trevor; Mwanahamuntu, Mulindi; Parham, Groesbeck",
+        "title": "High-risk human papillomavirus-associated vulvar neoplasia among women living with human immunodeficiency virus in Zambia",
+        "journal": "African Journal of Laboratory Medicine",
+        "year": "2022",
+        "volume": "11",
+        "issue": "1",
+        "pages": "1563",
+        "type": "Journal article"
+      },
+      {
+        "authors": "Shilika, Edgar P; Mwale, Maurice; Siyumbwa, Stepfanie N; Julius, Peter",
+        "title": "Kristen rat sarcoma viral oncogene mutations in colorectal carcinomas at the university teaching hospital in Lusaka, Zambia",
+        "journal": "Medical Journal of Zambia",
+        "year": "2022",
+        "volume": "49",
+        "issue": "2",
+        "pages": "128-137",
+        "type": "Journal article"
+      },
+      {
+        "authors": "Julius, Peter; Siyumbwa, Stepfanie N; Moonga, Phyllis; Maate, Fred; Kaile, Trevor; Kang, Guobin; West, John T; Wood, Charles; Angeletti, Peter C",
+        "title": "Clinical and pathologic presentation of primary ocular surface tumors among Zambians",
+        "journal": "Ocular oncology and pathology",
+        "year": "2021",
+        "volume": "7",
+        "issue": "2",
+        "pages": "108-120",
+        "type": "Journal article"
+      },
+      {
+        "authors": "Amadi, Beatrice; Zyambo, Kanekwa; Chandwe, Kanta; Besa, Ellen; Mulenga, Chola; Mwakamui, Simutanyi; Siyumbwa, Stepfanie; Croft, Sophie; Banda, Rose; Chipunza, Miyoba",
+        "title": "Adaptation of the small intestine to microbial enteropathogens in Zambian children with stunting",
+        "journal": "Nature Microbiology",
+        "year": "2021",
+        "volume": "6",
+        "issue": "4",
+        "pages": "445-454",
+        "type": "Journal article"
+      },
+      {
+        "authors": "Siyumbwa, Stepfanie; Ekeuku, Sophia; Amini, Farahnaz; Emerald, Naw; Sharma, Deepali; Okechukwu, Patrick",
+        "title": "Wound healing and antibacterial activities of 2-Pentadecanone in streptozotocin-induced Type 2 diabetic rats.",
+        "journal": "Pharmacognosy Magazine",
+        "year": "2019",
+        "volume": "15",
+        "issue": "62",
+        "pages": "71-71",
+        "type": "Journal article"
+      },
+      {
+        "authors": "Ogechi Ekeuku, Sophia; Nwabueze Okechukwu, Patrick; Akyirem Akowoah, Gabriel; Swee Sen, Teo; Namatama Siyumbwa, Stepfanie; Ruth Anisah Froemming, Gabriele",
+        "title": "Plasma glucose lowering activity of palmatine and its effect on liver, kidney and antioxidant enzymes parameters in STZ induced diabetic rat model",
+        "journal": "Current Bioactive Compounds",
+        "year": "2015",
+        "volume": "11",
+        "issue": "4",
+        "pages": "256-263",
+        "type": "Journal article"
+      },
+      {
+        "authors": "Okechukwu, Patrick; Siyumbwa, Stepfanie; Nomishan, Ngizan",
+        "title": "In vivo Anti‐ulcer and Antioxidant Enzyme Effect of Partially Purified Leaf Extract from Labisia Pumila in Indomethacin‐Induced Ulcer Animal Model (LB585)",
+        "journal": "The FASEB Journal",
+        "year": "2014",
+        "volume": "28",
+        "issue": "",
+        "pages": "LB585",
+        "type": "Conference abstract"
+      }
     ]
-},
+  },
   "chacha-mwita": {
     "name": "Chacha Mwita",
     "affiliation": "Ocean Road Cancer Institute",
@@ -1723,14 +1792,15 @@ const INVESTIGATOR_PROFILES = {
       },
       {
         "title": "Epstein-Barr Virus, But Not Human Papillomavirus, Is Associated With Preinvasive and Invasive Ocular Surface Squamous Neoplasias in Zambian Patients",
-        "authors": "Julius P, Siyumbwa SN, Moonga P, Maate F, Kaile T, et al.",
+        "authors": "Julius P, Siyumbwa SN, Moonga P, Maate F, Kaile T, Haynatski G, Minhas V, Snow J, Peterson K, Gihozo P, Streeter S, Kaur S, Evans A, Gonzalez D, Samwel K, Kang G, West JT, Wood C, Angeletti PC",
         "journal": "Frontiers in Oncology",
         "year": "2022",
         "volume": "12",
         "issue": "",
         "pages": "864066",
         "type": "Journal article",
-        "url": "https://doi.org/10.3389/fonc.2022.864066"
+        "url": "https://doi.org/10.3389/fonc.2022.864066",
+        "doi": "10.3389/fonc.2022.864066"
       },
       {
         "title": "Clinical and Pathologic Presentation of Primary Ocular Surface Tumors among Zambians",
@@ -1912,14 +1982,16 @@ SITE_DATA.fellowDirectory = [
   {
     "name": "Watson Zulu",
     "program": "AMTRIP",
-    "country": "",
-    "affiliation": "",
+    "country": "Zambia",
+    "affiliation": "Cancer Diseases Hospital, Lusaka",
     "status": "Alumni",
     "cohort": "",
-    "orcid": "",
-    "image": "",
+    "orcid": "0000-0002-1907-6625",
+    "image": "assets/img/watson-zulu-portrait.webp",
     "approved": true,
-    "photoApproved": false
+    "photoApproved": true,
+    "qualifications": "MSc (Medical Statistics), University of Zambia (2022–2024); Bachelor of Education (Mathematics), Mukuba University (2013–2016)",
+    "interests": "Cancer epidemiology; Hepatitis B and infectious disease epidemiology; Biostatistics and health outcomes research; Survival analysis and disease progression modelling; Clinical and research data management"
   }
 ];
 

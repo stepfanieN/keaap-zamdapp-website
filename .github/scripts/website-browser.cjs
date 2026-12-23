@@ -146,6 +146,28 @@ async function main() {
               await page.locator('#fellows-filter select[data-filter="status"]').selectOption('');
               await page.locator('#fellows-filter select[data-filter="program"]').selectOption('');
             }
+            if (file === 'publications.html') {
+              const publications=page.locator('#publication-results .publication-card:visible');
+              if (await publications.count()!==32)
+                record(errors,phase,'Updated publication database count incorrect');
+              const search=page.locator('#publication-search');
+              await search.fill('10.1158/1538-7755.disp25-c013');
+              if (await publications.count()!==1 || !(await publications.first().innerText()).includes('Published conference abstract'))
+                record(errors,phase,'Published conference abstract missing or not labelled');
+              await search.fill('');
+              if (await publications.count()!==32) record(errors,phase,'Publication search clear mismatch');
+            }
+            if (file === 'profile-watson-zulu.html') {
+              if (await page.locator('main a[href="https://orcid.org/0000-0002-1907-6625"]').count()!==1 ||
+                  await page.locator('main img[src="assets/img/watson-zulu-portrait.webp"]').count()!==1 ||
+                  await page.locator('main a[href="pilot-study-che.html"]').count()!==1)
+                record(errors,phase,'Watson profile information or CHE linkage missing');
+            }
+            if (file === 'profile-stepfanie-siyumbwa.html') {
+              const profileText=await page.locator('main').innerText();
+              if (!profileText.includes('Master of Public Health (concentration in Biostatistics)') || profileText.includes('MPH (Biostatistics)'))
+                record(errors,phase,'Stepfanie qualification wording incorrect');
+            }
             if (file === 'profile-jane-musumali-musonda.html') {
               if (await page.locator('main a[href="https://orcid.org/0000-0002-2248-0776"]').count()!==1 ||
                   await page.locator('main img[src="assets/img/jane-musumali.webp"]').count()!==1 ||
