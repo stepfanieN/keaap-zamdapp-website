@@ -1104,6 +1104,89 @@ const SITE_I18N = {
 
 // Shared investigator metadata. Add verified ORCID IDs or https://orcid.org/ URLs here.
 const INVESTIGATOR_PROFILES = {
+  "alick-bwanga": {
+    "name": "Alick Bwanga",
+    "displayName": "Dr. Alick Bwanga",
+    "professionalTitle": "Consultant General Surgeon, Lecturer and Researcher",
+    "affiliation": "University Teaching Hospitals / University of Zambia",
+    "country": "Zambia",
+    "orcid": "0000-0002-4831-1022",
+    "image": "assets/img/alick-bwanga-portrait.webp",
+    "qualifications": "MBChB, MMed (General Surgery), FACS, FCS(ECSA), FZCMS",
+    "biography": "Dr. Alick Bwanga is a consultant general surgeon based at University Teaching Hospital in Lusaka and an academic in the Department of Surgery at the University of Zambia. His clinical work includes complex general surgical care, and he has experience in undergraduate surgical education, postgraduate research supervision and surgical leadership. He is pursuing a PhD in General Surgery and undertook a doctoral research fellowship at the Louisiana Cancer Research Center, LSU Health Sciences Center, New Orleans, from January 2024 to July 2025, focusing on the tumour microenvironment. His CV identifies him as President of the Zambia Association of General Surgeons and a fellow of the American College of Surgeons and the College of Surgeons of East, Central and Southern Africa.",
+    "interests": [
+      "Surgical oncology",
+      "Tumour microenvironment",
+      "Translational cancer research",
+      "General and gastrointestinal surgery",
+      "Surgical education and mentorship"
+    ],
+    "additionalGroups": [
+      "Clinical and surgical research"
+    ],
+    "publicationSource": "Selected journal articles verified against published bibliographic records.",
+    "publications": [
+      {
+        "title": "Clinical Outcomes of Patients with Gangrenous Sigmoid Volvulus After Resection and Primary Anastomosis or Hartmann’s Procedure at the University Teaching, Adult Hospital in Lusaka, Zambia",
+        "authors": "Mwamba CC, Zulu R, Michelo F, Bwanga A.",
+        "journal": "East and Central African Journal of Surgery",
+        "year": 2026,
+        "volume": "31",
+        "issue": "2",
+        "type": "Journal article",
+        "url": "https://doi.org/10.4314/ecajs.v31i2.5"
+      },
+      {
+        "title": "Choosing the Path: Insights Into Zambian Medical Students' Specialty Selections",
+        "authors": "Musa G, Chilawa S, Bwanga A, Mwela BM, Chikoya L, Chaurasia B.",
+        "journal": "Health Science Reports",
+        "year": 2025,
+        "volume": "8",
+        "issue": "2",
+        "pages": "e70463",
+        "type": "Journal article",
+        "url": "https://doi.org/10.1002/hsr2.70463"
+      },
+      {
+        "title": "Massive facial keloid precipitated by chronic suppuration and mechanical skin traction: A case report",
+        "authors": "Banda CH, Ngalamika O, Zuze VM, Bwanga A, Mumba C.",
+        "journal": "Skin Health and Disease",
+        "year": 2024,
+        "volume": "4",
+        "issue": "4",
+        "pages": "e387",
+        "type": "Journal article",
+        "url": "https://doi.org/10.1002/ski2.387"
+      },
+      {
+        "title": "Applications of Electrospun Drug-Eluting Nanofibers in Wound Healing: Current and Future Perspectives",
+        "authors": "Akombaetwa N, Bwanga A, Makoni PA, Witika BA.",
+        "journal": "Polymers",
+        "year": 2022,
+        "volume": "14",
+        "issue": "14",
+        "pages": "2931",
+        "type": "Journal article",
+        "url": "https://doi.org/10.3390/polym14142931"
+      },
+      {
+        "title": "Predictors of musculoskeletal manifestations in paediatric patients presenting with sickle cell disease at a tertiary teaching hospital in Lusaka, Zambia",
+        "authors": "Musowoya RM, Kaonga P, Bwanga A, Chunda-Lyoka C, Lavy C, Munthali J.",
+        "journal": "Bone & Joint Open",
+        "year": 2020,
+        "type": "Journal article",
+        "url": "https://doi.org/10.1302/2633-1462.16.BJO-2020-0013.R1"
+      }
+    ]
+  },
+  "danielle-shea": {
+    "name": "Danielle Shea",
+    "professionalTitle": "Laboratory Manager",
+    "affiliation": "LSU Health New Orleans",
+    "country": "United States",
+    "image": "assets/img/danielle-shea-portrait.webp",
+    "additionalGroups": ["Laboratory and Research Operations"]
+  },
   "jane-musumali-musonda": {
     "name": "Jane Musumali-Musonda",
     "affiliation": "University Teaching Hospitals, Department of Pathology and Microbiology",

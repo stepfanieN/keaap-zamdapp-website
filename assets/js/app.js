@@ -185,7 +185,7 @@
     footer.innerHTML = `
       <div class="footer-inner footer-wrap">
         <div class="footer-brand"><a href="index.html"><strong>${esc(copy.siteTitle)}</strong></a>${copy.reviewNote ? `<p class="review-note">${esc(copy.reviewNote)}</p>` : ""}</div>
-        <nav aria-label="${esc(copy.footer.quickLinks)}"><h2>${esc(copy.footer.quickLinks)}</h2><ul>${copy.nav.slice(1).filter(([text,href,key]) => !["programs","contact"].includes(key)).map(([text,href]) => item([text,href])).join("")}${item([sw ? 'Timu' : 'Investigator directory','team.html'])}${item([sw ? 'Taasisi washirika' : 'Partner institutions','sites.html#partner-institutions'])}</ul></nav>
+        <nav aria-label="${esc(copy.footer.quickLinks)}"><h2>${esc(copy.footer.quickLinks)}</h2><ul>${copy.nav.slice(1).filter(([text,href,key]) => !["programs","contact"].includes(key)).map(([text,href]) => item([text,href])).join("")}${item([sw ? 'Orodha ya timu ya utafiti' : 'Research Team Directory','team.html'])}${item([sw ? 'Taasisi washirika' : 'Partner institutions','sites.html#partner-institutions'])}</ul></nav>
         <nav aria-label="${esc(copy.footer.programs)}"><h2>${esc(copy.footer.programs)}</h2><ul>${SITE_DATA.programs.map(p=>item([p.name,p.page])).join("")}${item([sw ? 'Watafiti na wahitimu' : 'Fellows and Alumni','training.html#fellows-directory'])}</ul></nav>
         <div><h2>${sw ? 'Mawasiliano' : 'Contact'}</h2><p>${sw ? 'Zambia · Tanzania · Marekani' : 'Zambia · Tanzania · United States'}</p><p><a href="contact.html">${sw ? 'Wasiliana na muungano' : 'Contact the consortium'} <span aria-hidden="true">↗</span></a></p></div>
       </div>
@@ -266,7 +266,7 @@
   }
 
   function portfolioLabels() {
-    return lang === "sw" ? ["Programu", "Miradi", "Watafiti na wahitimu", "Taasisi na miundombinu"] : ["Programs", "Projects", "Investigators & fellows", "Institutions & facilities"];
+    return lang === "sw" ? ["Programu", "Miradi", "Timu ya utafiti na wahitimu", "Taasisi na miundombinu"] : ["Programs", "Projects", "Research team & fellows", "Institutions & facilities"];
   }
 
   function renderResearchNetwork() {
@@ -730,19 +730,15 @@
           <div class="grid three">${page.pathways.map((item) => renderInfoCard(item.title, item.text)).join("")}</div>
         </div>
       </section>
-      <section class="section section-muted" aria-labelledby="amtrip-meeting-heading">
-        <div class="section-inner program-image-feature amtrip-meeting-feature">
-          <figure class="site-image-card">
-            <img src="assets/img/amtrip-fellowship-meeting.webp" alt="${esc(lang === "sw" ? "Picha ya pamoja ya washiriki wa AMTRIP Zambia" : "Group photograph of AMTRIP Zambia meeting participants")}" width="2048" height="1536" loading="lazy" decoding="async">
-            <figcaption>${esc(lang === "sw" ? "Mkutano wa wafadhiliwa wa AMTRIP Zambia" : "AMTRIP Zambia fellowship meeting")}</figcaption>
+      ${renderProgramPilots("amtrip")}
+      <section class="section amtrip-presentations" aria-labelledby="amtrip-presentations-heading">
+        <div class="section-inner">
+          <div class="section-header"><h2 id="amtrip-presentations-heading">${esc(lang === "sw" ? "Mawasilisho ya wanafunzi na tafiti za majaribio — Lusaka, Zambia" : "Student and Pilot Study Presentations — Lusaka, Zambia")}</h2></div>
+          <figure class="amtrip-presentation-photo">
+            <img src="assets/img/amtrip-student-pilot-presentations.webp" alt="${esc(lang === "sw" ? "Washiriki wakifuatilia wasilisho la utafiti wa AMTRIP mjini Lusaka" : "AMTRIP participants attending a research presentation in Lusaka, Zambia")}" width="810" height="1080" loading="lazy" decoding="async">
           </figure>
-          <div>
-            <h2 id="amtrip-meeting-heading">${esc(lang === "sw" ? "Mkutano wa wafadhiliwa na Profesa Charles Wood" : "Fellowship meeting with Professor Charles Wood")}</h2>
-            
-          </div>
         </div>
       </section>
-      ${renderProgramPilots("amtrip")}
       ${renderImageGallery(page.facilities, "Zambia Facilities and Training Sites", "", "section-muted amtrip-facilities-section")}
       <section class="section">
         <div class="section-inner">
@@ -1138,7 +1134,7 @@
           <div class="project-org-connector" aria-hidden="true"></div>
           <div class="project-org-members">
             <h3>${people.length ? (sw ? "Timu ya mradi" : "Project team") : (sw ? "Washiriki wa mradi" : "Contributors")}</h3>
-            <ul class="project-org-people">${people.map(renderOrganizationPerson).join("")}${!source || !people.length ? `<li class="project-org-group"><strong>${esc(documentedGroup)}</strong><a href="${safeHref(directoryHref)}">${sw ? "Orodha ya watafiti" : "Researcher directory"} <span aria-hidden="true">↗</span></a></li>` : ""}</ul>
+            <ul class="project-org-people">${people.map(renderOrganizationPerson).join("")}${!source || !people.length ? `<li class="project-org-group"><strong>${esc(documentedGroup)}</strong><a href="${safeHref(directoryHref)}">${directoryHref === "team.html" ? (sw ? "Orodha ya timu ya utafiti" : "Research Team Directory") : (sw ? "Watafiti na wahitimu" : "Fellows and alumni")} <span aria-hidden="true">↗</span></a></li>` : ""}</ul>
           </div>
         </div>
 
@@ -1593,21 +1589,26 @@
     return records.sort((a,b) => a.name.localeCompare(b.name));
   }
 
+  function teamGroupLabel(value) {
+    return lang === "sw" && value === "Laboratory and Research Operations"
+      ? "Shughuli za maabara na utafiti" : value;
+  }
+
   function renderTeam() {
     const sw = lang === "sw";
     const people = teamDirectory();
-    const options = (values) => [...new Set(values.filter(Boolean))].sort().map(v => `<option value="${esc(v)}">${esc(sw && v === "United States" ? "Marekani" : v)}</option>`).join("");
+    const options = (values) => [...new Set(values.filter(Boolean))].sort().map(v => `<option value="${esc(v)}">${esc(sw && v === "United States" ? "Marekani" : teamGroupLabel(v))}</option>`).join("");
     return `
       ${pageHero({eyebrow: sw ? "Watu" : "People", title: sw ? "Timu na Washirika" : "Team and Collaborators", intro: ""})}
       <section class="section team-directory"><div class="section-inner">
-        <h2>${sw ? "Orodha ya watafiti" : "Investigator directory"}</h2>
+        <h2>${sw ? "Orodha ya timu ya utafiti" : "Research Team Directory"}</h2>
         <form id="team-filter" class="team-filters" role="search">
           <label>${sw ? "Tafuta" : "Search"}<input name="query" type="search" placeholder="${sw ? "Jina, taasisi au jukumu" : "Name, institution or role"}"></label>
           <label>${sw ? "Nchi" : "Country"}<select name="country"><option value="">${sw ? "Zote" : "All countries"}</option>${options(people.map(p=>p.country))}</select></label>
           <label>${sw ? "Kundi" : "Consortium group"}<select name="group"><option value="">${sw ? "Zote" : "All groups"}</option>${options(people.flatMap(p=>p.assignments))}</select></label>
           <button type="reset">${sw ? "Futa" : "Clear filters"}</button>
         </form>
-        <p id="team-count" role="status" aria-live="polite">${people.length} ${sw ? "watafiti" : "people"}</p>
+        <p id="team-count" role="status" aria-live="polite">${people.length} ${sw ? "watu" : "people"}</p>
         <div class="team-results">${people.map(renderDirectoryProfile).join("")}</div>
         <p id="team-empty" hidden>${sw ? "Hakuna matokeo." : "No matching profiles. Try another search or clear the filters."}</p>
       </div></section>
@@ -1619,7 +1620,7 @@
     return `<article class="team-profile" data-key="${esc(p.key)}">
       <div class="team-portrait" aria-hidden="true">${p.image && !p.image.endsWith("profile-placeholder.svg") ? `<img src="${esc(p.image)}" alt="" loading="lazy" data-portrait-fallback><span hidden>${esc(initials)}</span>` : esc(initials)}</div>
       <div class="team-profile-info"><h3>${esc(p.displayName || p.name)}</h3>${p.professionalTitle || p.roles.length ? `<p class="team-role">${esc(p.professionalTitle || p.roles.join(" · "))}</p>` : ""}${investigatorMetadata(p)}
-        ${p.assignments.length ? `<ul class="team-memberships" aria-label="${lang === "sw" ? "Vikundi" : "Consortium groups"}">${p.assignments.map(g=>`<li>${esc(g)}</li>`).join("")}</ul>` : ""}${renderExtendedInvestigator(p)}${pageKey!=="profile"?`<p><a href="${profileHref(p.key)}">${lang === "sw" ? "Ukurasa wa wasifu" : "Individual profile page"} ↗</a></p>`:""}</div></article>`;
+        ${p.assignments.length ? `<ul class="team-memberships" aria-label="${lang === "sw" ? "Vikundi" : "Consortium groups"}">${p.assignments.map(g=>`<li>${esc(teamGroupLabel(g))}</li>`).join("")}</ul>` : ""}${renderExtendedInvestigator(p)}${pageKey!=="profile"?`<p><a href="${profileHref(p.key)}">${lang === "sw" ? "Ukurasa wa wasifu" : "Individual profile page"} ↗</a></p>`:""}</div></article>`;
   }
 
   function renderIndividualProfile() {
@@ -1627,8 +1628,8 @@
     const sw=lang==="sw", name=p?.displayName || p?.name || f?.name || "Researcher";
     const title=p?.professionalTitle || p?.roles?.join(" · ") || "";
     const affiliation=p?.affiliation || f?.affiliation || "";
-    return `${pageHero({eyebrow:sw?"Wasifu wa mtafiti":"Researcher profile",title:name,intro:[title,affiliation,p?.country||f?.country].filter(Boolean).join(" · ")})}
-    <section class="section team-directory"><div class="section-inner"><p><a href="team.html">${sw?"Orodha ya watafiti":"Investigator directory"}</a>${f?` · <a href="training.html?program=${encodeURIComponent(f.program)}#fellows-directory">${esc(f.program)} ${sw?"Watafiti na wahitimu":"Fellows and Alumni"}</a>`:""}</p>
+    return `${pageHero({eyebrow:sw?"Wasifu wa mwanatimu":"Team member profile",title:name,intro:[title,affiliation,p?.country||f?.country].filter(Boolean).join(" · ")})}
+    <section class="section team-directory"><div class="section-inner"><p><a href="team.html">${sw?"Orodha ya timu ya utafiti":"Research Team Directory"}</a>${f?` · <a href="training.html?program=${encodeURIComponent(f.program)}#fellows-directory">${esc(f.program)} ${sw?"Watafiti na wahitimu":"Fellows and Alumni"}</a>`:""}</p>
     ${p?renderDirectoryProfile(p):renderFellowProfile(f)}
     ${p&&f?`<p>${esc([f.program,fellowMembership(f)].filter(Boolean).join(" · "))}</p>`:""}
     </div></section>`;
@@ -1667,7 +1668,7 @@
         cards.get(p.key).hidden = !match;
         if (match) count++;
       });
-      $("#team-count").textContent = lang === "sw" ? `${count} kati ya ${records.length} watafiti` : `${count} of ${records.length} people`;
+      $("#team-count").textContent = lang === "sw" ? `${count} kati ya ${records.length} watu` : `${count} of ${records.length} people`;
       $("#team-empty").hidden = count !== 0;
     }
     form.addEventListener("submit", e=>e.preventDefault());

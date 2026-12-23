@@ -136,12 +136,37 @@ async function main() {
                   await page.locator('main .pilot-output').count()!==0)
                 record(errors,phase,'CHE programme, investigators, portrait, or outputs incorrect');
             }
+            if (file === 'zamdapp/amtrip/index.html' &&
+                (await page.locator('main .amtrip-meeting-feature, main img[src="assets/img/amtrip-fellowship-meeting.webp"], main #amtrip-meeting-heading').count()!==0 ||
+                await page.locator('main #amtrip-pilots-heading').count()!==1))
+              record(errors,phase,'Duplicate AMTRIP fellowship photo or missing pilot projects');
+            if (file === 'zamdapp/amtrip/index.html') {
+              const presentation=page.locator('main .amtrip-presentations');
+              if (await presentation.count()!==1 || await presentation.locator('h2').count()!==1 ||
+                  await presentation.locator('img[src="assets/img/amtrip-student-pilot-presentations.webp"]').count()!==1 ||
+                  await presentation.locator('figcaption,p').count()!==0)
+                record(errors,phase,'AMTRIP presentation photograph missing or unwanted description');
+            }
             if (file === 'training.html') {
               const feature=page.locator('.training-feature');
               if (await feature.count()!==1 || await feature.locator('h1').count()!==1 ||
                   await feature.locator('img[src="assets/img/amtrip-fellowship-meeting.webp"]').count()!==1 ||
                   await feature.locator('.training-pathway').count()!==3)
                 record(errors,phase,'Training feature or pathways missing');
+              const type=await feature.evaluate(n=>{
+                const style=selector=>getComputedStyle(n.querySelector(selector));
+                const title=style('h1'),lead=style('.training-feature-lead'),pathway=style('.training-pathway-title'),desc=style('.training-pathway-description'),link=style('.training-feature-programmes a');
+                const size=v=>parseFloat(v.fontSize);
+                const root=parseFloat(getComputedStyle(document.documentElement).fontSize);
+                return {title:size(title)/root,lead:size(lead)/root,pathway:size(pathway)/root,desc:size(desc)/root,link:size(link)/root,
+                  family:title.fontFamily===pathway.fontFamily&&lead.fontFamily===desc.fontFamily&&lead.fontFamily===link.fontFamily,
+                  pathSizes:[...n.querySelectorAll('.training-pathway-title')].map(x=>getComputedStyle(x).fontSize),
+                  overflow:[...n.querySelectorAll('.training-feature-copy,.training-pathway')].some(x=>x.scrollWidth>x.clientWidth+2)};
+              });
+              if (!type.family || type.title<1.99 || type.title>2.76 || type.lead!==1 || type.desc!==1 ||
+                  type.pathway<1.12 || type.pathway>1.38 || type.link<.93 || type.link>.95 ||
+                  new Set(type.pathSizes).size!==1 || type.overflow)
+                record(errors,phase,'Training typography scale or pathway layout regression');
               for (const href of ['#fellows-directory','#training-areas','publications.html']) {
                 if (await feature.locator('.training-pathway[href="'+href+'"]').count()!==1)
                   record(errors,phase,'Training pathway destination missing');
@@ -168,6 +193,46 @@ async function main() {
                 record(errors,phase,'Published conference abstract missing or not labelled');
               await search.fill('');
               if (await publications.count()!==32) record(errors,phase,'Publication search clear mismatch');
+            }
+            if (file === 'team.html') {
+              const filter=page.locator('#team-filter');
+              const cards=page.locator('.team-results .team-profile');
+              const danielle=cards.filter({has:page.locator('a[href="profile-danielle-shea.html"]')});
+              const initial=await cards.count();
+              if ((await page.locator('.team-directory h2').innerText())!==(lang==='en'?'Research Team Directory':'Orodha ya timu ya utafiti') ||
+                  await danielle.count()!==1 || initial<29)
+                record(errors,phase,'inclusive research team directory or Danielle profile missing');
+              await filter.locator('select[name="country"]').selectOption('United States');
+              await filter.locator('select[name="group"]').selectOption('Laboratory and Research Operations');
+              await filter.locator('input[name="query"]').fill('Danielle Shea');
+              if (!await danielle.isVisible() || await page.locator('.team-results .team-profile:visible').count()!==1)
+                record(errors,phase,'Danielle country/group/name filters do not match');
+              const loaded=await danielle.locator('img').evaluate(async image=>{image.loading='eager';try{await image.decode();return image.naturalWidth>0;}catch{return false;}});
+              if (!loaded) record(errors,phase,'Danielle portrait failed to load');
+              await filter.locator('input[name="query"]').fill('nonexistentprofilezzx');
+              if (await danielle.isVisible() || !await page.locator('#team-empty').isVisible())
+                record(errors,phase,'team no-results state regression');
+              await filter.locator('button[type="reset"]').click();
+              await page.waitForFunction(n=>[...document.querySelectorAll('.team-results .team-profile')].filter(c=>!c.hidden).length===n,initial);
+            }
+            if (file === 'profile-danielle-shea.html') {
+              const profile=page.locator('main');
+              const text=await profile.innerText();
+              if (!text.includes('Danielle Shea') || !text.includes('Laboratory Manager') || !text.includes('LSU Health New Orleans') ||
+                  await profile.locator('img[src="assets/img/danielle-shea-portrait.webp"]').count()!==1 ||
+                  await profile.locator('a[href^="https://orcid.org/"]').count()!==0)
+                record(errors,phase,'Danielle profile incorrectly rendered');
+            }
+            if (file === 'country-united-states.html' &&
+                await page.locator('main #people a[href="profile-danielle-shea.html"]').count()!==1)
+              record(errors,phase,'Danielle missing from United States portfolio');
+            if (file === 'profile-alick-bwanga.html') {
+              const profile=page.locator('main');
+              if (await profile.locator('a[href="https://orcid.org/0000-0002-4831-1022"]').count()!==1 ||
+                  await profile.locator('img[src="assets/img/alick-bwanga-portrait.webp"]').count()!==1 ||
+                  await profile.locator('.team-citations li').count()!==5 ||
+                  !((await profile.innerText()).includes('Consultant General Surgeon')))
+                record(errors,phase,'Dr. Bwanga profile or verified publications missing');
             }
             if (file === 'profile-watson-zulu.html') {
               if (await page.locator('main a[href="https://orcid.org/0000-0002-1907-6625"]').count()!==1 ||
