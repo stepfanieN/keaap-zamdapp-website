@@ -26,7 +26,7 @@ secrets = {
 }
 paths = [name for name in tracked if name]
 # Cloudflare Pages preview: python3 .github/scripts/website-security.py . --pages
-# Publish only dist/. Keep noindex until the production domain is approved.
+# Publish only dist/. Preview hosts remain noindex; production GitHub Pages is indexable.
 csp = ("default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; "
        "img-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none'; "
        "object-src 'none'; frame-src 'none'; worker-src 'none'; media-src 'none'; manifest-src 'self'")
@@ -88,13 +88,14 @@ if issues:
 if sys.argv[2:] == ["--pages"]:
     out = root / "dist"
     out.mkdir(exist_ok=False)
-    for name in public + ["robots.txt"]:
+    for name in public:
         src = root / name
         if name not in paths or src.resolve() != src:
             sys.exit("Invalid preview input")
         dest = out / name
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, dest)
+    (out / "robots.txt").write_text("User-agent: *\nDisallow:\n", encoding="utf-8")
     (out / "_headers").write_text(headers, encoding="utf-8")
     (out / "404.html").write_text(
         '<!doctype html><html lang="en"><meta charset="utf-8">'
