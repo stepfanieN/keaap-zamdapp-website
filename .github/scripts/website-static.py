@@ -126,6 +126,30 @@ for p in paths:
     if "site-placeholder" in p.name.lower() or "tamtrp-orci-team" in p.name.lower():
         note(warnings, p, "legacy asset requires removal before launch")
 
+# For production, require a complete sitemap of approved public canonical pages.
+canonical_urls = set()
+for file in pages:
+    raw = file.read_text(encoding="utf-8")
+    canonical = re.findall(r'<link rel="canonical" href="([^"]+)">', raw)
+    if len(canonical) != 1 or not canonical[0].startswith(ORIGIN):
+        note(errors, file, "missing or invalid production canonical URL")
+        continue
+    canonical_urls.add(canonical[0])
+    if not re.search(r'<meta name="robots" content="index, follow">', raw):
+        note(errors, file, "public page indexing directive missing")
+    if re.search(r'<meta[^>]+name=["\'](?:robots|googlebot)["\'][^>]+noindex', raw, re.I):
+        note(errors, file, "unexpected public noindex directive")
+try:
+    sitemap = ET.parse(ROOT / "sitemap.xml").getroot()
+    sitemap_ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+    locations = [node.text for node in sitemap.findall(sitemap_ns + "url/" + sitemap_ns + "loc")]
+    if sitemap.tag != sitemap_ns + "urlset" or len(locations) != len(set(locations)) or set(locations) != canonical_urls:
+        note(errors, ROOT / "sitemap.xml", "sitemap must list every unique canonical URL exactly once")
+except (OSError, ET.ParseError):
+    note(errors, ROOT / "sitemap.xml", "missing or invalid sitemap")
+if (ROOT / "robots.txt").read_text(encoding="utf-8") != "User-agent: *\nDisallow:\n\nSitemap: " + ORIGIN + "sitemap.xml\n":
+    note(errors, ROOT / "robots.txt", "public robots policy or sitemap declaration changed")
+
 if not pages or ROOT / "index.html" not in pages: errors.add(("index.html", "missing entry page"))
 print("Static audit:", ", ".join(f"{v} {k}" for k, v in counts.items()))
 for label, findings in (("WARNING", warnings), ("ERROR", errors)):

@@ -1,3 +1,4 @@
-# Review build: allow crawling so noindex can be read.
 User-agent: *
 Disallow:
+
+Sitemap: https://hacrc.org/sitemap.xml
