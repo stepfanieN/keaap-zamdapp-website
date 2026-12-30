@@ -257,6 +257,13 @@ async function main() {
                   await latest.first().locator('a[href="https://doi.org/10.1128/jvi.01043-26"]').count() !== 1)
                 record(errors,phase,'Latest homepage publication missing or incorrectly ordered');
             }
+            if (file === 'profile-stepfanie-siyumbwa.html') {
+              const profileCopy = await page.locator('main .team-extended-body').innerText();
+              if (!profileCopy.includes('Artificial intelligence in health (emerging research direction)') ||
+                  !profileCopy.includes('Research reproducibility and transparent analytical workflows') ||
+                  /survival analysis/i.test(profileCopy))
+                record(errors,phase,'Stepfanie research interests incorrectly rendered');
+            }
             if (file === 'profile-for-yue-tso.html' && (await page.locator('main h1').innerText()).trim() !== 'For Yue Tso, PhD')
               record(errors,phase,'Unrelated For Yue Tso profile identity changed');
             if (file === 'profile-danielle-shea.html') {
