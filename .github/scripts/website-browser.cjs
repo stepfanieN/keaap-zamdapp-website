@@ -313,6 +313,10 @@ async function main() {
               await page.emulateMedia({reducedMotion:'no-preference'});
               await cta.hover();
               await page.waitForFunction(() => getComputedStyle(document.querySelector('.cs-hero .cs-primary > span')).transform!=='none',null,{timeout:2000});
+              if (viewport.width >= 1100) {
+                const transparent = await page.locator('.cs-ribbon-people,.cs-ribbon-contact').evaluateAll(nodes=>nodes.every(n=>getComputedStyle(n).backgroundColor==='rgba(0, 0, 0, 0)'));
+                if (!transparent) record(errors,phase,'Upper ribbon callouts are not transparent');
+              }
               await page.emulateMedia({reducedMotion:'reduce'});
               if(await cta.locator('span[aria-hidden="true"]').evaluate(n=>getComputedStyle(n).transform)!=='none')
                 record(errors,phase,'hero CTA ignores reduced-motion preference');
@@ -350,6 +354,10 @@ async function main() {
               if(JSON.stringify(ribbon.targets)!==JSON.stringify(['team.html','training.html','contact.html']) ||
                   ribbon.minHeight<44 || ribbon.overflow || !ribbon.image)
                 record(errors,phase,'community ribbon links or image regression');
+              if (viewport.width >= 1100) {
+                const transparent = await page.locator('.cs-ribbon-people,.cs-ribbon-contact').evaluateAll(nodes=>nodes.every(n=>getComputedStyle(n).backgroundColor==='rgba(0, 0, 0, 0)'));
+                if (!transparent) record(errors,phase,'Upper ribbon callouts are not transparent');
+              }
               await page.emulateMedia({reducedMotion:'reduce'});
               if(await page.locator('.cs-ribbon-art').evaluate(n=>getComputedStyle(n).animationName)!=='none')
                 record(errors,phase,'community ribbon ignores reduced-motion preference');

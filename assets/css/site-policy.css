@@ -301,6 +301,9 @@ body,#main,body[data-page] #main{background:#fff;--heading:var(--discovery-serif
   #main .cs-ribbon-people {grid-column:1/6;grid-row:1}
   #main .cs-ribbon-training {grid-column:5/10;grid-row:2;align-self:end}
   #main .cs-ribbon-contact {grid-column:10/13;grid-row:1}
+  /* Keep the ribbon visible through the two upper callouts without a rectangular panel. */
+  #main .cs-ribbon-link:is(.cs-ribbon-people,.cs-ribbon-contact) {background:transparent}
+  #main .cs-ribbon-link:is(.cs-ribbon-people,.cs-ribbon-contact) :is(h2,.cs-ribbon-action) {text-shadow:0 0 3px #fff,0 0 8px #fff}
 }
 @media(max-width:1099px) {
   #main .cs-community-ribbon {max-width:760px;padding:0 clamp(16px,4vw,40px)}
