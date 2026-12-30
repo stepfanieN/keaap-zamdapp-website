@@ -530,7 +530,7 @@ const SITE_DATA = {
   homeImpactStats: [
     { value: "3", label: "Partner countries", text: "Zambia, Tanzania, and the United States." },
     { value: "4", label: "Research and training platforms", text: "KEAAP, ZAMDAPP, AMTRIP Zambia, and TRMTRIP/TAMTRP Tanzania." },
-    { value: "32", label: "Publication records", text: "Current citations listed in the publications database." },
+    { value: "37", label: "Publication records", text: "Current citations listed in the publications database." },
     { value: "5", label: "Structured project areas", text: "Research, training, pathology, tissue research capacity, and data systems." }
   ],
   nihFunding: {
@@ -740,7 +740,7 @@ const SITE_DATA = {
         people: [
           { name: "Tekeda Ferguson", affiliation: "LSU", role: "Director" },
           { name: "Stepfanie Siyumbwa", affiliation: "UTH", role: "Director" },
-          { name: "Chacha Mwita", affiliation: "ORCI", role: "Director" }
+          { name: "Chacha Mwita", affiliation: "ORCI", role: "Co-Director" }
         ]
       },
       {
@@ -773,6 +773,11 @@ const SITE_DATA = {
     ]
   },
   publications: [
+    {"title":"Humoral response against Epstein-Barr virus follows a strain-specific and HIV-driven pattern","authors":"Eymard ED, Yalcin D, Ngalamika O, Lidenge SJ, West JT, Wood C","year":"2026","journal":"J Virol. 2026 Nov 17;100(11):e01043-26","doi":"10.1128/jvi.01043-26","pubmed":"PMID: 42841646; PMCID: PMC13776683","program":"Consortium collaboration","topic":"Coinfections","country":"Multi-country"},
+    {"title":"Knowledge and practice gaps despite favourable attitudes towards Kaposi sarcoma among people living with HIV in Tanzania","authors":"Ernesti Zakayo, Lugina Emanuel, Mwita Chacha J, Tupa Felister, Noah Herriethsiah S, Ngowi John R, Wood Charles, Mwaiselage Julius, Lidenge Salum J","year":"2026","journal":"ecancer. 2026 Oct 13;20:2232","doi":"10.3332/ecancer.2026.2232","pubmed":"","program":"Consortium collaboration","topic":"Kaposi sarcoma","country":"Tanzania"},
+    {"title":"Adequacy of Visual Inspection with Acetic Acid (VIA) in Comparison to Pap Smear for Cervical Cancer Screening in Urban and Rural Settings of Tanzania","authors":"Kahesa C, Gonzalez D, Samwel K, Loy D, Klein C, Shotwell A, Ricaurte M, Mwaiselage J, Kweyamba BB, Munema A, Angeletti MK, Godwin K, Brown E, Haynatzki G, Minhas V, West JT, Wood C, Angeletti PC","year":"2026","journal":"Cancers (Basel). 2026 Aug 29;18(17):2811","doi":"10.3390/cancers18172811","pubmed":"PMID: 42738332; PMCID: PMC13565719","program":"Consortium collaboration","topic":"Cervical cancer","country":"Tanzania"},
+    {"title":"Primary nasopharyngeal Kaposi's sarcoma without cutaneous manifestations: a case report","authors":"Lugina EL, Ernesti ZM, Nundu EL, Mlole AT, Tupa F, StanleyNoah H, Mwita CJ, Mosha IJ, Iddy S, Kahesa CA, Ngalamika O, Wood C, Mwaiselage JD, Lidenge SJ","year":"2026","journal":"J Med Case Rep. 2026 Jul 8;20(1):404","doi":"10.1186/s13256-026-06190-w","pubmed":"PMID: 42421086; PMCID: PMC13383425","program":"Consortium collaboration","topic":"Kaposi sarcoma","country":"Tanzania","type":"Case report"},
+    {"title":"Overall survival and associated factors among patients with pulmonary Kaposi's sarcoma in sub-Saharan Africa","authors":"Lidenge SJ, Noah HS, Zakayo EM, Tupa FM, Lugina EL, Ngowi JR, Abeid SK, Iramu R, Ngalamika O, Mwita CJ, Wood C, Mwaiselage J","year":"2026","journal":"PLOS Glob Public Health. 2026 Jun 26;6(6):e0006741","doi":"10.1371/journal.pgph.0006741","pubmed":"PMID: 42361132; PMCID: PMC13309032","program":"Consortium collaboration","topic":"Kaposi sarcoma","country":"Tanzania"},
     {"title":"Disseminated iatrogenic upper gastrointestinal Kaposi sarcoma following prolonged steroid use in a patient with Crohn's disease: a case report","authors":"Makupa G, Serventi F, Mwakipunda L, Nnko G, Liwa E, Lidenge SJ, Herman A, Gasper L, Mwasamwaja A, Kombole B, Mremi A","year":"2026","journal":"J Med Case Rep. 2026 Mar 12;20(1):244","doi":"10.1186/s13256-026-05937-9","pubmed":"PMID: 41821115; PMCID: PMC13147781","program":"KEAAP","topic":"Kaposi sarcoma","country":"Tanzania"},
     {"title":"Institutional management factors influencing compliance with National Cancer Treatment Guidelines for cervical cancer: a case study from ocean road cancer institute, Tanzania","authors":"Tupa F, Ruwaichi T, Luoga P, Mwaiselage J, Lidenge SJ, Tungu M","year":"2025","journal":"BMC Cancer. 2025 Aug 2;25(1):1259","doi":"10.1186/s12885-025-14702-y","pubmed":"PMID: 40753383; PMCID: PMC12317438","program":"KEAAP","topic":"Cervical cancer","country":"Tanzania"},
     {"title":"Genotype distribution of human papillomavirus among women with cervical cancer stratified by HIV status in Tanzania","authors":"Mrema A, Ngoma M, Lugina EL, Kahakwa A, Mwita CJ, Iddy S, Rugengamizi E, Samwel K, Ngowi J, Lidenge SJ, Wood C, Mwaiselage J","year":"2025","journal":"PLoS One. 2025 Aug 1;20(8):e0322311","doi":"10.1371/journal.pone.0322311","pubmed":"PMID: 40748896; PMCID: PMC12316304","program":"KEAAP","topic":"Cervical cancer","country":"Tanzania"},
@@ -1542,7 +1547,64 @@ const INVESTIGATOR_PROFILES = {
         "program": "LSU Health New Orleans",
         "href": "https://medschool.lsuhsc.edu/interdisciplinary_oncology/labs/wood_lab.aspx"
       }
-    ]
+    ],
+    "publications": [
+      {
+        "title": "Humoral response against Epstein-Barr virus follows a strain-specific and HIV-driven pattern",
+        "authors": "Eymard ED, Yalcin D, Ngalamika O, Lidenge SJ, West JT, Wood C",
+        "journal": "J Virol",
+        "year": 2026,
+        "volume": "100",
+        "issue": "11",
+        "pages": "e01043-26",
+        "type": "Journal article",
+        "url": "https://doi.org/10.1128/jvi.01043-26"
+      },
+      {
+        "title": "Knowledge and practice gaps despite favourable attitudes towards Kaposi sarcoma among people living with HIV in Tanzania",
+        "authors": "Ernesti Zakayo, Lugina Emanuel, Mwita Chacha J, Tupa Felister, Noah Herriethsiah S, Ngowi John R, Wood Charles, Mwaiselage Julius, Lidenge Salum J",
+        "journal": "ecancer",
+        "year": 2026,
+        "volume": "20",
+        "pages": "2232",
+        "type": "Journal article",
+        "url": "https://doi.org/10.3332/ecancer.2026.2232"
+      },
+      {
+        "title": "Adequacy of Visual Inspection with Acetic Acid (VIA) in Comparison to Pap Smear for Cervical Cancer Screening in Urban and Rural Settings of Tanzania",
+        "authors": "Kahesa C, Gonzalez D, Samwel K, Loy D, Klein C, Shotwell A, Ricaurte M, Mwaiselage J, Kweyamba BB, Munema A, Angeletti MK, Godwin K, Brown E, Haynatzki G, Minhas V, West JT, Wood C, Angeletti PC",
+        "journal": "Cancers (Basel)",
+        "year": 2026,
+        "volume": "18",
+        "issue": "17",
+        "pages": "2811",
+        "type": "Journal article",
+        "url": "https://doi.org/10.3390/cancers18172811"
+      },
+      {
+        "title": "Primary nasopharyngeal Kaposi's sarcoma without cutaneous manifestations: a case report",
+        "authors": "Lugina EL, Ernesti ZM, Nundu EL, Mlole AT, Tupa F, StanleyNoah H, Mwita CJ, Mosha IJ, Iddy S, Kahesa CA, Ngalamika O, Wood C, Mwaiselage JD, Lidenge SJ",
+        "journal": "J Med Case Rep",
+        "year": 2026,
+        "volume": "20",
+        "issue": "1",
+        "pages": "404",
+        "type": "Case report",
+        "url": "https://doi.org/10.1186/s13256-026-06190-w"
+      },
+      {
+        "title": "Overall survival and associated factors among patients with pulmonary Kaposi's sarcoma in sub-Saharan Africa",
+        "authors": "Lidenge SJ, Noah HS, Zakayo EM, Tupa FM, Lugina EL, Ngowi JR, Abeid SK, Iramu R, Ngalamika O, Mwita CJ, Wood C, Mwaiselage J",
+        "journal": "PLOS Glob Public Health",
+        "year": 2026,
+        "volume": "6",
+        "issue": "6",
+        "pages": "e0006741",
+        "type": "Journal article",
+        "url": "https://doi.org/10.1371/journal.pgph.0006741"
+      }
+    ],
+    "publicationSource": "Selected publications verified against journal and bibliographic records; author lists may be abbreviated."
   },
   "owen-ngalamika": {
     "name": "Owen Ngalamika",
@@ -1584,8 +1646,41 @@ const INVESTIGATOR_PROFILES = {
       "Kaposi Sarcoma and HIV Treatment Outcomes Research",
       "AMTRIP Alumni"
     ],
-    "publicationSource": "Selected publications verified against PubMed. Author lists may be abbreviated.",
+    "publicationSource": "Selected publications verified against journal and bibliographic records; author lists may be abbreviated.",
     "publications": [
+      {
+        "title": "Humoral response against Epstein-Barr virus follows a strain-specific and HIV-driven pattern",
+        "authors": "Eymard ED, Yalcin D, Ngalamika O, Lidenge SJ, West JT, Wood C",
+        "journal": "J Virol",
+        "year": 2026,
+        "volume": "100",
+        "issue": "11",
+        "pages": "e01043-26",
+        "type": "Journal article",
+        "url": "https://doi.org/10.1128/jvi.01043-26"
+      },
+      {
+        "title": "Primary nasopharyngeal Kaposi's sarcoma without cutaneous manifestations: a case report",
+        "authors": "Lugina EL, Ernesti ZM, Nundu EL, Mlole AT, Tupa F, StanleyNoah H, Mwita CJ, Mosha IJ, Iddy S, Kahesa CA, Ngalamika O, Wood C, Mwaiselage JD, Lidenge SJ",
+        "journal": "J Med Case Rep",
+        "year": 2026,
+        "volume": "20",
+        "issue": "1",
+        "pages": "404",
+        "type": "Case report",
+        "url": "https://doi.org/10.1186/s13256-026-06190-w"
+      },
+      {
+        "title": "Overall survival and associated factors among patients with pulmonary Kaposi's sarcoma in sub-Saharan Africa",
+        "authors": "Lidenge SJ, Noah HS, Zakayo EM, Tupa FM, Lugina EL, Ngowi JR, Abeid SK, Iramu R, Ngalamika O, Mwita CJ, Wood C, Mwaiselage J",
+        "journal": "PLOS Glob Public Health",
+        "year": 2026,
+        "volume": "6",
+        "issue": "6",
+        "pages": "e0006741",
+        "type": "Journal article",
+        "url": "https://doi.org/10.1371/journal.pgph.0006741"
+      },
       {
         "title": "The effects of HIV and oncogenic human papillomavirus on the tumor immune microenvironment of penile squamous cell carcinoma",
         "authors": "Mumba C, Muhimbe Z, Mapulanga V, Kawimbe M, Mutale K, Hamasuku A, Musumali J, Mwale NK, Ngalamika O",
@@ -1639,7 +1734,53 @@ const INVESTIGATOR_PROFILES = {
     "affiliation": "Ocean Road Cancer Institute",
     "country": "Tanzania",
     "orcid": "",
-    "image": ""
+    "image": "",
+    "publications": [
+      {
+        "title": "Knowledge and practice gaps despite favourable attitudes towards Kaposi sarcoma among people living with HIV in Tanzania",
+        "authors": "Ernesti Zakayo, Lugina Emanuel, Mwita Chacha J, Tupa Felister, Noah Herriethsiah S, Ngowi John R, Wood Charles, Mwaiselage Julius, Lidenge Salum J",
+        "journal": "ecancer",
+        "year": 2026,
+        "volume": "20",
+        "pages": "2232",
+        "type": "Journal article",
+        "url": "https://doi.org/10.3332/ecancer.2026.2232"
+      },
+      {
+        "title": "Adequacy of Visual Inspection with Acetic Acid (VIA) in Comparison to Pap Smear for Cervical Cancer Screening in Urban and Rural Settings of Tanzania",
+        "authors": "Kahesa C, Gonzalez D, Samwel K, Loy D, Klein C, Shotwell A, Ricaurte M, Mwaiselage J, Kweyamba BB, Munema A, Angeletti MK, Godwin K, Brown E, Haynatzki G, Minhas V, West JT, Wood C, Angeletti PC",
+        "journal": "Cancers (Basel)",
+        "year": 2026,
+        "volume": "18",
+        "issue": "17",
+        "pages": "2811",
+        "type": "Journal article",
+        "url": "https://doi.org/10.3390/cancers18172811"
+      },
+      {
+        "title": "Primary nasopharyngeal Kaposi's sarcoma without cutaneous manifestations: a case report",
+        "authors": "Lugina EL, Ernesti ZM, Nundu EL, Mlole AT, Tupa F, StanleyNoah H, Mwita CJ, Mosha IJ, Iddy S, Kahesa CA, Ngalamika O, Wood C, Mwaiselage JD, Lidenge SJ",
+        "journal": "J Med Case Rep",
+        "year": 2026,
+        "volume": "20",
+        "issue": "1",
+        "pages": "404",
+        "type": "Case report",
+        "url": "https://doi.org/10.1186/s13256-026-06190-w"
+      },
+      {
+        "title": "Overall survival and associated factors among patients with pulmonary Kaposi's sarcoma in sub-Saharan Africa",
+        "authors": "Lidenge SJ, Noah HS, Zakayo EM, Tupa FM, Lugina EL, Ngowi JR, Abeid SK, Iramu R, Ngalamika O, Mwita CJ, Wood C, Mwaiselage J",
+        "journal": "PLOS Glob Public Health",
+        "year": 2026,
+        "volume": "6",
+        "issue": "6",
+        "pages": "e0006741",
+        "type": "Journal article",
+        "url": "https://doi.org/10.1371/journal.pgph.0006741"
+      }
+    ],
+    "publicationSource": "Selected publications verified against journal and bibliographic records; author lists may be abbreviated."
   },
   "salum-lidenge": {
     "name": "Salum Lidenge",
@@ -1647,7 +1788,53 @@ const INVESTIGATOR_PROFILES = {
     "affiliation": "Ocean Road Cancer Institute, Dar es Salaam, Tanzania",
     "country": "Tanzania",
     "orcid": "",
-    "image": ""
+    "image": "",
+    "publications": [
+      {
+        "title": "Humoral response against Epstein-Barr virus follows a strain-specific and HIV-driven pattern",
+        "authors": "Eymard ED, Yalcin D, Ngalamika O, Lidenge SJ, West JT, Wood C",
+        "journal": "J Virol",
+        "year": 2026,
+        "volume": "100",
+        "issue": "11",
+        "pages": "e01043-26",
+        "type": "Journal article",
+        "url": "https://doi.org/10.1128/jvi.01043-26"
+      },
+      {
+        "title": "Knowledge and practice gaps despite favourable attitudes towards Kaposi sarcoma among people living with HIV in Tanzania",
+        "authors": "Ernesti Zakayo, Lugina Emanuel, Mwita Chacha J, Tupa Felister, Noah Herriethsiah S, Ngowi John R, Wood Charles, Mwaiselage Julius, Lidenge Salum J",
+        "journal": "ecancer",
+        "year": 2026,
+        "volume": "20",
+        "pages": "2232",
+        "type": "Journal article",
+        "url": "https://doi.org/10.3332/ecancer.2026.2232"
+      },
+      {
+        "title": "Primary nasopharyngeal Kaposi's sarcoma without cutaneous manifestations: a case report",
+        "authors": "Lugina EL, Ernesti ZM, Nundu EL, Mlole AT, Tupa F, StanleyNoah H, Mwita CJ, Mosha IJ, Iddy S, Kahesa CA, Ngalamika O, Wood C, Mwaiselage JD, Lidenge SJ",
+        "journal": "J Med Case Rep",
+        "year": 2026,
+        "volume": "20",
+        "issue": "1",
+        "pages": "404",
+        "type": "Case report",
+        "url": "https://doi.org/10.1186/s13256-026-06190-w"
+      },
+      {
+        "title": "Overall survival and associated factors among patients with pulmonary Kaposi's sarcoma in sub-Saharan Africa",
+        "authors": "Lidenge SJ, Noah HS, Zakayo EM, Tupa FM, Lugina EL, Ngowi JR, Abeid SK, Iramu R, Ngalamika O, Mwita CJ, Wood C, Mwaiselage J",
+        "journal": "PLOS Glob Public Health",
+        "year": 2026,
+        "volume": "6",
+        "issue": "6",
+        "pages": "e0006741",
+        "type": "Journal article",
+        "url": "https://doi.org/10.1371/journal.pgph.0006741"
+      }
+    ],
+    "publicationSource": "Selected publications verified against journal and bibliographic records; author lists may be abbreviated."
   },
   "irwin-kabinje": {
     "name": "Irwin Kabinje",
@@ -1740,7 +1927,32 @@ const INVESTIGATOR_PROFILES = {
     "affiliation": "LSU Health New Orleans",
     "country": "United States",
     "orcid": "",
-    "image": ""
+    "image": "",
+    "publications": [
+      {
+        "title": "Humoral response against Epstein-Barr virus follows a strain-specific and HIV-driven pattern",
+        "authors": "Eymard ED, Yalcin D, Ngalamika O, Lidenge SJ, West JT, Wood C",
+        "journal": "J Virol",
+        "year": 2026,
+        "volume": "100",
+        "issue": "11",
+        "pages": "e01043-26",
+        "type": "Journal article",
+        "url": "https://doi.org/10.1128/jvi.01043-26"
+      },
+      {
+        "title": "Adequacy of Visual Inspection with Acetic Acid (VIA) in Comparison to Pap Smear for Cervical Cancer Screening in Urban and Rural Settings of Tanzania",
+        "authors": "Kahesa C, Gonzalez D, Samwel K, Loy D, Klein C, Shotwell A, Ricaurte M, Mwaiselage J, Kweyamba BB, Munema A, Angeletti MK, Godwin K, Brown E, Haynatzki G, Minhas V, West JT, Wood C, Angeletti PC",
+        "journal": "Cancers (Basel)",
+        "year": 2026,
+        "volume": "18",
+        "issue": "17",
+        "pages": "2811",
+        "type": "Journal article",
+        "url": "https://doi.org/10.3390/cancers18172811"
+      }
+    ],
+    "publicationSource": "Selected publications verified against journal and bibliographic records; author lists may be abbreviated."
   },
   "catherine-chunda-liyoka": {
     "name": "Catherine Chunda-Liyoka",
@@ -1756,7 +1968,31 @@ const INVESTIGATOR_PROFILES = {
     "affiliation": "Ocean Road Cancer Institute",
     "country": "Tanzania",
     "orcid": "",
-    "image": ""
+    "image": "",
+    "publications": [
+      {
+        "title": "Knowledge and practice gaps despite favourable attitudes towards Kaposi sarcoma among people living with HIV in Tanzania",
+        "authors": "Ernesti Zakayo, Lugina Emanuel, Mwita Chacha J, Tupa Felister, Noah Herriethsiah S, Ngowi John R, Wood Charles, Mwaiselage Julius, Lidenge Salum J",
+        "journal": "ecancer",
+        "year": 2026,
+        "volume": "20",
+        "pages": "2232",
+        "type": "Journal article",
+        "url": "https://doi.org/10.3332/ecancer.2026.2232"
+      },
+      {
+        "title": "Overall survival and associated factors among patients with pulmonary Kaposi's sarcoma in sub-Saharan Africa",
+        "authors": "Lidenge SJ, Noah HS, Zakayo EM, Tupa FM, Lugina EL, Ngowi JR, Abeid SK, Iramu R, Ngalamika O, Mwita CJ, Wood C, Mwaiselage J",
+        "journal": "PLOS Glob Public Health",
+        "year": 2026,
+        "volume": "6",
+        "issue": "6",
+        "pages": "e0006741",
+        "type": "Journal article",
+        "url": "https://doi.org/10.1371/journal.pgph.0006741"
+      }
+    ],
+    "publicationSource": "Selected publications verified against journal and bibliographic records; author lists may be abbreviated."
   },
   "tekeda-ferguson": {
     "name": "Tekeda Ferguson",
@@ -1995,7 +2231,42 @@ const INVESTIGATOR_PROFILES = {
     "affiliation": "Ocean Road Cancer Institute",
     "country": "Tanzania",
     "orcid": "",
-    "image": ""
+    "image": "",
+    "publications": [
+      {
+        "title": "Knowledge and practice gaps despite favourable attitudes towards Kaposi sarcoma among people living with HIV in Tanzania",
+        "authors": "Ernesti Zakayo, Lugina Emanuel, Mwita Chacha J, Tupa Felister, Noah Herriethsiah S, Ngowi John R, Wood Charles, Mwaiselage Julius, Lidenge Salum J",
+        "journal": "ecancer",
+        "year": 2026,
+        "volume": "20",
+        "pages": "2232",
+        "type": "Journal article",
+        "url": "https://doi.org/10.3332/ecancer.2026.2232"
+      },
+      {
+        "title": "Primary nasopharyngeal Kaposi's sarcoma without cutaneous manifestations: a case report",
+        "authors": "Lugina EL, Ernesti ZM, Nundu EL, Mlole AT, Tupa F, StanleyNoah H, Mwita CJ, Mosha IJ, Iddy S, Kahesa CA, Ngalamika O, Wood C, Mwaiselage JD, Lidenge SJ",
+        "journal": "J Med Case Rep",
+        "year": 2026,
+        "volume": "20",
+        "issue": "1",
+        "pages": "404",
+        "type": "Case report",
+        "url": "https://doi.org/10.1186/s13256-026-06190-w"
+      },
+      {
+        "title": "Overall survival and associated factors among patients with pulmonary Kaposi's sarcoma in sub-Saharan Africa",
+        "authors": "Lidenge SJ, Noah HS, Zakayo EM, Tupa FM, Lugina EL, Ngowi JR, Abeid SK, Iramu R, Ngalamika O, Mwita CJ, Wood C, Mwaiselage J",
+        "journal": "PLOS Glob Public Health",
+        "year": 2026,
+        "volume": "6",
+        "issue": "6",
+        "pages": "e0006741",
+        "type": "Journal article",
+        "url": "https://doi.org/10.1371/journal.pgph.0006741"
+      }
+    ],
+    "publicationSource": "Selected publications verified against journal and bibliographic records; author lists may be abbreviated."
   },
   "chipepo-kankasa": {
     "name": "Chipepo Kankasa",
@@ -2118,7 +2389,21 @@ const INVESTIGATOR_PROFILES = {
     "affiliation": "Ocean Road Cancer Institute",
     "country": "Tanzania",
     "orcid": "",
-    "image": ""
+    "image": "",
+    "publications": [
+      {
+        "title": "Primary nasopharyngeal Kaposi's sarcoma without cutaneous manifestations: a case report",
+        "authors": "Lugina EL, Ernesti ZM, Nundu EL, Mlole AT, Tupa F, StanleyNoah H, Mwita CJ, Mosha IJ, Iddy S, Kahesa CA, Ngalamika O, Wood C, Mwaiselage JD, Lidenge SJ",
+        "journal": "J Med Case Rep",
+        "year": 2026,
+        "volume": "20",
+        "issue": "1",
+        "pages": "404",
+        "type": "Case report",
+        "url": "https://doi.org/10.1186/s13256-026-06190-w"
+      }
+    ],
+    "publicationSource": "Selected publications verified against journal and bibliographic records; author lists may be abbreviated."
   }
 };
 
