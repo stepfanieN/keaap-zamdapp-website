@@ -182,7 +182,7 @@ async function main() {
               }
               await page.locator('#fellows-filter select[data-filter="status"]').selectOption('Current fellow');
               const bwanga=page.locator('.fellow-record:visible').filter({has:page.locator('a[href="profile-alick-bwanga.html"]')});
-              if (await bwanga.count()!==1 || !(await bwanga.innerText()).includes('Dr. Alick Bwanga'))
+              if (await bwanga.count()!==1 || !(await bwanga.innerText()).includes('Alick Bwanga, MBChB, MMed'))
                 record(errors,phase,'Dr. Bwanga missing from current AMTRIP fellows');
               await page.locator('#fellows-filter select[data-filter="status"]').selectOption('');
               await page.locator('#fellows-filter select[data-filter="program"]').selectOption('');

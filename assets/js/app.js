@@ -106,7 +106,7 @@
     if (Object.hasOwn(SITE_POLICIES, pageKey)) return `${SITE_POLICIES[pageKey][lang].title} | ${copy.siteTitle}`;
     if (pageKey === "pilot-detail") return `${pilotProjects().find(p=>p.id===pilotKey)?.title || "KEAAP Pilot Study"} | ${copy.siteTitle}`;
     if (["pilot-projects","amtrip-pilot-projects"].includes(pageKey)) return `${pilotDirectoryTitle(pilotDirectoryProgram())} | ${copy.siteTitle}`;
-    if (pageKey === "profile") { const {investigator:p,fellow:f}=profileRecord(personKey); return `${p?.displayName || p?.name || f?.name || "Researcher"} | ${copy.siteTitle}`; }
+    if (pageKey === "profile") { const {investigator:p,fellow:f}=profileRecord(personKey); return `${p?.displayName || p?.name || f?.displayName || f?.name || "Researcher"} | ${copy.siteTitle}`; }
     if (Object.hasOwn(countryPageMap, pageKey)) return `${countryName(countryPageMap[pageKey])} | ${copy.siteTitle}`;
     const active = copy.nav.find((item) => item[2] === pageKey);
     if (active && pageKey !== "home") return `${active[0]} | ${copy.siteTitle}`;
@@ -300,7 +300,7 @@
 
   function renderUsResearchTeam() {
     const sw = lang === "sw", team = SITE_DATA.usResearchTeam;
-    const labels = sw ? {title:"Timu ya utafiti na maabara ya Marekani",institution:"LSU Health New Orleans",labs:"Maabara za utafiti",ops:"Usimamizi wa maabara",research:"Watafiti na vitengo vya utafiti",governance:"Uongozi na washauri",source:"Utafiti wa LSU",profile:"Wasifu"} : {title:"U.S. Research & Laboratory Team",institution:"LSU Health New Orleans",labs:"Laboratory research",ops:"Laboratory operations",research:"Research and core collaborators",governance:"Steering and advisory committee",source:"LSU research profile",profile:"View profile"};
+    const labels = sw ? {title:"Timu ya utafiti na maabara ya Marekani",institution:"LSU Health New Orleans",labs:"Maabara za utafiti",ops:"Usimamizi wa maabara",research:"Watafiti na vitengo vya utafiti",governance:"Bodi ya ushauri",source:"Utafiti wa LSU",profile:"Wasifu"} : {title:"U.S. Research & Laboratory Team",institution:"LSU Health New Orleans",labs:"Laboratory research",ops:"Laboratory operations",research:"Research and core collaborators",governance:"Advisory Board",source:"LSU research profile",profile:"View profile"};
     const person = (record, kind) => {
       const p = INVESTIGATOR_PROFILES[record.key];
       const name = p.displayName || p.name;
@@ -917,7 +917,7 @@
   function pilotScope(p) { return p.countries.length===2?"joint":p.countries[0].toLowerCase(); }
   function pilotScopeLabel(scope) { return {zambia:pilotLocale("Zambia only","Zambia pekee"),tanzania:pilotLocale("Tanzania only","Tanzania pekee"),joint:pilotLocale("Zambia and Tanzania","Zambia na Tanzania")}[scope]||""; }
   function knownPilotProfile(person) { return person&&typeof person.profileKey==="string"&&Object.hasOwn(INVESTIGATOR_PROFILES,person.profileKey)?INVESTIGATOR_PROFILES[person.profileKey]:null; }
-  function pilotPersonName(person) { const p=knownPilotProfile(person);return (typeof person?.name==="string"&&/^Prof(?:essor|\.)?\s/i.test(person.name.trim())?person.name:"")||p?.displayName||(typeof person?.name==="string"&&person.name.trim()?person.name:"")||p?.name||""; }
+  function pilotPersonName(person) { const p=knownPilotProfile(person);return p?.displayName||(typeof person?.name==="string"&&person.name.trim()?person.name:"")||p?.name||""; }
   function pilotPeople(v) { return Array.isArray(v)?v.filter(x=>pilotPersonName(x)):[]; }
   function pilotArms(p) { return Array.isArray(p.arms)?p.arms.filter(a=>a&&p.countries.includes(a.country)):[]; }
   function pilotAllPeople(p) { return [...pilotPeople(p.principalInvestigators),...pilotPeople(p.team),...pilotArms(p).flatMap(a=>[...pilotPeople(a.principalInvestigators),...pilotPeople(a.team)])]; }
@@ -1286,7 +1286,7 @@
     const fields = [[t("Qualifications","Sifa za kitaaluma"),f.qualifications],[t("Research interests","Maslahi ya utafiti"),f.interests],[t("Research project","Mradi wa utafiti"),f.project],[t("Mentors","Washauri"),f.mentors],[t("Publications","Machapisho"),f.publications],[t("Biography","Wasifu"),f.bio]];
     const publications = Array.isArray(f.publicationRecords) ? f.publicationRecords : [];
     const publicationList = publications.length ? `<h4>${t("Selected publications", "Machapisho teule")} (${publications.length})</h4><ol class="fellow-publications">${publications.map(p => `<li><strong>${esc(p.title)}</strong><p>${esc(p.authors)}. ${esc(p.journal)} (${esc(p.year)}).</p>${/^10\.\d{4,9}\/[-.\w;()/:]+$/i.test(p.doi||"") ? `<a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener noreferrer">DOI: ${esc(p.doi)} ↗</a>` : ""}</li>`).join("")}</ol>` : "";
-    return `<article class="fellow-record" data-program="${esc(f.program)}" data-status="${esc(f.status)}" data-cohort="${esc(f.cohort)}"><div class="fellow-portrait"><img src="${esc(image)}" alt="" loading="lazy"></div><div><h3>${esc(f.name)}</h3><p>${esc([f.program,f.affiliation,f.country].filter(Boolean).join(" · "))}</p>${fellowMembership(f) ? `<p>${esc(fellowMembership(f))}</p>` : ""}${valid ? `<p><a href="https://orcid.org/${esc(id)}" target="_blank" rel="noopener noreferrer">ORCID: ${esc(id)} ↗</a></p>` : ""}${fields.some(([_,v])=>v)||publicationList ? `<details><summary>${t("View fellow profile","Tazama wasifu")}</summary>${fields.some(([_,v])=>v)?`<dl>${fields.filter(([_,v])=>v).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`:""}${publicationList}</details>` : ""}${pageKey!=="profile"?`<p><a href="${profileHref(fellowKey(f))}">${t("Individual profile page","Ukurasa wa wasifu")} ↗</a></p>`:""}</div></article>`;
+    return `<article class="fellow-record" data-program="${esc(f.program)}" data-status="${esc(f.status)}" data-cohort="${esc(f.cohort)}"><div class="fellow-portrait"><img src="${esc(image)}" alt="" loading="lazy"></div><div><h3>${esc(INVESTIGATOR_PROFILES[fellowKey(f)]?.displayName || f.displayName || f.name)}</h3><p>${esc([f.program,f.affiliation,f.country].filter(Boolean).join(" · "))}</p>${fellowMembership(f) ? `<p>${esc(fellowMembership(f))}</p>` : ""}${valid ? `<p><a href="https://orcid.org/${esc(id)}" target="_blank" rel="noopener noreferrer">ORCID: ${esc(id)} ↗</a></p>` : ""}${fields.some(([_,v])=>v)||publicationList ? `<details><summary>${t("View fellow profile","Tazama wasifu")}</summary>${fields.some(([_,v])=>v)?`<dl>${fields.filter(([_,v])=>v).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`:""}${publicationList}</details>` : ""}${pageKey!=="profile"?`<p><a href="${profileHref(fellowKey(f))}">${t("Individual profile page","Ukurasa wa wasifu")} ↗</a></p>`:""}</div></article>`;
   }
   function bindFellowDirectory() {
     const form = $("#fellows-filter"), search = $("#fellows-search"), cards = $$(".fellow-record"), empty = $("#fellows-empty"), count = $("#fellows-count");
@@ -1549,7 +1549,7 @@
     return `
       <article class="card organization-card">
         <p class="tag">${esc(section.type)}</p>
-        <h4>${esc(section.title)}</h4>
+        <h4>${esc(teamGroupLabel(section.title))}</h4>
         <ul>
           ${section.people.map(renderOrganizationPerson).join("")}
         </ul>
@@ -1557,8 +1557,10 @@
     `;
   }
 
+  function profileLookupKey(name) { const key=slug(name.replace(/^(Dr|Mr|Mrs|Ms|Prof)\.\s*/i, "")); return key==="nicholas-mwale"?"nicolas-mwale":key; }
+
   function investigatorProfile(person) {
-    const key = slug(person.name.replace(/^(Dr|Mr|Mrs|Ms|Prof)\.\s*/i, ""));
+    const key = profileLookupKey(person.name);
     return INVESTIGATOR_PROFILES[key] || {};
   }
 
@@ -1587,7 +1589,7 @@
     return `
       <li class="org-person">
         <div class="org-portrait" aria-hidden="true">${image && !image.endsWith("profile-placeholder.svg") ? `<img src="${esc(image)}" alt="" loading="lazy" data-portrait-fallback><div class="org-portrait-fallback" hidden>${placeholder}</div>` : placeholder}</div>
-        <div class="org-person-details"><strong>${esc(investigatorProfile(person).displayName || person.name)}</strong>${investigatorProfile(person).projectRoles?.length ? `<a href="${profileHref(slug(person.name.replace(/^(Dr|Mr|Mrs|Ms|Prof)\.\s*/i, "")))}">${lang==="sw"?"Wasifu":"Profile"} ↗</a>` : ""}
+        <div class="org-person-details"><strong>${esc(investigatorProfile(person).displayName || person.name)}</strong>${Object.hasOwn(INVESTIGATOR_PROFILES,profileLookupKey(person.name)) ? `<a href="${profileHref(profileLookupKey(person.name))}">${lang==="sw"?"Wasifu":"Profile"} ↗</a>` : ""}
         ${collective ? (details ? `<span>${esc(details)}</span>` : "") : `${person.role ? `<span>${esc(person.role)}</span>` : ""}${investigatorMetadata(person)}`}</div>
       </li>
     `;
@@ -1597,14 +1599,14 @@
     const records = Object.entries(INVESTIGATOR_PROFILES).map(([key, profile]) => ({...profile, key, assignments: [...(profile.additionalGroups || [])], roles: []}));
     const byKey = new Map(records.map(p => [p.key, p]));
     const add = (person, group) => {
-      const key = slug(person.name.replace(/^(Dr|Mr|Mrs|Ms|Prof)\.\s*/i, ""));
+      const key = profileLookupKey(person.name);
       const p = byKey.get(key);
       if (!p) return;
       if (!p.assignments.includes(group)) p.assignments.push(group);
       if (person.role && !p.roles.includes(person.role)) p.roles.push(person.role);
     };
     const g = SITE_DATA.teamGovernance;
-    for (const [key, title] of [["administration", "Administration"], ["zambiaAdministrativeCore", "Zambia Administrative Core"], ["steeringAdvisory", "Steering / Advisory Committee"]]) g[key].forEach(p => add(p,title));
+    for (const [key, title] of [["administration", "Administration"], ["zambiaAdministrativeCore", "Zambia Administrative Core"], ["advisoryBoard", "Advisory Board"]]) g[key].forEach(p => add(p,title));
     SITE_DATA.organizationChart.sections.forEach(section => section.people.forEach(p => add(p, section.title)));
     for (const person of records) {
       const memberships=pilotMembershipsForProfile(person.key);
@@ -1617,7 +1619,7 @@
   }
 
   function teamGroupLabel(value) {
-    return lang === "sw" ? ({"Laboratory and Research Operations":"Shughuli za maabara na utafiti","AMTRIP Current Fellows":"Watafiti wa sasa wa AMTRIP"}[value] || value) : value;
+    return lang === "sw" ? ({"Laboratory and Research Operations":"Shughuli za maabara na utafiti","AMTRIP Current Fellows":"Watafiti wa sasa wa AMTRIP","Advisory Board":"Bodi ya Ushauri"}[value] || value) : value;
   }
 
   function renderTeam() {
@@ -1652,7 +1654,7 @@
 
   function renderIndividualProfile() {
     const {investigator:p,fellow:f}=profileRecord(personKey);
-    const sw=lang==="sw", name=p?.displayName || p?.name || f?.name || "Researcher";
+    const sw=lang==="sw", name=p?.displayName || p?.name || f?.displayName || f?.name || "Researcher";
     const title=p?.professionalTitle || p?.roles?.join(" · ") || "";
     const affiliation=p?.affiliation || f?.affiliation || "";
     return `${pageHero({eyebrow:sw?"Wasifu wa mwanatimu":"Team member profile",title:name,intro:[title,affiliation,p?.country||f?.country].filter(Boolean).join(" · ")})}
