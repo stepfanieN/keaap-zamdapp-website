@@ -1522,7 +1522,7 @@ const INVESTIGATOR_PROFILES = {
     "affiliation": "LSU Health New Orleans",
     "country": "United States",
     "orcid": "",
-    "image": "",
+    "image": "assets/img/charles-wood-portrait.webp",
     "professionalTitle": "Consortium Principal Investigator",
     "qualifications": "PhD (Microbiology), Columbia University",
     "biography": "Charles Wood is Professor of Interdisciplinary Oncology at LSU Health New Orleans and leads research into HIV and Kaposi sarcoma-associated herpesvirus (KSHV). He serves as a principal investigator of the consortium.",

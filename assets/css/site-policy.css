@@ -370,3 +370,46 @@ body[data-page="projects"] #main .project-portfolio-section {background:#fff}
   #main .project-directory-meta {gap:4px 8px}
   #main .project-directory-meta > span {padding-left:8px}
 }
+
+/* Pending: consistent researcher profile typography. Keep the editorial
+   serif for programme and landing-page headings, not the people directory. */
+body[data-page="profile"] #main .page-hero h1,
+#main :is(.team-profile, .fellow-record, .fellows-template, .us-team-card) :is(h3,h4,h5,h6),
+#main .org-person-details > strong {
+  font-family: var(--font-swiss);
+  font-weight: 700;
+  letter-spacing: -.015em !important;
+  overflow-wrap: anywhere;
+}
+#main :is(.team-profile, .fellow-record, .fellows-template, .us-team-card) {
+  font-family: var(--font-swiss);
+  font-size: var(--type-body);
+  line-height: 1.6;
+}
+#main :is(.team-profile-info > h3, .fellow-record h3, .fellows-template h3, .us-team-card h4) {
+  font-size: var(--type-name) !important;
+  line-height: 1.3 !important;
+}
+#main .team-extended-body h4 {
+  font-family: var(--font-swiss);
+  font-size: var(--type-body) !important;
+  font-weight: 700;
+  line-height: 1.4 !important;
+  letter-spacing: 0 !important;
+  margin: .75rem 0 0;
+}
+#main .team-extended-body :is(p:not(.team-qualifications):not(.team-citation-note), .team-interests) {
+  font-family: var(--font-swiss);
+  font-size: var(--type-body);
+  line-height: 1.6;
+}
+#main .team-extended :is(summary, strong),
+#main .fellow-record :is(summary, dt) {
+  font-family: var(--font-swiss);
+  font-weight: 700;
+}
+#main .team-extended-body :is(.team-qualifications, .team-citation-note, .team-citations) {
+  font-family: var(--font-swiss);
+  font-size: var(--type-meta);
+  line-height: 1.55;
+}

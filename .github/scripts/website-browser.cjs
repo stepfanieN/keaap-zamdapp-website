@@ -244,6 +244,15 @@ async function main() {
             if (file === 'country-united-states.html' &&
                 await page.locator('main #people a[href="profile-danielle-shea.html"]').count()!==1)
               record(errors,phase,'Danielle missing from United States portfolio');
+            if (file === 'profile-charles-wood.html') {
+              const portrait=page.locator('main img[src="assets/img/charles-wood-portrait.webp"]');
+              if (await portrait.count()!==1 || !(await portrait.evaluate(async img=>{img.loading='eager';try{await img.decode();}catch{}return img.complete&&img.naturalWidth>0;})))
+                record(errors,phase,'Charles Wood portrait missing or not loaded');
+              for (const selector of ['.page-hero h1','.team-profile-info h3','.team-extended-body h4','.team-extended-body p:not(.team-qualifications)']) {
+                const font=await page.locator('main '+selector).first().evaluate(e=>getComputedStyle(e).fontFamily);
+                if (!font.includes('IBM Plex Sans')) record(errors,phase,'Researcher profile typography inconsistent: '+selector);
+              }
+            }
             if (file === 'profile-alick-bwanga.html') {
               const profile=page.locator('main');
               if (await profile.locator('a[href="https://orcid.org/0000-0002-4831-1022"]').count()!==1 ||
