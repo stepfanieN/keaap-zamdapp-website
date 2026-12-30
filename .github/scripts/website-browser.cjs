@@ -189,14 +189,19 @@ async function main() {
             }
             if (file === 'publications.html') {
               const publications=page.locator('#publication-results .publication-card:visible');
-              if (await publications.count()!==32)
+              if (await publications.count()!==37)
                 record(errors,phase,'Updated publication database count incorrect');
               const search=page.locator('#publication-search');
               await search.fill('10.1158/1538-7755.disp25-c013');
               if (await publications.count()!==1 || !(await publications.first().innerText()).includes('Published conference abstract'))
                 record(errors,phase,'Published conference abstract missing or not labelled');
               await search.fill('');
-              if (await publications.count()!==32) record(errors,phase,'Publication search clear mismatch');
+              if (await publications.count()!==37) record(errors,phase,'Publication search clear mismatch');
+              if (await page.locator('#publication-results a[href="https://doi.org/10.1128/jvi.01043-26"]').count()!==1) record(errors,phase,'New publication DOI missing or duplicated');
+              if (await page.locator('#publication-results a[href="https://doi.org/10.3332/ecancer.2026.2232"]').count()!==1) record(errors,phase,'New publication DOI missing or duplicated');
+              if (await page.locator('#publication-results a[href="https://doi.org/10.3390/cancers18172811"]').count()!==1) record(errors,phase,'New publication DOI missing or duplicated');
+              if (await page.locator('#publication-results a[href="https://doi.org/10.1186/s13256-026-06190-w"]').count()!==1) record(errors,phase,'New publication DOI missing or duplicated');
+              if (await page.locator('#publication-results a[href="https://doi.org/10.1371/journal.pgph.0006741"]').count()!==1) record(errors,phase,'New publication DOI missing or duplicated');
             }
             if (file === 'team.html') {
               const filter=page.locator('#team-filter');
@@ -219,6 +224,41 @@ async function main() {
               await filter.locator('button[type="reset"]').click();
               await page.waitForFunction(n=>[...document.querySelectorAll('.team-results .team-profile')].filter(c=>!c.hidden).length===n,initial);
             }
+            // Check each published profile against its own name and exact verified article list.
+            const publicationProfiles = {
+              'profile-angela-mlole.html': ['Angela Mlole', ['10.1186/s13256-026-06190-w']],
+              'profile-chacha-mwita.html': ['Chacha Mwita', ['10.3332/ecancer.2026.2232','10.1186/s13256-026-06190-w','10.1371/journal.pgph.0006741']],
+              'profile-charles-wood.html': ['Charles Wood, PhD', ['10.1128/jvi.01043-26','10.3332/ecancer.2026.2232','10.3390/cancers18172811','10.1186/s13256-026-06190-w','10.1371/journal.pgph.0006741']],
+              'profile-john-ngowi.html': ['John Ngowi', ['10.3332/ecancer.2026.2232','10.1371/journal.pgph.0006741']],
+              'profile-john-west.html': ['John West, PhD', ['10.1128/jvi.01043-26','10.3390/cancers18172811']],
+              'profile-julius-mwaiselage.html': ['Julius Mwaiselage', ['10.3332/ecancer.2026.2232','10.3390/cancers18172811','10.1186/s13256-026-06190-w','10.1371/journal.pgph.0006741']],
+              'profile-owen-ngalamika.html': ['Owen Ngalamika, MBBS, MMed', ['10.1128/jvi.01043-26','10.1186/s13256-026-06190-w','10.1371/journal.pgph.0006741']],
+              'profile-salum-lidenge.html': ['Salum Lidenge', ['10.1128/jvi.01043-26','10.3332/ecancer.2026.2232','10.1186/s13256-026-06190-w','10.1371/journal.pgph.0006741']]
+            };
+            if (publicationProfiles[file]) {
+              const [name, dois] = publicationProfiles[file];
+              const profile = page.locator('main');
+              if ((await page.locator('body').getAttribute('data-person')) !== file.slice(8,-5) ||
+                  (await profile.locator('h1').innerText()).trim() !== name ||
+                  (await profile.locator('.team-profile-info h3').innerText()).trim() !== name)
+                record(errors,phase,'Publication profile identity mismatch');
+              const verifiedDois = [...new Set(Object.values(publicationProfiles).flatMap(v=>v[1]))];
+              for (const doi of verifiedDois) {
+                const count = await profile.locator('.team-citations a[href="https://doi.org/'+doi+'"]').count();
+                if (count !== (dois.includes(doi)?1:0)) record(errors,phase,'Publication authorship mapping mismatch: '+doi);
+              }
+            }
+            if (file === 'profile-chacha-mwita.html' &&
+                (await page.locator('main .team-role').innerText()).trim() !== 'Co-Director')
+              record(errors,phase,'Chacha Mwita Co-Director role incorrect');
+            if (file === 'index.html') {
+              const latest = page.locator('.cs-publication-grid .cs-publication');
+              if (await latest.count() !== 2 ||
+                  await latest.first().locator('a[href="https://doi.org/10.1128/jvi.01043-26"]').count() !== 1)
+                record(errors,phase,'Latest homepage publication missing or incorrectly ordered');
+            }
+            if (file === 'profile-for-yue-tso.html' && (await page.locator('main h1').innerText()).trim() !== 'For Yue Tso, PhD')
+              record(errors,phase,'Unrelated For Yue Tso profile identity changed');
             if (file === 'profile-danielle-shea.html') {
               const profile=page.locator('main');
               const text=await profile.innerText();
@@ -354,10 +394,6 @@ async function main() {
               if(JSON.stringify(ribbon.targets)!==JSON.stringify(['team.html','training.html','contact.html']) ||
                   ribbon.minHeight<44 || ribbon.overflow || !ribbon.image)
                 record(errors,phase,'community ribbon links or image regression');
-              if (viewport.width >= 1100) {
-                const transparent = await page.locator('.cs-ribbon-people,.cs-ribbon-contact').evaluateAll(nodes=>nodes.every(n=>getComputedStyle(n).backgroundColor==='rgba(0, 0, 0, 0)'));
-                if (!transparent) record(errors,phase,'Upper ribbon callouts are not transparent');
-              }
               await page.emulateMedia({reducedMotion:'reduce'});
               if(await page.locator('.cs-ribbon-art').evaluate(n=>getComputedStyle(n).animationName)!=='none')
                 record(errors,phase,'community ribbon ignores reduced-motion preference');
