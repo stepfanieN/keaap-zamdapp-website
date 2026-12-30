@@ -53,20 +53,20 @@ const SITE_DATA = {
         "source": "https://www.medschool.lsuhsc.edu/mgi/research.aspx"
       }
     ],
-    "governance": [
-      {
-        "key": "augusto-ochoa",
-        "role": "Chair, Steering / Advisory Committee",
-        "focus": []
-      },
+     "governance": [
       {
         "key": "victoria-seewaldt",
-        "role": "Steering / Advisory Committee Member",
+        "role": "Chair, Advisory Board",
         "focus": []
       },
       {
         "key": "william-bertrand",
-        "role": "Steering / Advisory Committee Member",
+        "role": "Advisory Board Member",
+        "focus": []
+      },
+      {
+        "key": "augusto-ochoa",
+        "role": "Advisory Board Member",
         "focus": []
       }
     ]
@@ -604,20 +604,61 @@ const SITE_DATA = {
     zambiaAdministrativeCore: [
       { name: "Mr. Irwin Kabinje", role: "Project Coordinator, Zambia", affiliation: "Zambia Administrative Core", image: "assets/img/profile-placeholder.svg", orcid: "" }
     ],
-    steeringAdvisory: [
-      { name: "Dr. Augusto Ochoa", role: "Chair, Steering / Advisory Committee", affiliation: "Department of Interdisciplinary Oncology, LSU Health New Orleans", image: "assets/img/profile-placeholder.svg", orcid: "" },
-      { name: "Dr. Mary Mayige", role: "Steering / Advisory Committee Member", affiliation: "Tanzania National Institute for Medical Research", image: "assets/img/profile-placeholder.svg", orcid: "" },
-      { name: "Dr. Andrea Pembe", role: "Steering / Advisory Committee Member", affiliation: "Muhimbili University of Health and Allied Sciences (MUHAS)", image: "assets/img/profile-placeholder.svg", orcid: "" },
-      { name: "Dr. Khamza Maunda", role: "Steering / Advisory Committee Member", affiliation: "Ocean Road Cancer Institute (ORCI)", image: "assets/img/profile-placeholder.svg", orcid: "" },
-      { name: "Dr. Nicolas Mwale", role: "Steering / Advisory Committee Member", affiliation: "Assistant Dean, University of Zambia School of Medicine", image: "assets/img/profile-placeholder.svg", orcid: "" },
-      { name: "Dr. Victoria Seewaldt", role: "Steering / Advisory Committee Member", affiliation: "Department of Population Sciences, City of Hope", image: "assets/img/profile-placeholder.svg", orcid: "" },
-      { name: "Dr. William Bertrand", role: "Steering / Advisory Committee Member", affiliation: "School of Public Health, Tulane University", image: "assets/img/profile-placeholder.svg", orcid: "" },
-      { name: "Dr. Aaron Mujajati", role: "Steering / Advisory Committee Member", affiliation: "Consultant Internal Medicine Physician, University of Zambia School of Medicine", image: "assets/img/profile-placeholder.svg", orcid: "" }
+    advisoryBoard: [
+      {
+        "name": "Victoria Seewaldt",
+        "role": "Chair, Advisory Board",
+        "affiliation": "Department of Population Sciences, City of Hope",
+        "image": "assets/img/victoria-seewaldt-board.jpg",
+        "orcid": ""
+      },
+      {
+        "name": "Mary Mayige",
+        "role": "Advisory Board Member",
+        "affiliation": "Tanzania National Institute for Medical Research",
+        "image": "assets/img/mary-mayige-board.jpg",
+        "orcid": ""
+      },
+      {
+        "name": "Andrea Pembe",
+        "role": "Advisory Board Member",
+        "affiliation": "Muhimbili University of Health and Allied Sciences (MUHAS)",
+        "image": "assets/img/andrea-pembe-board.jpg",
+        "orcid": ""
+      },
+      {
+        "name": "Khamza Maunda",
+        "role": "Advisory Board Member",
+        "affiliation": "Ocean Road Cancer Institute (ORCI)",
+        "image": "assets/img/khamza-maunda-board.png",
+        "orcid": ""
+      },
+      {
+        "name": "William Bertrand",
+        "role": "Advisory Board Member",
+        "affiliation": "School of Public Health, Tulane University",
+        "image": "assets/img/william-bertrand-board.jpg",
+        "orcid": ""
+      },
+      {
+        "name": "Nicholas Mwale",
+        "role": "Advisory Board Member",
+        "affiliation": "Assistant Dean (Postgraduates), University of Zambia School of Medicine",
+        "image": "assets/img/nicolas-mwale-board.jpg",
+        "orcid": ""
+      },
+      {
+        "name": "Augusto Ochoa",
+        "role": "Advisory Board Member",
+        "affiliation": "LSU-LCMC Cancer Center, LSU Health New Orleans",
+        "image": "assets/img/augusto-ochoa-board.jpg",
+        "orcid": ""
+      }
     ]
   },
   organizationChart: {
     image: "assets/img/consortium-organization-chart.png",
-    alt: "Consortium organization chart showing principal investigators, steering committee, external advisory panel, administrative core, data management and integration core, developmental core, and project teams.",
+    alt: "Consortium organization chart showing principal investigators, advisory board, administrative core, data management and integration core, developmental core, and project teams.",
     sections: [
       {
         title: "Principal Investigators",
@@ -629,19 +670,59 @@ const SITE_DATA = {
         ]
       },
       {
-        title: "Steering Committee",
-        type: "Governance",
-        people: [
-          { name: "Principal Investigators" },
-          { name: "Associate Directors" },
-          { name: "Project Leads" },
-          { name: "Core Leads" }
+        "title": "Advisory Board",
+        "type": "Governance",
+        "people": [
+          {
+            "name": "Victoria Seewaldt",
+            "role": "Chair, Advisory Board",
+            "affiliation": "Department of Population Sciences, City of Hope",
+            "image": "assets/img/victoria-seewaldt-board.jpg",
+            "orcid": ""
+          },
+          {
+            "name": "Mary Mayige",
+            "role": "Advisory Board Member",
+            "affiliation": "Tanzania National Institute for Medical Research",
+            "image": "assets/img/mary-mayige-board.jpg",
+            "orcid": ""
+          },
+          {
+            "name": "Andrea Pembe",
+            "role": "Advisory Board Member",
+            "affiliation": "Muhimbili University of Health and Allied Sciences (MUHAS)",
+            "image": "assets/img/andrea-pembe-board.jpg",
+            "orcid": ""
+          },
+          {
+            "name": "Khamza Maunda",
+            "role": "Advisory Board Member",
+            "affiliation": "Ocean Road Cancer Institute (ORCI)",
+            "image": "assets/img/khamza-maunda-board.png",
+            "orcid": ""
+          },
+          {
+            "name": "William Bertrand",
+            "role": "Advisory Board Member",
+            "affiliation": "School of Public Health, Tulane University",
+            "image": "assets/img/william-bertrand-board.jpg",
+            "orcid": ""
+          },
+          {
+            "name": "Nicholas Mwale",
+            "role": "Advisory Board Member",
+            "affiliation": "Assistant Dean (Postgraduates), University of Zambia School of Medicine",
+            "image": "assets/img/nicolas-mwale-board.jpg",
+            "orcid": ""
+          },
+          {
+            "name": "Augusto Ochoa",
+            "role": "Advisory Board Member",
+            "affiliation": "LSU-LCMC Cancer Center, LSU Health New Orleans",
+            "image": "assets/img/augusto-ochoa-board.jpg",
+            "orcid": ""
+          }
         ]
-      },
-      {
-        title: "External Advisory Panel",
-        type: "Governance",
-        people: [{ name: "External Advisory Panel" }]
       },
       {
         title: "Administrative Core",
@@ -943,7 +1024,7 @@ const SITE_I18N = {
         servicesTitle: "Services and capabilities"
       },
       training: { eyebrow: "Fellows & Training", title: "Fellows and Training", intro: "Fellows, student trainees, clinicians, laboratory scientists, pathologists, and data-focused teams participate in mentorship, workshops, degree training, and project-based research." },
-      organization: { eyebrow: "Organization", title: "Consortium Organization", intro: "The consortium structure brings together principal investigators, project teams, core leadership, the steering committee, and the external advisory panel.", directoryTitle: "Organization Directory", directoryIntro: "Structured listing of the leadership, advisory, core, and project groups shown in the organization chart." },
+      organization: { eyebrow: "Organization", title: "Consortium Organization", intro: "The consortium structure brings together principal investigators, project teams, core leadership, the advisory board.", directoryTitle: "Organization Directory", directoryIntro: "Structured listing of the leadership, advisory, core, and project groups shown in the organization chart." },
       publications: { eyebrow: "Publications", title: "Publication database", intro: "Search and filter scholarly outputs by program, year, topic, and country. Citations include DOI, PMID, and PMCID details." },
       news: { eyebrow: "News", title: "News and Updates", intro: "Updates for training workshops, fellows' achievements, publications, conference presentations, new collaborations, and program milestones." },
       contact: { eyebrow: "Contact", title: "Contact the consortium", intro: "For collaboration, training, publication, or program-related inquiries, please contact the consortium team using the form below.", formTitle: "Program inquiry", consent: "I consent to being contacted about this inquiry.", success: "Thank you. The consortium team will review your inquiry." },
@@ -1160,7 +1241,7 @@ const SITE_I18N = {
         servicesTitle: "Huduma na uwezo"
       },
       training: { eyebrow: "Watafiti & Mafunzo", title: "Watafiti na Mafunzo", intro: "Watafiti, wanafunzi, wahudumu wa kliniki, wanasayansi wa maabara, wataalamu wa patholojia, na timu za data hushiriki katika ushauri, warsha, mafunzo ya shahada, na utafiti wa miradi." },
-      organization: { eyebrow: "Muundo", title: "Muundo wa Muungano", intro: "Muundo wa muungano unaunganisha wachunguzi wakuu, timu za miradi, uongozi wa vitengo, kamati ya uongozi, na jopo la ushauri wa nje.", directoryTitle: "Orodha ya Muundo", directoryIntro: "Orodha ya vikundi vya uongozi, ushauri, vitengo, na miradi vinavyoonyeshwa katika chati ya muundo." },
+      organization: { eyebrow: "Muundo", title: "Muundo wa Muungano", intro: "Muundo wa muungano unaunganisha wachunguzi wakuu, timu za miradi, uongozi wa vitengo, bodi ya ushauri.", directoryTitle: "Orodha ya Muundo", directoryIntro: "Orodha ya vikundi vya uongozi, ushauri, vitengo, na miradi vinavyoonyeshwa katika chati ya muundo." },
       publications: { eyebrow: "Machapisho", title: "Hifadhidata ya machapisho", intro: "Tafuta na chuja matokeo ya kisayansi kwa programu, mwaka, mada, na nchi. Nukuu zinajumuisha maelezo ya DOI, PMID, na PMCID." },
       news: { eyebrow: "Habari", title: "Habari na Taarifa", intro: "Taarifa kuhusu warsha za mafunzo, mafanikio ya watafiti, machapisho, mawasilisho ya mikutano, ushirikiano mpya, na hatua za programu." },
       contact: { eyebrow: "Mawasiliano", title: "Wasiliana na muungano", intro: "Huduma ya mawasiliano mtandaoni haipatikani kwa sasa.", formTitle: "Swali kuhusu programu", consent: "Ninakubali kuwasiliana nami kuhusu swali hili.", success: "Asante. Timu ya muungano itapitia swali lako." },
@@ -1178,7 +1259,7 @@ const SITE_I18N = {
 const INVESTIGATOR_PROFILES = {
   "alick-bwanga": {
     "name": "Alick Bwanga",
-    "displayName": "Dr. Alick Bwanga",
+    "displayName": "Alick Bwanga, MBChB, MMed, FACS, FCS(ECSA), FZCMS",
     "professionalTitle": "Consultant General Surgeon, Lecturer and Researcher",
     "affiliation": "University Teaching Hospitals / University of Zambia",
     "country": "Zambia",
@@ -1198,7 +1279,13 @@ const INVESTIGATOR_PROFILES = {
       "AMTRIP",
       "AMTRIP Current Fellows"
     ],
-    "projectRoles": [{ "role": "Current Fellow", "program": "AMTRIP", "href": "training.html?program=AMTRIP#fellows-directory" }],
+    "projectRoles": [
+      {
+        "role": "Current Fellow",
+        "program": "AMTRIP",
+        "href": "training.html?program=AMTRIP#fellows-directory"
+      }
+    ],
     "publicationSource": "Selected journal articles verified against published bibliographic records.",
     "publications": [
       {
@@ -1257,11 +1344,20 @@ const INVESTIGATOR_PROFILES = {
   "danielle-shea": {
     "name": "Danielle Shea",
     "professionalTitle": "Laboratory Manager",
-    "projectRoles": [{"role":"Laboratory Manager","program":"U.S. Research & Laboratory Team","href":"country-united-states.html#us-research-team"}],
+    "projectRoles": [
+      {
+        "role": "Laboratory Manager",
+        "program": "U.S. Research & Laboratory Team",
+        "href": "country-united-states.html#us-research-team"
+      }
+    ],
     "affiliation": "LSU Health New Orleans",
     "country": "United States",
     "image": "assets/img/danielle-shea-portrait.webp",
-    "additionalGroups": ["Laboratory and Research Operations"]
+    "additionalGroups": [
+      "Laboratory and Research Operations"
+    ],
+    "displayName": "Danielle Shea"
   },
   "jane-musumali-musonda": {
     "name": "Jane Musumali-Musonda",
@@ -1346,7 +1442,8 @@ const INVESTIGATOR_PROFILES = {
         "url": "https://doi.org/10.1007/s13365-022-01099-8",
         "doi": "10.1007/s13365-022-01099-8"
       }
-    ]
+    ],
+    "displayName": "Jane Musumali-Musonda, MSc, BSc"
   },
   "watson-zulu": {
     "name": "Watson Zulu",
@@ -1408,26 +1505,48 @@ const INVESTIGATOR_PROFILES = {
         "type": "Journal article",
         "url": "https://doi.org/10.1016/j.jcpo.2021.100298"
       }
-    ]
+    ],
+    "displayName": "Watson Zulu, MSc, BEd"
   },
   "michael-paraskevas": {
     "name": "Michael Paraskevas",
     "country": "Zambia",
     "orcid": "0009-0009-4548-8074",
     "image": "assets/img/michael-paraskevas.webp",
-    "professionalTitle": "MSc Researcher, Clinical Pathology"
+    "professionalTitle": "MSc Researcher, Clinical Pathology",
+    "displayName": "Michael Paraskevas"
   },
   "charles-wood": {
     "name": "Charles Wood",
-    "displayName": "Dr. Charles Wood",
+    "displayName": "Charles Wood, PhD",
     "affiliation": "LSU Health New Orleans",
     "country": "United States",
     "orcid": "",
-    "image": ""
+    "image": "",
+    "professionalTitle": "Consortium Principal Investigator",
+    "qualifications": "PhD (Microbiology), Columbia University",
+    "biography": "Charles Wood is Professor of Interdisciplinary Oncology at LSU Health New Orleans and leads research into HIV and Kaposi sarcoma-associated herpesvirus (KSHV). He serves as a principal investigator of the consortium.",
+    "interests": [
+      "HIV and KSHV transmission and pathogenesis",
+      "Viral oncology and Kaposi sarcoma",
+      "International research partnerships and research training"
+    ],
+    "projectRoles": [
+      {
+        "role": "Principal Investigator",
+        "program": "KEAAP",
+        "href": "keaap.html"
+      },
+      {
+        "role": "Wood Lab",
+        "program": "LSU Health New Orleans",
+        "href": "https://medschool.lsuhsc.edu/interdisciplinary_oncology/labs/wood_lab.aspx"
+      }
+    ]
   },
   "owen-ngalamika": {
     "name": "Owen Ngalamika",
-    "displayName": "Dr. Owen Ngalamika",
+    "displayName": "Owen Ngalamika, MBBS, MMed",
     "affiliation": "University of Zambia School of Medicine / University Teaching Hospitals",
     "country": "Zambia",
     "orcid": "0000-0002-0648-4128",
@@ -1516,7 +1635,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "julius-mwaiselage": {
     "name": "Julius Mwaiselage",
-    "displayName": "Dr. Julius Mwaiselage",
+    "displayName": "Julius Mwaiselage",
     "affiliation": "Ocean Road Cancer Institute",
     "country": "Tanzania",
     "orcid": "",
@@ -1524,7 +1643,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "salum-lidenge": {
     "name": "Salum Lidenge",
-    "displayName": "Dr. Salum Lidenge",
+    "displayName": "Salum Lidenge",
     "affiliation": "Ocean Road Cancer Institute, Dar es Salaam, Tanzania",
     "country": "Tanzania",
     "orcid": "",
@@ -1532,7 +1651,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "irwin-kabinje": {
     "name": "Irwin Kabinje",
-    "displayName": "Irwin Kabinje Mawani",
+    "displayName": "Irwin Kabinje Mawani, BSc",
     "affiliation": "University Teaching Hospitals / Cancer Diseases Hospital (UTH/CDH)",
     "country": "Zambia",
     "orcid": "0009-0007-5563-0981",
@@ -1561,71 +1680,63 @@ const INVESTIGATOR_PROFILES = {
   },
   "augusto-ochoa": {
     "name": "Augusto Ochoa",
-    "displayName": "Dr. Augusto Ochoa",
-    "affiliation": "Department of Interdisciplinary Oncology, LSU Health New Orleans",
+    "displayName": "Augusto Ochoa, MD",
+    "affiliation": "LSU-LCMC Cancer Center, LSU Health New Orleans",
     "country": "United States",
     "orcid": "",
-    "image": ""
+    "image": "assets/img/augusto-ochoa-board.jpg"
   },
   "mary-mayige": {
     "name": "Mary Mayige",
-    "displayName": "Dr. Mary Mayige",
+    "displayName": "Mary Mayige, MBChB, MPH, PhD",
     "affiliation": "Tanzania National Institute for Medical Research",
     "country": "Tanzania",
     "orcid": "",
-    "image": ""
+    "image": "assets/img/mary-mayige-board.jpg"
   },
   "andrea-pembe": {
     "name": "Andrea Pembe",
-    "displayName": "Dr. Andrea Pembe",
+    "displayName": "Andrea Pembe, MD, MMed, PhD",
     "affiliation": "Muhimbili University of Health and Allied Sciences (MUHAS)",
     "country": "Tanzania",
     "orcid": "",
-    "image": ""
+    "image": "assets/img/andrea-pembe-board.jpg"
   },
   "khamza-maunda": {
     "name": "Khamza Maunda",
-    "displayName": "Dr. Khamza Maunda",
+    "displayName": "Khamza Maunda",
     "affiliation": "Ocean Road Cancer Institute (ORCI)",
     "country": "Tanzania",
     "orcid": "",
-    "image": ""
+    "image": "assets/img/khamza-maunda-board.png"
   },
   "nicolas-mwale": {
-    "name": "Nicolas Mwale",
-    "displayName": "Dr. Nicholas Mwale",
-    "affiliation": "Assistant Dean, University of Zambia School of Medicine",
+    "name": "Nicholas Mwale",
+    "displayName": "Nicholas Mwale",
+    "affiliation": "Assistant Dean (Postgraduates), University of Zambia School of Medicine",
     "country": "Zambia",
     "orcid": "",
-    "image": ""
+    "image": "assets/img/nicolas-mwale-board.jpg"
   },
   "victoria-seewaldt": {
     "name": "Victoria Seewaldt",
-    "displayName": "Dr. Victoria Seewaldt",
+    "displayName": "Victoria Seewaldt, MD",
     "affiliation": "Department of Population Sciences, City of Hope",
     "country": "United States",
     "orcid": "",
-    "image": ""
+    "image": "assets/img/victoria-seewaldt-board.jpg"
   },
   "william-bertrand": {
     "name": "William Bertrand",
-    "displayName": "Dr. William Bertrand",
+    "displayName": "William Bertrand, PhD",
     "affiliation": "School of Public Health, Tulane University",
     "country": "United States",
     "orcid": "",
-    "image": ""
-  },
-  "aaron-mujajati": {
-    "name": "Aaron Mujajati",
-    "displayName": "Dr. Aaron Mujajati",
-    "affiliation": "Consultant Internal Medicine Physician, University of Zambia School of Medicine",
-    "country": "Zambia",
-    "orcid": "",
-    "image": ""
+    "image": "assets/img/william-bertrand-board.jpg"
   },
   "john-west": {
     "name": "John West",
-    "displayName": "Dr. John West",
+    "displayName": "John West, PhD",
     "affiliation": "LSU Health New Orleans",
     "country": "United States",
     "orcid": "",
@@ -1633,7 +1744,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "catherine-chunda-liyoka": {
     "name": "Catherine Chunda-Liyoka",
-    "displayName": "Dr. Catherine Chunda-Liyoka",
+    "displayName": "Catherine Chunda-Liyoka",
     "affiliation": "University Teaching Hospitals",
     "country": "Zambia",
     "orcid": "",
@@ -1641,7 +1752,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "john-ngowi": {
     "name": "John Ngowi",
-    "displayName": "Dr. John Ngowi",
+    "displayName": "John Ngowi",
     "affiliation": "Ocean Road Cancer Institute",
     "country": "Tanzania",
     "orcid": "",
@@ -1649,7 +1760,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "tekeda-ferguson": {
     "name": "Tekeda Ferguson",
-    "displayName": "Dr. Tekeda Ferguson",
+    "displayName": "Tekeda Ferguson, MPH, MSPH, PhD",
     "affiliation": "LSU Health New Orleans",
     "country": "United States",
     "orcid": "",
@@ -1661,7 +1772,7 @@ const INVESTIGATOR_PROFILES = {
     "country": "Zambia",
     "orcid": "0000-0003-2726-1748",
     "image": "assets/img/stepfanie-siyumbwa.webp",
-    "displayName": "Stepfanie Namatama Siyumbwa",
+    "displayName": "Stepfanie Namatama Siyumbwa, MPH, MASc, BSc",
     "professionalTitle": "Biostatistician and Co-Director, Data Management and Integration Core",
     "qualifications": "Master of Public Health (concentration in Biostatistics), Master of Applied Science (Research), BSc (Biotechnology)",
     "biography": "Stepfanie Namatama Siyumbwa is a biostatistician and global health researcher serving as Co-Director of the KEAAP Data Management and Integration Core in Zambia. She holds a Master of Public Health with a concentration in Biostatistics from the University of Nebraska Medical Center and a Master of Applied Science by Research from UCSI University. Her research focuses on HIV-associated malignancies, cancer epidemiology, survival analysis and health disparities in sub-Saharan Africa. She combines expertise in quantitative methods, clinical research, digital pathology and research data infrastructure. As a Fogarty AMTRIP fellow, she is committed to research capacity strengthening, mentorship and evidence-based cancer care.",
@@ -1880,7 +1991,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "chacha-mwita": {
     "name": "Chacha Mwita",
-    "displayName": "Dr. Chacha Mwita",
+    "displayName": "Chacha Mwita",
     "affiliation": "Ocean Road Cancer Institute",
     "country": "Tanzania",
     "orcid": "",
@@ -1888,7 +1999,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "chipepo-kankasa": {
     "name": "Chipepo Kankasa",
-    "displayName": "Dr. Chipepo Kankasa",
+    "displayName": "Chipepo Kankasa",
     "affiliation": "University Teaching Hospitals",
     "country": "Zambia",
     "orcid": "",
@@ -1896,7 +2007,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "susan-msadabwe": {
     "name": "Susan Msadabwe",
-    "displayName": "Dr. Susan Msadabwe",
+    "displayName": "Susan Msadabwe",
     "affiliation": "Cancer Diseases Hospital",
     "country": "Zambia",
     "orcid": "",
@@ -1904,7 +2015,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "mike-hagensee": {
     "name": "Mike Hagensee",
-    "displayName": "Dr. Mike Hagensee",
+    "displayName": "Mike Hagensee, MD, PhD",
     "affiliation": "LSU Health New Orleans",
     "country": "United States",
     "orcid": "",
@@ -1912,7 +2023,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "peter-julius": {
     "name": "Peter Julius",
-    "displayName": "Dr. Peter Julius",
+    "displayName": "Peter Julius, BScHB, MBChB, MMed",
     "affiliation": "University of Zambia School of Medicine / University Teaching Hospitals",
     "country": "Zambia",
     "orcid": "0000-0002-7187-6101",
@@ -1995,7 +2106,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "for-yue-tso": {
     "name": "For Yue Tso",
-    "displayName": "Dr. For Yue Tso",
+    "displayName": "For Yue Tso, PhD",
     "affiliation": "LSU Health New Orleans",
     "country": "United States",
     "orcid": "",
@@ -2003,7 +2114,7 @@ const INVESTIGATOR_PROFILES = {
   },
   "angela-mlole": {
     "name": "Angela Mlole",
-    "displayName": "Dr. Angela Mlole",
+    "displayName": "Angela Mlole",
     "affiliation": "Ocean Road Cancer Institute",
     "country": "Tanzania",
     "orcid": "",
@@ -2055,6 +2166,7 @@ SITE_DATA.fellowDirectory = [
   },
   {
     "name": "Dr. Cordelia Maria Himwaze",
+    "displayName": "Cordelia Maria Himwaze, MMed",
     "program": "AMTRIP",
     "country": "Zambia",
     "affiliation": "Office of the State Forensic Pathologist, Lusaka",
