@@ -2011,8 +2011,10 @@ const INVESTIGATOR_PROFILES = {
     "displayName": "Stepfanie Namatama Siyumbwa, MPH, MASc, BSc",
     "professionalTitle": "Biostatistician and Co-Director, Data Management and Integration Core",
     "qualifications": "Master of Public Health (concentration in Biostatistics), Master of Applied Science (Research), BSc (Biotechnology)",
-    "biography": "Stepfanie Namatama Siyumbwa is a biostatistician and global health researcher serving as Co-Director of the KEAAP Data Management and Integration Core in Zambia. She holds a Master of Public Health with a concentration in Biostatistics from the University of Nebraska Medical Center and a Master of Applied Science by Research from UCSI University. Her research focuses on HIV-associated malignancies, cancer epidemiology, survival analysis and health disparities in sub-Saharan Africa. She combines expertise in quantitative methods, clinical research, digital pathology and research data infrastructure. As a Fogarty AMTRIP fellow, she is committed to research capacity strengthening, mentorship and evidence-based cancer care.",
+    "biography": "Stepfanie Namatama Siyumbwa is a biostatistician and global health researcher serving as Co-Director of the KEAAP Data Management and Integration Core in Zambia. She holds a Master of Public Health with a concentration in Biostatistics from the University of Nebraska Medical Center and a Master of Applied Science by Research from UCSI University. Her research focuses on HIV-associated malignancies, cancer epidemiology and health disparities in sub-Saharan Africa. She is committed to reproducible research and transparent analytical workflows. Her future research direction includes responsible applications of artificial intelligence in health. She combines expertise in quantitative methods, clinical research, digital pathology and research data infrastructure. As a Fogarty AMTRIP fellow, she is committed to research capacity strengthening, mentorship and evidence-based cancer care.",
     "interests": [
+      "Artificial intelligence in health (emerging research direction)",
+      "Research reproducibility and transparent analytical workflows",
       "HIV-associated cancer epidemiology",
       "Social determinants of cancer risk and outcomes",
       "Implementation science and integrated HIV–cancer care",
