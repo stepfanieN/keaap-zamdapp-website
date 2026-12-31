@@ -653,6 +653,13 @@ const SITE_DATA = {
         "affiliation": "LSU-LCMC Cancer Center, LSU Health New Orleans",
         "image": "assets/img/augusto-ochoa-board.jpg",
         "orcid": ""
+      },
+      {
+        "name": "Aaron Mujajati",
+        "role": "Advisory Board Member",
+        "affiliation": "Consultant Internal Medicine Physician, University of Zambia School of Medicine",
+        "image": "assets/img/aaron-mujajati-board.webp",
+        "orcid": ""
       }
     ]
   },
@@ -720,6 +727,13 @@ const SITE_DATA = {
             "role": "Advisory Board Member",
             "affiliation": "LSU-LCMC Cancer Center, LSU Health New Orleans",
             "image": "assets/img/augusto-ochoa-board.jpg",
+            "orcid": ""
+          },
+          {
+            "name": "Aaron Mujajati",
+            "role": "Advisory Board Member",
+            "affiliation": "Consultant Internal Medicine Physician, University of Zambia School of Medicine",
+            "image": "assets/img/aaron-mujajati-board.webp",
             "orcid": ""
           }
         ]
@@ -1920,6 +1934,14 @@ const INVESTIGATOR_PROFILES = {
     "country": "United States",
     "orcid": "",
     "image": "assets/img/william-bertrand-board.jpg"
+  },
+  "aaron-mujajati": {
+    "name": "Aaron Mujajati",
+    "displayName": "Aaron Mujajati",
+    "affiliation": "Consultant Internal Medicine Physician, University of Zambia School of Medicine",
+    "country": "Zambia",
+    "orcid": "",
+    "image": "assets/img/aaron-mujajati-board.webp"
   },
   "john-west": {
     "name": "John West",
