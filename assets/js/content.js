@@ -1,4 +1,83 @@
 const SITE_DATA = {
+  researchLegacy: {
+    "startYear": 1995,
+    "source": {
+      "label": "LSU Health New Orleans · Global Viral Oncology Research and Training Programs",
+      "url": "https://www.medschool.lsuhsc.edu/cancer_center/research/global_viral_oncology_research_and_training_programs.aspx"
+    },
+    "milestones": [
+      {
+        "year": 1995,
+        "en": {
+          "title": "Research roots in Zambia",
+          "description": "Kaposi sarcoma research in Zambia forms part of the long-standing collaboration that underpins HACRC today."
+        },
+        "sw": {
+          "title": "Mizizi ya utafiti nchini Zambia",
+          "description": "Utafiti wa Kaposi sarcoma nchini Zambia ni sehemu ya ushirikiano wa muda mrefu unaounga mkono HACRC leo."
+        }
+      },
+      {
+        "year": 2002,
+        "en": {
+          "title": "A dedicated research clinic",
+          "description": "A research clinic was established on the University Teaching Hospital campus in Zambia."
+        },
+        "sw": {
+          "title": "Kliniki maalumu ya utafiti",
+          "description": "Kliniki ya utafiti ilianzishwa katika eneo la Hospitali ya Mafundisho ya Chuo Kikuu nchini Zambia."
+        }
+      },
+      {
+        "year": 2005,
+        "en": {
+          "title": "Laboratory capacity expands",
+          "description": "The research laboratory in Zambia was expanded and fitted with new equipment."
+        },
+        "sw": {
+          "title": "Upanuzi wa uwezo wa maabara",
+          "description": "Maabara ya utafiti nchini Zambia ilipanuliwa na kuwekewa vifaa vipya."
+        }
+      },
+      {
+        "year": 2011,
+        "en": {
+          "title": "Strengthening pathology",
+          "description": "An immunohistochemistry laboratory was established to strengthen pathology services."
+        },
+        "sw": {
+          "title": "Kuimarisha patholojia",
+          "description": "Maabara ya immunohistokemia ilianzishwa ili kuimarisha huduma za patholojia."
+        }
+      },
+      {
+        "year": 2014,
+        "en": {
+          "title": "Expansion into Tanzania",
+          "description": "The research collaborations extended to Tanzania, building a broader regional network."
+        },
+        "sw": {
+          "title": "Upanuzi hadi Tanzania",
+          "description": "Ushirikiano wa utafiti ulipanuka hadi Tanzania na kujenga mtandao mpana zaidi wa kikanda."
+        }
+      },
+      {
+        "year": 2026,
+        "source": {
+          "label": "HACRC",
+          "url": "https://hacrc.org/"
+        },
+        "en": {
+          "title": "A shared digital presence",
+          "description": "HACRC launched its public website to connect the consortium’s research, training and scientific community."
+        },
+        "sw": {
+          "title": "Jukwaa la pamoja la kidijitali",
+          "description": "HACRC ilizindua tovuti yake ya umma ili kuunganisha utafiti, mafunzo na jumuiya ya kisayansi ya muungano."
+        }
+      }
+    ]
+  },
   usResearchTeam: {
     "labs": [
       {
