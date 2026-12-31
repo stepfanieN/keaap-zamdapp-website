@@ -1,0 +1,157 @@
+/* Home editorial publications and public-record statistics.
+   Colours and typography inherit the HACRC design system. No inline chart styles. */
+#main .cs-home .cs-editorial-list .cs-heading{margin-bottom:0;padding-bottom:14px}
+#main .cs-home .cs-editorial-list .cs-publication-grid{display:block}
+#main .cs-home .cs-editorial-list .cs-publication{
+  display:grid;grid-template-columns:minmax(76px,.52fr) minmax(150px,1.18fr) minmax(0,3.15fr) auto;
+  align-items:center;gap:clamp(16px,2.4vw,36px);min-height:0;padding:clamp(20px,2.5vw,35px) 0;
+  border:0;border-bottom:1px solid var(--blue);background:none;color:var(--ink);min-width:0
+}
+#main .cs-home .cs-editorial-list .cs-publication:first-child {background:none;color:var(--ink)}
+#main .cs-home .cs-editorial-list .cs-publication:first-child :is(h3,.cs-journal,.cs-text-link){color:inherit;text-shadow:none;max-width:none}
+#main .cs-home .cs-editorial-list .cs-publication:first-child .cs-text-link{color:var(--blue-dark)}
+#main .cs-home .cs-editorial-list .cs-publication:first-child :focus-visible{outline:2px solid var(--blue-dark);outline-offset:4px}
+#main .cs-home .cs-editorial-list .cs-publication-date{
+  align-self:start;display:flex;flex-direction:column;gap:1px;color:var(--blue-dark);font:400 clamp(1.05rem,1.6vw,1.5rem)/1.3 var(--font-swiss);
+  font-variant-numeric:tabular-nums;padding-top:4px
+}
+#main .cs-home .cs-editorial-list .cs-publication-art{margin:0;min-width:0;align-self:center}
+#main .cs-home .cs-editorial-list .cs-publication-art img{display:block;aspect-ratio:1000/563;width:100%;height:auto;object-fit:cover;margin:0}
+#main .cs-home .cs-editorial-list .cs-publication-art figcaption{margin:4px 0 0;color:#555d70;font:400 .72rem/1.35 var(--font-swiss)}
+#main .cs-home .cs-editorial-list .cs-publication-copy{min-width:0}
+#main .cs-home .cs-editorial-list .cs-publication h3{margin:0 0 10px;color:var(--ink);font:400 clamp(1.35rem,2.15vw,2rem)/1.17 var(--discovery-serif)!important;letter-spacing:-.018em!important;overflow-wrap:anywhere}
+#main .cs-home .cs-editorial-list .cs-publication .cs-journal{font:400 var(--type-meta)/1.5 var(--font-swiss)!important;margin:0;color:#444b5d;overflow-wrap:anywhere}
+#main .cs-home .cs-editorial-list .cs-article-link{align-self:center;margin:0;white-space:nowrap;color:var(--blue-dark);font-size:var(--type-control)!important;font-weight:700}
+#main .cs-home .cs-editorial-list .cs-publication-no-art .cs-publication-copy{grid-column:2/4}
+#main .cs-home .cs-data-dashboard{background:#f5f7fc;border-top:1px solid #dbe1ed;border-bottom:1px solid #dbe1ed;padding:clamp(32px,4.4vw,64px) 0}
+#main .cs-home .cs-data-dashboard>.cs-wrap{display:block}
+#main .cs-data-dashboard .cs-stat-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;border-bottom:1px solid var(--blue);padding-bottom:22px;margin-bottom:24px}
+#main .cs-data-dashboard .cs-stat-heading h2{font-family:var(--discovery-serif);font-weight:400;line-height:1.12!important;letter-spacing:-.025em!important;margin:0 0 7px}
+#main .cs-data-dashboard .cs-stat-heading p{margin:0;font-size:var(--type-body);color:#535a69}
+#main .cs-data-dashboard .cs-stat-scope{color:#535a69;font:500 var(--type-meta)/1.4 var(--font-swiss);text-align:right;white-space:nowrap}
+#main .cs-home .cs-data-dashboard .cs-headline-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0 0 32px;align-items:stretch}
+#main .cs-data-dashboard .cs-metric{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:6px clamp(16px,2vw,30px);text-decoration:none;color:var(--ink);border:0;border-left:1px solid #cfd7e5;min-width:0}
+#main .cs-data-dashboard .cs-metric:first-child{padding-left:0;border-left:0}
+#main .cs-home .cs-data-dashboard .cs-headline-metrics .cs-metric strong{font-size:clamp(2.6rem,4.6vw,4.4rem);font-weight:600;color:var(--blue-dark);line-height:1.05;letter-spacing:-.055em}
+#main .cs-data-dashboard .cs-metric>span{font:500 var(--type-body)/1.35 var(--font-swiss);overflow-wrap:anywhere}
+#main .cs-data-dashboard .cs-stat-arrow{font-size:.88em;color:var(--blue-dark);white-space:nowrap}
+#main .cs-data-dashboard .cs-metric:is(:hover,:focus-visible)>span{text-decoration:underline;text-underline-offset:3px}
+#main .cs-data-dashboard :is(a,meter):focus-visible{outline:2px solid var(--blue-dark);outline-offset:3px}
+#main .cs-data-dashboard .cs-stat-panels{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px}
+#main .cs-data-dashboard .cs-stat-panel{min-width:0;background:#fff;padding:clamp(18px,2.2vw,33px);border-top:3px solid var(--blue-dark)}
+#main .cs-data-dashboard .cs-panel-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;min-width:0}
+#main .cs-data-dashboard .cs-panel-heading h3,#main .cs-data-dashboard .cs-portfolio-heading h3{font-family:var(--discovery-serif);font-weight:400;font-size:clamp(1.35rem,2.05vw,1.85rem)!important;line-height:1.22!important;margin:0;letter-spacing:-.018em!important}
+#main .cs-data-dashboard .cs-panel-heading a{min-height:44px;white-space:nowrap;font-size:var(--type-control)!important}
+#main .cs-data-dashboard .cs-panel-subtitle{font-size:var(--type-meta);color:#535a69;font-weight:400;margin:2px 0 12px}
+#main .cs-data-dashboard .cs-year-summary{display:flex;gap:11px;align-items:baseline;margin:0 0 6px}
+#main .cs-data-dashboard .cs-year-summary>strong{font:600 clamp(1.85rem,3vw,2.6rem)/1 var(--font-swiss);color:var(--blue-dark);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+#main .cs-data-dashboard .cs-year-summary>span{font:500 var(--type-body)/1.4 var(--font-swiss);color:#454c5e}
+#main .cs-data-dashboard .cs-year-bars{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(4px,.7vw,12px);margin:13px 0 0;padding:0;align-items:end}
+#main .cs-data-dashboard .cs-year-bar{min-width:0;display:flex;flex-direction:column;align-items:center;gap:0}
+#main .cs-data-dashboard .cs-bar-column{position:relative;display:flex;flex-direction:column-reverse;width:min(70%,41px);height:128px;align-items:stretch;margin-top:20px}
+#main .cs-data-dashboard .cs-bar-column>span{flex:1;min-height:0;display:block;position:relative}
+#main .cs-data-dashboard .cs-bar-filled{background:#7297e9}
+#main .cs-data-dashboard .cs-year-bar:last-child .cs-bar-filled{background:var(--blue-dark)}
+#main .cs-data-dashboard .cs-bar-column b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:600 .84rem/1.4 var(--font-swiss);color:#273b63;white-space:nowrap}
+#main .cs-data-dashboard .cs-bar-column .cs-zero{bottom:0}
+#main .cs-data-dashboard .cs-year-label{width:100%;text-align:center;border-top:1px solid #bdc9dd;padding-top:6px;color:#535a69;font:400 clamp(.64rem,1vw,.84rem)/1.3 var(--font-swiss);font-variant-numeric:tabular-nums}
+#main .cs-data-dashboard .cs-year-bar:last-child .cs-year-label{color:var(--blue-dark);font-weight:700}
+#main .cs-data-dashboard .cs-chart-note{font-size:.82rem;line-height:1.45;color:#5a6272;margin:13px 0 0}
+#main .cs-data-dashboard .cs-stat-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#main .cs-data-dashboard .cs-country-stats{list-style:none;display:grid;gap:10px;margin:0;padding:0}
+#main .cs-data-dashboard .cs-country-stat{min-width:0}
+#main .cs-data-dashboard .cs-country-stat>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font:500 var(--type-body)/1.3 var(--font-swiss)}
+#main .cs-data-dashboard .cs-country-stat>div a{color:#292f3c;text-decoration:none}
+#main .cs-data-dashboard .cs-country-stat>div a:hover{text-decoration:underline}
+#main .cs-data-dashboard .cs-country-stat strong{color:var(--blue-dark);font-weight:600;font-variant-numeric:tabular-nums}
+#main .cs-data-dashboard .cs-country-stat meter{display:block;width:100%;height:8px;margin:6px 0 0;appearance:none;background:#e6ebf5;border:0;border-radius:0}
+#main .cs-data-dashboard meter::-webkit-meter-bar{background:#e6ebf5;border:0;border-radius:0;box-shadow:none}
+#main .cs-data-dashboard meter::-webkit-meter-optimum-value{background:var(--blue-dark);border-radius:0}
+#main .cs-data-dashboard meter::-moz-meter-bar{background:var(--blue-dark);border-radius:0}
+#main .cs-data-dashboard .cs-fellow-summary{margin:19px 0 0;padding-top:13px;border-top:1px solid #d6dfef}
+#main .cs-data-dashboard .cs-fellow-summary h4{margin:0 0 9px;font:600 var(--type-meta)/1.35 var(--font-swiss)!important}
+#main .cs-data-dashboard .cs-fellow-status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+#main .cs-data-dashboard .cs-fellow-status>div{display:grid;gap:3px;min-width:0}
+#main .cs-data-dashboard .cs-fellow-status strong{font:600 1.4rem/1 var(--font-swiss);color:var(--blue-dark);font-variant-numeric:tabular-nums}
+#main .cs-data-dashboard .cs-fellow-status span{font:400 .83rem/1.4 var(--font-swiss);color:#535a69;overflow-wrap:anywhere}
+#main .cs-data-dashboard .cs-portfolio-heading{border-bottom:1px solid #cfd7e5;margin:27px 0 16px;padding-bottom:12px}
+#main .cs-data-dashboard .cs-portfolio-metrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;align-items:stretch}
+#main .cs-home .cs-data-dashboard .cs-portfolio-metrics .cs-metric strong{color:var(--blue-dark);font-size:clamp(1.75rem,2.8vw,2.45rem);font-weight:600;line-height:1;letter-spacing:-.045em}
+#main .cs-data-dashboard .cs-portfolio-metrics .cs-metric>span{font-size:var(--type-meta)}
+#main .cs-data-dashboard .cs-stat-footnote{font:400 .82rem/1.5 var(--font-swiss);margin:24px 0 0;color:#535a69}
+@media(max-width:950px){
+  #main .cs-home .cs-editorial-list .cs-publication{grid-template-columns:72px minmax(130px,1.08fr) minmax(0,2.6fr);gap:18px}
+  #main .cs-home .cs-editorial-list .cs-article-link{grid-column:3;justify-self:start}
+  #main .cs-home .cs-editorial-list .cs-publication-no-art .cs-publication-copy{grid-column:2/4}
+  #main .cs-home .cs-editorial-list .cs-publication-no-art .cs-article-link{grid-column:2/4}
+  #main .cs-data-dashboard .cs-portfolio-metrics{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}
+  #main .cs-data-dashboard .cs-portfolio-metrics .cs-metric:nth-child(4){padding-left:0;border-left:0}
+}
+@media(max-width:720px){
+  #main .cs-home .cs-editorial-list .cs-publication{grid-template-columns:70px minmax(0,1fr);gap:10px 16px;padding:22px 0}
+  #main .cs-home .cs-editorial-list .cs-publication-art{max-width:330px;grid-column:2;grid-row:1}
+  #main .cs-home .cs-editorial-list .cs-publication-copy,#main .cs-home .cs-editorial-list .cs-publication-no-art .cs-publication-copy{grid-column:1/-1;grid-row:2}
+  #main .cs-home .cs-editorial-list .cs-article-link,#main .cs-home .cs-editorial-list .cs-publication-no-art .cs-article-link{grid-column:1/-1}
+  #main .cs-home .cs-editorial-list .cs-publication h3{font-size:var(--type-subheading)!important;line-height:1.25!important}
+  #main .cs-home .cs-editorial-list .cs-publication-no-art .cs-publication-date{grid-column:1/-1}
+  #main .cs-data-dashboard .cs-stat-heading{align-items:start;flex-direction:column;gap:8px}
+  #main .cs-data-dashboard .cs-stat-scope{text-align:left;white-space:normal}
+  #main .cs-home .cs-data-dashboard .cs-headline-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 0}
+  #main .cs-data-dashboard .cs-headline-metrics .cs-metric:nth-child(3){padding-left:0;border-left:0}
+  #main .cs-data-dashboard .cs-stat-panels{grid-template-columns:minmax(0,1fr);gap:20px}
+  #main .cs-data-dashboard .cs-portfolio-metrics .cs-metric>span{font-size:.85rem}
+  #main .cs-data-dashboard .cs-panel-heading{flex-wrap:wrap;gap:0 12px}
+  #main .cs-data-dashboard .cs-panel-heading a{white-space:normal}
+}
+@media(max-width:360px){
+  #main .cs-data-dashboard .cs-portfolio-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #main .cs-data-dashboard .cs-portfolio-metrics .cs-metric:nth-child(n){padding-left:14px;border-left:1px solid #cfd7e5}
+  #main .cs-data-dashboard .cs-portfolio-metrics .cs-metric:nth-child(odd){padding-left:0;border-left:0}
+  #main .cs-data-dashboard .cs-year-label{font-size:.59rem}
+}
+#main .cs-data-dashboard .cs-programme-status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#main .cs-data-dashboard .cs-programme-status>div{display:grid;gap:3px;min-width:0}
+#main .cs-data-dashboard .cs-programme-status strong{font:600 1.4rem/1 var(--font-swiss);color:var(--blue-dark);font-variant-numeric:tabular-nums}
+#main .cs-data-dashboard .cs-programme-status span{font:400 .83rem/1.4 var(--font-swiss);color:#535a69;overflow-wrap:anywhere}
+
+/* Research heritage: original conceptual artwork and an expandable, source-linked timeline. */
+#main .cs-home .cs-research-legacy{position:relative;overflow:hidden;background:#091336;color:#fff;border:0;padding:0}
+#main .cs-home .cs-legacy-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:0;align-items:stretch;max-width:var(--cs-max);padding:0;isolation:isolate}
+#main .cs-home .cs-legacy-copy{min-width:0;position:relative;z-index:1;padding:clamp(30px,5.4vw,78px) clamp(22px,4vw,64px);align-self:center}
+#main .cs-home .cs-legacy-figure{display:flex;align-items:center;gap:clamp(14px,2.15vw,30px);margin:0 0 26px}
+#main .cs-home .cs-legacy-figure>strong{font:500 clamp(4rem,7.8vw,8.25rem)/.86 var(--font-swiss);letter-spacing:-.075em;color:#fff;font-variant-numeric:tabular-nums;flex-shrink:0}
+#main .cs-home .cs-legacy-figure>strong>span{font-weight:400;color:#81b8fc;letter-spacing:-.02em}
+#main .cs-home .cs-legacy-figure>span{font:500 clamp(.86rem,1.2vw,1.08rem)/1.3 var(--font-swiss);color:#dbe9ff;max-width:9.5em;border-left:1px solid #456aa2;padding-left:clamp(11px,1.4vw,20px)}
+#main .cs-home .cs-legacy-copy h2{font:400 clamp(1.75rem,3.45vw,3.4rem)/1.09 var(--discovery-serif)!important;letter-spacing:-.032em!important;color:#fff;margin:0 0 16px;max-width:620px}
+#main .cs-home .cs-legacy-copy p{max-width:555px;font-size:var(--type-body);line-height:1.65;color:#dce7fc;margin:0 0 19px}
+#main .cs-home .cs-legacy-link{display:inline-flex;gap:12px;align-items:center;min-height:44px;font:600 var(--type-control)/1.3 var(--font-swiss);color:#fff;text-underline-offset:6px;text-decoration:underline;text-decoration-color:#6e9cff}
+#main .cs-home .cs-legacy-link:focus-visible{outline:2px solid white;outline-offset:3px}
+#main .cs-home .cs-legacy-art{margin:0;min-width:0;min-height:0;position:relative;overflow:hidden;align-self:stretch;background:#091336}
+#main .cs-home .cs-legacy-art img{display:block;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center;position:absolute;inset:0}
+#main .cs-home .cs-legacy-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#091336 0%,rgba(9,19,54,.38) 13%,transparent 45%);pointer-events:none}
+#main .cs-home .cs-legacy-art figcaption{position:absolute;bottom:14px;right:clamp(14px,2vw,28px);z-index:2;font:400 .72rem/1.3 var(--font-swiss);color:#fff;background:#091336b3;padding:5px 8px}
+#main .cs-home .cs-research-history{background:#f4f7fc;scroll-margin-top:28px}
+#main .cs-home .cs-history-heading{border-bottom:1px solid #b1bdd7;padding-bottom:20px;margin-bottom:28px}
+#main .cs-home .cs-history-heading h2{margin:0 0 8px;line-height:1.15!important;font-family:var(--discovery-serif);letter-spacing:-.025em!important}
+#main .cs-home .cs-history-heading p{margin:0;color:#535a69;font-size:var(--type-body)}
+#main .cs-home .cs-history-timeline{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.3vw,36px);align-items:start}
+#main .cs-home .cs-history-timeline li{position:relative;min-width:0;border-top:2px solid #9bb5e7;padding-top:12px}
+#main .cs-home .cs-history-timeline li::before{content:"";display:block;position:absolute;top:-7px;left:18px;width:12px;height:12px;background:#0b2aa2;border:2px solid #f4f7fc;border-radius:50%;box-shadow:0 0 0 1px #0b2aa2}
+#main .cs-home .cs-history-event{min-width:0;background:#fff;padding:clamp(14px,1.8vw,26px);border:1px solid #d9e2f0;transition:border-color .2s,box-shadow .2s}
+#main .cs-home .cs-history-event[open]{border-color:#244dc1;box-shadow:0 5px 20px #113e9f0d}
+#main .cs-home .cs-history-event summary{cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px 12px;align-items:start;min-height:74px;list-style:none;color:var(--ink)}
+#main .cs-home .cs-history-event summary::-webkit-details-marker{display:none}
+#main .cs-home .cs-history-event time{grid-column:1;font:600 clamp(1.65rem,2.75vw,2.45rem)/1 var(--font-swiss);color:var(--blue-dark);font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+#main .cs-home .cs-history-event-title{grid-column:1;font:400 clamp(1.12rem,1.7vw,1.5rem)/1.25 var(--discovery-serif);overflow-wrap:anywhere}
+#main .cs-home .cs-history-toggle{grid-column:2;grid-row:1/3;color:var(--blue-dark);font:400 1.5rem/1 var(--font-swiss);padding:3px;display:grid;place-items:center;width:30px;height:30px;border:1px solid #c8d8f3;border-radius:50%}
+#main .cs-home .cs-history-toggle::before{content:"+"}
+#main .cs-home .cs-history-event[open] .cs-history-toggle::before{content:"−"}
+#main .cs-home .cs-history-event summary:focus-visible,#main .cs-home .cs-history-detail a:focus-visible{outline:2px solid var(--blue-dark);outline-offset:4px}
+#main .cs-home .cs-history-detail{margin-top:12px;padding-top:11px;border-top:1px solid #dce4f2}
+#main .cs-home .cs-history-detail p{color:#444b5d;font:400 var(--type-body)/1.55 var(--font-swiss);margin:0 0 10px;overflow-wrap:anywhere}
+#main .cs-home .cs-history-detail a{display:inline-block;min-height:44px;color:var(--blue-dark);font:400 var(--type-meta)/1.4 var(--font-swiss);overflow-wrap:anywhere}
+#main .cs-home .cs-history-note{color:#535a69;font:400 .82rem/1.5 var(--font-swiss);margin:24px 0 0;padding-top:13px;border-top:1px solid #d6dfef}
+@media(max-width:900px){#main .cs-home .cs-history-timeline{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 20px}}
+@media(max-width:700px){#main .cs-home .cs-legacy-layout{grid-template-columns:minmax(0,1fr)}#main .cs-home .cs-legacy-copy{padding:32px clamp(20px,5vw,40px) 24px}#main .cs-home .cs-legacy-figure{margin-bottom:20px}#main .cs-home .cs-legacy-art{aspect-ratio:16/9}#main .cs-home .cs-legacy-art::after{background:linear-gradient(180deg,#091336 0%,rgba(9,19,54,.15) 35%,transparent 65%)}#main .cs-home .cs-history-event summary{min-height:54px}}
+@media(max-width:500px){#main .cs-home .cs-history-timeline{grid-template-columns:minmax(0,1fr);gap:22px}}
+@media(prefers-reduced-motion:reduce){#main .cs-home .cs-history-event{transition:none}}

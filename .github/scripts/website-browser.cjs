@@ -385,15 +385,56 @@ async function main() {
               await cta.focus();
               if(!await cta.evaluate(n=>getComputedStyle(n).outlineStyle!=='none' && parseFloat(getComputedStyle(n).outlineWidth)>=2))
                 record(errors,phase,'hero CTA keyboard focus indicator missing');
-              const editorial = await page.evaluate(() => {
+              const editorial = await page.evaluate(async () => {
                 const cards=[...document.querySelectorAll('.cs-publication-grid .cs-publication')];
                 const metrics=[...document.querySelectorAll('.cs-metric-grid .cs-metric')];
-                return {cards:cards.length,metrics:metrics.length,
-                  feature:getComputedStyle(cards[0]).backgroundImage.includes('publication-feature.webp'),
-                  overflow:[...cards,...metrics].some(n=>n.scrollWidth>n.clientWidth+2)};
+                const portfolio=[...document.querySelectorAll('.cs-portfolio-metrics .cs-metric')];
+                const years=[...document.querySelectorAll('.cs-year-bar')];
+                const countryMeters=[...document.querySelectorAll('.cs-country-stat meter')];
+                const fellowStatuses=[...document.querySelectorAll('.cs-fellow-status strong')];
+                const programmeValues=[...document.querySelectorAll('.cs-programme-status strong')];
+                const arts=[...document.querySelectorAll('.cs-publication-art img')];
+                await Promise.all(arts.map(im=>im.decode().catch(()=>null)));
+                const expectedYears=SITE_DATA.publications.reduce((all,p)=>(all[p.year]=(all[p.year]||0)+1,all),{});
+                const totalProfiles=Object.keys(INVESTIGATOR_PROFILES).length;
+                const fellowRecords=SITE_DATA.fellowDirectory.filter(f=>f.approved===true&&f.name&&["AMTRIP","TRMTRIP/TAMTRP"].includes(f.program));
+                const values=metrics.map(n=>Number(n.querySelector('strong').textContent));
+                const programValues=portfolio.map(n=>Number(n.querySelector('strong').textContent));
+                return {cards:cards.length,metrics:metrics.length,portfolio:portfolio.length,
+                  feature:arts.length===2&&arts.every(im=>im.naturalWidth===1000&&im.naturalHeight===563)&&arts[0].getAttribute('src').endsWith('publication-ebv-humoral.webp')&&arts[1].getAttribute('src').endsWith('publication-kshv-reservoirs.webp'),
+                  dates:cards.map(n=>n.querySelector('time')?.getAttribute('datetime')),
+                  totals:JSON.stringify(values)===JSON.stringify([SITE_DATA.publications.length,totalProfiles,fellowRecords.length,SITE_DATA.sites.length]),
+                  capacity:JSON.stringify(programValues)===JSON.stringify([SITE_DATA.programs.length,5,SITE_DATA.pilotProjects.filter(p=>p.approved===true).length,SITE_DATA.labFacilities.length,SITE_DATA.teamGovernance.advisoryBoard.length,SITE_DATA.trainingAreas.length]),
+                  yearMatch:years.every(n=>Number(n.dataset.count)===(expectedYears[n.dataset.year]||0))&&years.reduce((sum,n)=>sum+Number(n.dataset.count),0)===SITE_DATA.publications.length,
+                  peopleMatch:countryMeters.reduce((sum,n)=>sum+Number(n.value),0)===totalProfiles,
+                  fellowsMatch:fellowStatuses.reduce((sum,n)=>sum+Number(n.textContent),0)===fellowRecords.length,
+                  programmeMatch:programmeValues.reduce((sum,n)=>sum+Number(n.textContent),0)===SITE_DATA.publications.length,
+                  overflow:[...cards,...metrics,...portfolio,...document.querySelectorAll('.cs-stat-panel,.cs-year-bars')].some(n=>n.scrollWidth>n.clientWidth+2)};
               });
-              if(editorial.cards!==2 || editorial.metrics!==4 || !editorial.feature || editorial.overflow)
-                record(errors,phase,'homepage editorial publications or metric layout regression');
+              if(editorial.cards!==2 || editorial.metrics!==4 || editorial.portfolio!==6 || !editorial.feature ||
+                  JSON.stringify(editorial.dates)!==JSON.stringify(['2026-11-17','2026-11-16']) ||
+                  !editorial.totals || !editorial.capacity || !editorial.yearMatch || !editorial.peopleMatch || !editorial.fellowsMatch || !editorial.programmeMatch || editorial.overflow)
+                record(errors,phase,'homepage editorial publications or data dashboard regression: '+JSON.stringify(editorial));
+              const heritage = await page.evaluate(async () => {
+                const art=document.querySelector('.cs-legacy-art img');
+                if(art) await art.decode().catch(()=>null);
+                const events=[...document.querySelectorAll('.cs-history-event')];
+                const dates=events.map(e=>Number(e.querySelector('time').dateTime));
+                return {dates,expected:[...SITE_DATA.researchLegacy.milestones].sort((a,b)=>a.year-b.year).map(m=>m.year),
+                  sourced:events.every(e=>e.querySelector('.cs-history-detail a[href^="https://"]')),
+                  art:art?.naturalWidth===1200&&art?.naturalHeight===800,
+                  visible:document.querySelector('.cs-legacy-figure strong')?.textContent==='30+',
+                  anchor:document.querySelector('.cs-legacy-link')?.getAttribute('href')==='#research-history',
+                  overflow:[...document.querySelectorAll('.cs-legacy-figure,.cs-legacy-copy,.cs-history-event')].some(n=>n.scrollWidth>n.clientWidth+2)};
+              });
+              if(JSON.stringify(heritage.dates)!==JSON.stringify(heritage.expected)||!heritage.sourced||!heritage.art||!heritage.visible||!heritage.anchor||heritage.overflow)
+                record(errors,phase,'homepage research history regression: '+JSON.stringify(heritage));
+              const firstMilestone=page.locator('.cs-history-event').first();
+              await firstMilestone.locator('summary').focus();
+              await page.keyboard.press('Enter');
+              if(await firstMilestone.evaluate(e=>e.open)) record(errors,phase,'history milestone does not close by keyboard');
+              await page.keyboard.press('Enter');
+              if(!await firstMilestone.evaluate(e=>e.open)) record(errors,phase,'history milestone does not open by keyboard');
               const themes = await page.evaluate(() => {
                 const groups=[...document.querySelectorAll('.cs-themes .home-theme-domain')];
                 return {groups:groups.length,topics:groups.map(g=>g.querySelectorAll('li').length),

@@ -120,7 +120,7 @@
     }
     const page = copy.pages[pageKey];
     if (page && pageKey !== "home") return `${page.title} | ${copy.siteTitle}`;
-    return copy.siteTitle;
+    return pageKey === "home" && lang === "en" ? `HACRC | ${copy.siteTitle}` : copy.siteTitle;
   }
 
   function renderHeader() {
@@ -345,18 +345,130 @@
     </div>`;
   }
 
+  // Home dashboard: counts are derived from the public, structured site directories.
+  // Do not count overlapping groups as disjoint people or interpret listed records as complete output.
+  function publicationDateParts(pub) {
+    const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const match=(pub.journal||"").match(/\b(\d{4})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?:\s+(\d{1,2}))?\b/i);
+    const year=Number(pub.year)||0;
+    const month=match&&Number(match[1])===year?months.findIndex(m=>m.toLowerCase()===match[2].toLowerCase())+1:0;
+    const day=month&&match[3]&&Number(match[3])>=1&&Number(match[3])<=31?Number(match[3]):0;
+    const iso=[String(year),month?String(month).padStart(2,"0"):"",day?String(day).padStart(2,"0"):""].filter(Boolean).join("-");
+    const localized=month?(lang==="sw"?["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ago","Sep","Okt","Nov","Des"]:months)[month-1].toUpperCase():"";
+    return {year,month,day,iso,display:[day||"",localized].filter(Boolean).join(" "),key:year*10000+month*100+day};
+  }
+
+  function renderHomeEditorialPublication(pub) {
+    const sw=lang==="sw", date=publicationDateParts(pub), url=publicationArticleUrl(pub,publicationIds(pub));
+    const art={
+      "10.1128/jvi.01043-26":{file:"publication-ebv-humoral.webp",alt:sw?"Taswira ya kisanaa ya kingamwili na peptidi za protini":"Conceptual blue glass illustration of antibody recognition of viral peptide motifs"},
+      "10.1093/infdis/jiag560":{file:"publication-kshv-reservoirs.webp",alt:sw?"Taswira ya kisanaa ya DNA ya virusi ndani ya viini vya seli":"Conceptual blue glass illustration of viral DNA concealed within tissue cell nuclei"}
+    }[String(pub.doi||"").trim().toLowerCase()];
+    return `<article class="cs-publication${art?"":" cs-publication-no-art"}">
+      <time class="cs-publication-date" datetime="${esc(date.iso)}">${date.display?`<span>${esc(date.display)}</span>`:""}<span>${esc(date.year)}</span></time>
+      ${art?`<figure class="cs-publication-art"><img width="1000" height="563" src="assets/img/${art.file}" alt="${esc(art.alt)}" loading="lazy" decoding="async"><figcaption>${sw?"Taswira ya kisanaa":"Conceptual illustration"}</figcaption></figure>`:""}
+      <div class="cs-publication-copy" lang="en"><h3>${esc(pub.title)}</h3><p class="cs-journal">${esc(pub.journal)}</p></div>
+      ${url?`<a class="cs-text-link cs-article-link" href="${safeHref(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc((sw?"Soma makala: ":"View article: ")+pub.title)}">${sw?"Soma makala":"View article"} <span aria-hidden="true">↗</span></a>`:''}
+    </article>`;
+  }
+
+  function homeStatistics() {
+    const publications=SITE_DATA.publications;
+    const people=teamDirectory();
+    const fellows=(SITE_DATA.fellowDirectory||[]).filter(f=>f.approved===true&&f.name&&["AMTRIP","TRMTRIP/TAMTRP"].includes(f.program));
+    const knownYears=publications.map(p=>Number(p.year)).filter(y=>Number.isInteger(y)&&y>=1900&&y<=2100);
+    const programmeCounts=[...new Set(publications.map(p=>p.program||"Not specified"))].map(program=>({program,count:publications.filter(p=>(p.program||"Not specified")===program).length})).sort((a,b)=>b.count-a.count||a.program.localeCompare(b.program));
+    const firstYear=knownYears.length?Math.min(...knownYears):0,lastYear=knownYears.length?Math.max(...knownYears):0;
+    const years=firstYear?Array.from({length:lastYear-firstYear+1},(_,i)=>({year:firstYear+i,count:knownYears.filter(y=>y===firstYear+i).length})):[];
+    const countries=SITE_DATA.sites.map(s=>({name:s.country,count:people.filter(p=>p.country===s.country).length}));
+    const unassigned=people.length-countries.reduce((s,c)=>s+c.count,0);
+    const statuses=[{key:"Current fellow",count:fellows.filter(f=>f.status==="Current fellow").length},{key:"Alumni",count:fellows.filter(f=>f.status==="Alumni").length},{key:"Not specified",count:fellows.filter(f=>!["Current fellow","Alumni"].includes(f.status)).length}];
+    return {publications:publications.length,programmeCounts,people:people.length,fellows:fellows.length,partnerCountries:SITE_DATA.sites.length,years,lastYear,latestYearCount:years[years.length-1]?.count||0,unknownYears:publications.length-knownYears.length,countries,unassigned,statuses,
+      platforms:SITE_DATA.programs.length,projectAreas:projectGroups().length,pilots:pilotProjects().filter(p=>p.approved===true).length,
+      facilityGroups:SITE_DATA.labFacilities.length,advisors:SITE_DATA.teamGovernance.advisoryBoard.length,trainingAreas:SITE_DATA.trainingAreas.length};
+  }
+
+  function renderHomeStatistics() {
+    const s=homeStatistics(),sw=lang==="sw",t=(en,swahili)=>sw?swahili:en;
+    const headline=[
+      [s.publications,t("Publication records","Rekodi za machapisho"),"publications.html"],
+      [s.people,t("Researcher & advisor profiles","Wasifu wa watafiti na washauri"),"team.html"],
+      [s.fellows,t("Fellows & alumni listed","Watafiti na wahitimu walioorodheshwa"),"training.html#fellows-directory"],
+      [s.partnerCountries,t("Partner countries","Nchi washirika"),"sites.html"]
+    ];
+    const portfolio=[
+      [s.platforms,t("Research & training programmes","Programu za utafiti na mafunzo"),"programs.html"],
+      [s.projectAreas,t("Structured project areas","Maeneo ya miradi"),"projects.html"],
+      [s.pilots,t("Publicly listed pilot studies","Miradi ya majaribio iliyoorodheshwa"),"projects.html"],
+      [s.facilityGroups,t("Facility & core listings","Maabara na vitengo"),"facilities.html"],
+      [s.advisors,t("Advisory Board members","Wajumbe wa Bodi ya Ushauri"),"team.html"],
+      [s.trainingAreas,t("Listed training areas","Maeneo ya mafunzo yaliyoorodheshwa"),"training.html"]
+    ];
+    const metric=([value,text,href])=>`<a href="${safeHref(href)}" class="cs-metric"><strong>${value}</strong><span>${esc(text)} <span class="cs-stat-arrow" aria-hidden="true">↗</span></span></a>`;
+    // Native meter elements give proportional, bounded bars without inline styles or inaccessible images.
+    // Vertical bars use repeated flex units with the same maximum, so their heights reflect counts exactly.
+    const max=Math.max(1,...s.years.map(y=>y.count));
+    const yearBars=s.years.map(({year,count})=>`<li class="cs-year-bar" data-year="${year}" data-count="${count}"><div class="cs-bar-column" aria-hidden="true">${Array.from({length:max},(_,i)=>`<span class="${i<count?"cs-bar-filled":"cs-bar-empty"}">${i===count-1?`<b>${count}</b>`:""}</span>`).join("")}${count===0?'<b class="cs-zero">0</b>':''}</div><span class="cs-year-label">${year}</span><span class="cs-stat-sr">${count} ${t("publication records","rekodi za machapisho")}</span></li>`).join("");
+    const countries=[...s.countries,...(s.unassigned?[{name:"Other / not specified",count:s.unassigned}]:[])];
+    const countryRows=countries.map(c=>`<li class="cs-country-stat"><div>${s.countries.some(x=>x.name===c.name)?`<a href="${countryHref(c.name)}">${esc(countryName(c.name))}</a>`:`<span>${t("Other / not specified","Nyingine / haijabainishwa")}</span>`}<strong>${c.count}</strong></div><meter min="0" max="${Math.max(s.people,1)}" value="${c.count}" aria-label="${esc(countryName(c.name)+": "+c.count+" / "+s.people)}"></meter></li>`).join("");
+    const statusLabels=[t("Current","Wa sasa"),t("Alumni","Wahitimu"),t("Status unspecified","Hali haijabainishwa")];
+    return `<section class="cs-section cs-metrics cs-data-dashboard" id="consortium-statistics" aria-labelledby="consortium-statistics-title"><div class="cs-wrap">
+      <header class="cs-stat-heading"><div><h2 id="consortium-statistics-title">${t("The consortium in numbers","Muungano kwa takwimu")}</h2><p>${t("Research, collaboration and capacity building","Utafiti, ushirikiano na kujenga uwezo")}</p></div><span class="cs-stat-scope">${t("Public website records","Rekodi za tovuti ya umma")}</span></header>
+      <div class="cs-metric-grid cs-headline-metrics">${headline.map(metric).join("")}</div>
+      <div class="cs-stat-panels">
+        <section class="cs-stat-panel cs-publication-panel" aria-labelledby="cs-year-heading">
+          <div class="cs-panel-heading"><h3 id="cs-year-heading">${t("Scientific output","Machapisho ya kisayansi")}</h3><a class="cs-text-link" href="publications.html">${t("Publications","Machapisho")} <span aria-hidden="true">↗</span></a></div>
+          <p class="cs-panel-subtitle">${t("Publication records by year","Rekodi za machapisho kwa mwaka")}</p>
+          <div class="cs-year-summary"><strong>${s.latestYearCount}</strong><span>${t("records in","rekodi mwaka")} ${s.lastYear||"–"}</span></div>
+          <ol class="cs-year-bars" aria-label="${t("Publication records by year","Rekodi za machapisho kwa mwaka")}">${yearBars}</ol>
+          ${s.unknownYears?`<p class="cs-chart-note">${s.unknownYears} ${t("records without a recorded year","rekodi zisizo na mwaka")}</p>`:""}
+          <div class="cs-fellow-summary cs-programme-summary"><h4>${t("Records by assigned programme","Rekodi kwa programu iliyoainishwa")}</h4><div class="cs-programme-status">${s.programmeCounts.map(z=>`<div><strong>${z.count}</strong><span>${esc(sw&&z.program==="Consortium collaboration"?"Ushirikiano wa muungano":sw&&z.program==="Not specified"?"Haijabainishwa":z.program)}</span></div>`).join("")}</div></div>
+          <p class="cs-chart-note">${t("Counts reflect records listed on the website, not total research output.","Idadi inahusu rekodi za tovuti, si machapisho yote ya utafiti.")}</p>
+        </section>
+        <section class="cs-stat-panel cs-people-panel" aria-labelledby="cs-people-heading">
+          <div class="cs-panel-heading"><h3 id="cs-people-heading">${t("Research network","Mtandao wa utafiti")}</h3><a class="cs-text-link" href="team.html">${t("Team directory","Orodha ya timu")} <span aria-hidden="true">↗</span></a></div>
+          <p class="cs-panel-subtitle">${s.people} ${t("profiles by listed country affiliation","wasifu kwa nchi iliyoainishwa")}</p>
+          <ul class="cs-country-stats">${countryRows}</ul>
+          <div class="cs-fellow-summary"><h4>${t("Fellows & alumni","Watafiti na wahitimu")}</h4><div class="cs-fellow-status">${s.statuses.map((z,i)=>`<div><strong>${z.count}</strong><span>${esc(statusLabels[i])}</span></div>`).join("")}</div></div>
+        </section>
+      </div>
+      <div class="cs-portfolio-heading"><h3>${t("Research & training capacity","Uwezo wa utafiti na mafunzo")}</h3></div>
+      <div class="cs-portfolio-metrics">${portfolio.map(metric).join("")}</div>
+      <p class="cs-stat-footnote">${t("Counts update from the public directories. Categories may overlap; fellow and advisory listings are not added to the research team count. Training status reflects the information recorded in the directory.","Idadi husasishwa kutoka orodha za umma. Makundi yanaweza kuingiliana; watafiti na washauri hawajumlishwi tena na idadi ya timu. Hali ya mafunzo inategemea taarifa za orodha.")}</p>
+    </div></section>`;
+  }
+
+  function renderResearchLegacy() {
+    const sw=lang==="sw", legacy=SITE_DATA.researchLegacy;
+    return `<section class="cs-section cs-research-legacy" aria-labelledby="cs-legacy-title"><div class="cs-wrap cs-legacy-layout">
+      <div class="cs-legacy-copy"><div class="cs-legacy-figure"><strong>30<span>+</span></strong><span>${sw?"Miaka ya ushirikiano wa utafiti":"Years of research collaboration"}</span></div>
+        <h2 id="cs-legacy-title">${sw?"Miongo ya uvumbuzi.<br>Vizazi vya wanasayansi.":"Decades of discovery.<br>Generations of scientists."}</h2><p>${sw?"Ushirikiano wetu una mizizi katika utafiti wa Kaposi sarcoma nchini Zambia tangu ":"From our Kaposi sarcoma research roots in Zambia in "}${legacy.startYear}${sw?", ukiendelea hadi Tanzania na Marekani.":" to a research and training network spanning Zambia, Tanzania and the United States."}</p><a class="cs-legacy-link" href="#research-history">${sw?"Fahamu historia yetu":"Explore our research history"} <span aria-hidden="true">↓</span></a></div>
+      <figure class="cs-legacy-art"><img src="assets/img/research-legacy.webp" width="1200" height="800" alt="" loading="lazy" decoding="async"><figcaption>${sw?"Taswira ya kisanaa":"Conceptual artwork"}</figcaption></figure>
+    </div></section>`;
+  }
+
+  function renderResearchHistory() {
+    const sw=lang==="sw", legacy=SITE_DATA.researchLegacy;
+    const milestones=[...legacy.milestones].sort((a,b)=>a.year-b.year);
+    return `<section id="research-history" class="cs-section cs-research-history" aria-labelledby="cs-history-title"><div class="cs-wrap">
+      <header class="cs-history-heading"><h2 id="cs-history-title">${sw?"Safari yetu ya kisayansi":"Our scientific journey"}</h2><p>${sw?"Chunguza hatua muhimu za mtandao wetu wa utafiti na mafunzo.":"Explore the milestones behind our research and training network."}</p></header>
+      <ol class="cs-history-timeline">${milestones.map((m,i)=>{const copy=m[lang]||m.en,source=m.source||legacy.source;return `<li><details class="cs-history-event"${i===0?" open":""}><summary><time datetime="${m.year}">${m.year}</time><span class="cs-history-event-title">${esc(copy.title)}</span><span class="cs-history-toggle" aria-hidden="true"></span></summary><div class="cs-history-detail"><p>${esc(copy.description)}</p><a href="${safeHref(source.url)}"${source.url.startsWith("https://hacrc.org/")?'':' target="_blank" rel="noopener noreferrer"'}>${sw?"Chanzo":"Source"}: ${esc(source.label)} <span aria-hidden="true">↗</span></a></div></details></li>`;}).join("")}</ol>
+      <p class="cs-history-note">${sw?"Tarehe hizi zinaeleza historia ya ushirikiano wa utafiti, si tarehe ya kuanzishwa rasmi kwa jina HACRC.":"These milestones trace the research collaboration’s history rather than a formal founding date for the HACRC name."}</p>
+    </div></section>`;
+  }
+
   function renderHome() {
     const copy = pageCopy("home"), sw = lang === "sw";
-    const values = [SITE_DATA.sites.length,SITE_DATA.programs.length,SITE_DATA.publications.length,projectGroups().length];
-    const metricLabels = sw ? ["Nchi washirika","Majukwaa ya utafiti na mafunzo","Rekodi za machapisho","Maeneo ya miradi yaliyoainishwa"] : SITE_DATA.homeImpactStats.map(s=>s.label);
     return `<div class="cs-home">
       <section class="cs-hero"><div class="cs-wrap cs-hero-grid">
         <div class="cs-hero-copy"><h1 class="discovery-title">${sw ? "Muungano wa Utafiti wa Saratani Zinazohusiana na VVU" : "HIV-Associated<br>Cancer Research<br><em>Consortium</em>"}</h1><div class="cs-hero-actions"><a class="cs-primary" href="research.html">${sw?"Chunguza utafiti":"Explore research"} <span aria-hidden="true">→</span></a></div></div>
         <figure class="cs-hero-photo"><img width="1672" height="941" fetchpriority="high" src="assets/img/luminous-cell.webp" alt="${sw?"Taswira ya kisanii ya seli yenye mwanga wa buluu":"Artistic illustration of a luminous blue cell"}"></figure>
       </div></section>
       ${renderResearchNetwork()}
-      <section class="cs-section cs-publications"><div class="cs-wrap"><div class="cs-heading"><h2>${esc(copy.publicationsTitle)}</h2><a class="cs-text-link cs-all-publications" href="publications.html">${sw?"Machapisho yote":"View all"} <span aria-hidden="true">↗</span></a></div><div class="cs-publication-grid">${latestPublications(2).map(pub=>{const url=publicationArticleUrl(pub,publicationIds(pub));return `<article class="cs-publication" lang="en"><p class="cs-journal">${esc(pub.journal)}</p><h3>${esc(pub.title)}</h3>${url?`<a class="cs-text-link" href="${safeHref(url)}" target="_blank" rel="noopener noreferrer" lang="${lang}">${sw?"Soma makala":"View article"} <span aria-hidden="true">↗</span></a>`:""}</article>`;}).join("")}</div></div></section>
-      <section class="cs-section cs-metrics"><div class="cs-wrap"><div class="cs-heading"><h2>${esc(copy.impactTitle)}</h2></div><div class="cs-metric-grid">${values.map((value,i)=>`<div class="cs-metric"><strong>${value}</strong><h3>${esc(metricLabels[i])}</h3></div>`).join("")}</div></div></section>
+      ${renderResearchLegacy()}
+      <section class="cs-section cs-publications cs-editorial-list"><div class="cs-wrap"><div class="cs-heading"><h2>${esc(copy.publicationsTitle)}</h2><a class="cs-text-link cs-all-publications" href="publications.html">${sw?"Machapisho yote":"View all"} <span aria-hidden="true">↗</span></a></div><div class="cs-publication-grid">${latestPublications(2).map(renderHomeEditorialPublication).join("")}</div></div></section>
+      ${renderHomeStatistics()}
+      ${renderResearchHistory()}
       <section class="cs-section cs-themes"><div class="cs-wrap"><div class="cs-heading"><h2>${esc(copy.themeTitle)}</h2></div>${renderHomeThemeDomains()}</div></section>
       <section class="cs-section cs-community" aria-label="${sw?"Ushirikiano na maendeleo ya watafiti":"People, training and collaboration"}"><div class="cs-community-ribbon">
         <img class="cs-ribbon-art" src="assets/img/community-ribbon.webp" width="2170" height="725" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -1912,14 +2024,7 @@
   }
 
   function latestPublications(limit) {
-    const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-    const key = pub => {
-      const year = Number(pub.year) || 0;
-      const match = (pub.journal || "").match(/\b\d{4}\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?:\s+(\d{1,2}))?\b/i);
-      const month = match ? months.findIndex(m => m.toLowerCase() === match[1].toLowerCase()) + 1 : 0;
-      return year * 10000 + month * 100 + (match && match[2] ? Number(match[2]) : 0);
-    };
-    return [...SITE_DATA.publications].sort((a,b) => key(b)-key(a)).slice(0,limit);
+    return [...SITE_DATA.publications].sort((a,b)=>publicationDateParts(b).key-publicationDateParts(a).key).slice(0,limit);
   }
 
   function renderHomePublication(pub) {
