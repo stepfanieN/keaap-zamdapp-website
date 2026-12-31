@@ -266,6 +266,20 @@ async function main() {
             }
             if (file === 'profile-for-yue-tso.html' && (await page.locator('main h1').innerText()).trim() !== 'For Yue Tso, PhD')
               record(errors,phase,'Unrelated For Yue Tso profile identity changed');
+            if (file === 'profile-aaron-mujajati.html') {
+              const profile = page.locator('main');
+              if ((await page.locator('body').getAttribute('data-person')) !== 'aaron-mujajati' ||
+                  (await profile.locator('h1').innerText()).trim() !== 'Aaron Mujajati' ||
+                  (await profile.locator('.team-profile-info h3').innerText()).trim() !== 'Aaron Mujajati' ||
+                  (await profile.locator('.team-role').innerText()).trim() !== 'Advisory Board Member')
+                record(errors,phase,'Restored Advisory Board profile identity or role mismatch');
+              const portrait=profile.locator('img[src="assets/img/aaron-mujajati-board.webp"]');
+              if (await portrait.count()!==1 || !(await portrait.evaluate(async img=>{img.loading='eager';try{await img.decode();}catch{}return img.complete&&img.naturalWidth===880&&img.naturalHeight===1100;})))
+                record(errors,phase,'Approved Mujajati portrait missing or incorrect');
+            }
+            if (['team.html','organization.html','country-zambia.html'].includes(file) &&
+                await page.locator('main a[href="profile-aaron-mujajati.html"]').count()===0)
+              record(errors,phase,'Reinstated Advisory Board member missing');
             if (file === 'profile-danielle-shea.html') {
               const profile=page.locator('main');
               const text=await profile.innerText();
