@@ -63,6 +63,8 @@ async function main() {
             if (state.csp || state.form || state.embed) record(errors,phase,'CSP violation or active submission/embed');
             if ((await context.cookies()).length) record(errors,phase,'unexpected site cookie');
             const copy = await page.locator('main').innerText();
+            if(file==='research-disclaimer.html'&&(!copy.includes(lang==='en'?'Conceptual illustrations and artwork':'Taswira na sanaa za kidhana')||!copy.includes(lang==='en'?'Historical milestones':'Hatua muhimu za kihistoria')))
+              record(errors,phase,'artwork disclosure missing from research disclaimer');
             if (/presented here as a public research summary|public project summary|public-facing research activities|muhtasari wa utafiti kwa umma/i.test(copy))
               record(errors,phase,'unnecessary public-summary narrative');
             if (await page.locator('main .project-card > p').count()) record(errors,phase,'repeated project summary on listing card');
@@ -415,6 +417,12 @@ async function main() {
                   JSON.stringify(editorial.dates)!==JSON.stringify(['2026-11-17','2026-11-16']) ||
                   !editorial.totals || !editorial.capacity || !editorial.yearMatch || !editorial.peopleMatch || !editorial.fellowsMatch || !editorial.programmeMatch || editorial.overflow)
                 record(errors,phase,'homepage editorial publications or data dashboard regression: '+JSON.stringify(editorial));
+              const cleanArt = await page.evaluate(() => {
+                const publications=document.querySelector('.cs-editorial-list'),legacy=document.querySelector('.cs-research-legacy');
+                return {labels:document.querySelectorAll('.cs-publication-art figcaption,.cs-legacy-art figcaption,.cs-history-note').length,
+                  ordered:!!(publications?.compareDocumentPosition(legacy)&Node.DOCUMENT_POSITION_FOLLOWING)};
+              });
+              if(cleanArt.labels!==0||!cleanArt.ordered) record(errors,phase,'homepage artwork labels or section order regression: '+JSON.stringify(cleanArt));
               const heritage = await page.evaluate(async () => {
                 const art=document.querySelector('.cs-legacy-art img');
                 if(art) await art.decode().catch(()=>null);

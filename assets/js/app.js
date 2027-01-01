@@ -366,7 +366,7 @@
     }[String(pub.doi||"").trim().toLowerCase()];
     return `<article class="cs-publication${art?"":" cs-publication-no-art"}">
       <time class="cs-publication-date" datetime="${esc(date.iso)}">${date.display?`<span>${esc(date.display)}</span>`:""}<span>${esc(date.year)}</span></time>
-      ${art?`<figure class="cs-publication-art"><img width="1000" height="563" src="assets/img/${art.file}" alt="${esc(art.alt)}" loading="lazy" decoding="async"><figcaption>${sw?"Taswira ya kisanaa":"Conceptual illustration"}</figcaption></figure>`:""}
+      ${art?`<figure class="cs-publication-art"><img width="1000" height="563" src="assets/img/${art.file}" alt="${esc(art.alt)}" loading="lazy" decoding="async"></figure>`:""}
       <div class="cs-publication-copy" lang="en"><h3>${esc(pub.title)}</h3><p class="cs-journal">${esc(pub.journal)}</p></div>
       ${url?`<a class="cs-text-link cs-article-link" href="${safeHref(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc((sw?"Soma makala: ":"View article: ")+pub.title)}">${sw?"Soma makala":"View article"} <span aria-hidden="true">↗</span></a>`:''}
     </article>`;
@@ -443,7 +443,7 @@
     return `<section class="cs-section cs-research-legacy" aria-labelledby="cs-legacy-title"><div class="cs-wrap cs-legacy-layout">
       <div class="cs-legacy-copy"><div class="cs-legacy-figure"><strong>30<span>+</span></strong><span>${sw?"Miaka ya ushirikiano wa utafiti":"Years of research collaboration"}</span></div>
         <h2 id="cs-legacy-title">${sw?"Miongo ya uvumbuzi.<br>Vizazi vya wanasayansi.":"Decades of discovery.<br>Generations of scientists."}</h2><p>${sw?"Ushirikiano wetu una mizizi katika utafiti wa Kaposi sarcoma nchini Zambia tangu ":"From our Kaposi sarcoma research roots in Zambia in "}${legacy.startYear}${sw?", ukiendelea hadi Tanzania na Marekani.":" to a research and training network spanning Zambia, Tanzania and the United States."}</p><a class="cs-legacy-link" href="#research-history">${sw?"Fahamu historia yetu":"Explore our research history"} <span aria-hidden="true">↓</span></a></div>
-      <figure class="cs-legacy-art"><img src="assets/img/research-legacy.webp" width="1200" height="800" alt="" loading="lazy" decoding="async"><figcaption>${sw?"Taswira ya kisanaa":"Conceptual artwork"}</figcaption></figure>
+      <figure class="cs-legacy-art"><img src="assets/img/research-legacy.webp" width="1200" height="800" alt="${sw?"Taswira ya kisanaa ya mti wa kioo cha buluu unaowakilisha ukuaji wa ushirikiano wa utafiti":"Conceptual blue glass tree representing the growth of research collaboration"}" loading="lazy" decoding="async"></figure>
     </div></section>`;
   }
 
@@ -453,7 +453,6 @@
     return `<section id="research-history" class="cs-section cs-research-history" aria-labelledby="cs-history-title"><div class="cs-wrap">
       <header class="cs-history-heading"><h2 id="cs-history-title">${sw?"Safari yetu ya kisayansi":"Our scientific journey"}</h2><p>${sw?"Chunguza hatua muhimu za mtandao wetu wa utafiti na mafunzo.":"Explore the milestones behind our research and training network."}</p></header>
       <ol class="cs-history-timeline">${milestones.map((m,i)=>{const copy=m[lang]||m.en,source=m.source||legacy.source;return `<li><details class="cs-history-event"${i===0?" open":""}><summary><time datetime="${m.year}">${m.year}</time><span class="cs-history-event-title">${esc(copy.title)}</span><span class="cs-history-toggle" aria-hidden="true"></span></summary><div class="cs-history-detail"><p>${esc(copy.description)}</p><a href="${safeHref(source.url)}"${source.url.startsWith("https://hacrc.org/")?'':' target="_blank" rel="noopener noreferrer"'}>${sw?"Chanzo":"Source"}: ${esc(source.label)} <span aria-hidden="true">↗</span></a></div></details></li>`;}).join("")}</ol>
-      <p class="cs-history-note">${sw?"Tarehe hizi zinaeleza historia ya ushirikiano wa utafiti, si tarehe ya kuanzishwa rasmi kwa jina HACRC.":"These milestones trace the research collaboration’s history rather than a formal founding date for the HACRC name."}</p>
     </div></section>`;
   }
 
@@ -465,8 +464,8 @@
         <figure class="cs-hero-photo"><img width="1672" height="941" fetchpriority="high" src="assets/img/luminous-cell.webp" alt="${sw?"Taswira ya kisanii ya seli yenye mwanga wa buluu":"Artistic illustration of a luminous blue cell"}"></figure>
       </div></section>
       ${renderResearchNetwork()}
-      ${renderResearchLegacy()}
       <section class="cs-section cs-publications cs-editorial-list"><div class="cs-wrap"><div class="cs-heading"><h2>${esc(copy.publicationsTitle)}</h2><a class="cs-text-link cs-all-publications" href="publications.html">${sw?"Machapisho yote":"View all"} <span aria-hidden="true">↗</span></a></div><div class="cs-publication-grid">${latestPublications(2).map(renderHomeEditorialPublication).join("")}</div></div></section>
+      ${renderResearchLegacy()}
       ${renderHomeStatistics()}
       ${renderResearchHistory()}
       <section class="cs-section cs-themes"><div class="cs-wrap"><div class="cs-heading"><h2>${esc(copy.themeTitle)}</h2></div>${renderHomeThemeDomains()}</div></section>
