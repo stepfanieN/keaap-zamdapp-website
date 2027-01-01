@@ -2839,6 +2839,14 @@ const SITE_POLICIES = {
           "Information about research projects does not establish eligibility for a study, promise clinical benefit or imply that a treatment is approved or effective. Scientific findings should be interpreted in the context of study design, evidence and limitations."
         ],
         [
+          "Conceptual illustrations and artwork",
+          "The digitally created artwork accompanying our research, publication highlights and historical features, including AI-generated illustrations, is intended for conceptual and editorial purposes. These illustrations are not clinical photographs, microscopy images, experimental results or evidence of scientific findings. For research methods, data and conclusions, refer to the original publications."
+        ],
+        [
+          "Historical milestones",
+          "The historical milestones and years of research collaboration presented on this website trace the documented history of the research partnership. They do not establish a formal founding date for the HACRC name."
+        ],
+        [
           "Data and specimens",
           "Use the appropriate institutional process for any request involving research data, biological samples or participant information. Never send these materials through public website channels."
         ]
@@ -2859,6 +2867,14 @@ const SITE_POLICIES = {
         [
           "Ushiriki wa utafiti na ushahidi",
           "Taarifa kuhusu miradi ya utafiti hazithibitishi ustahiki wa kushiriki, haziahidi manufaa ya kliniki wala kuashiria kuwa matibabu yameidhinishwa au yana ufanisi. Matokeo ya kisayansi yanapaswa kufasiriwa kwa kuzingatia muundo wa utafiti, ushahidi na mapungufu."
+        ],
+        [
+          "Taswira na sanaa za kidhana",
+          "Sanaa iliyoundwa kidijitali inayoambatana na utafiti, machapisho na historia yetu, ikiwemo taswira zinazotengenezwa kwa akili bandia (AI), ina madhumuni ya kidhana na uhariri. Taswira hizi si picha za kliniki, picha za hadubini, matokeo ya majaribio wala ushahidi wa matokeo ya kisayansi. Kwa mbinu za utafiti, data na hitimisho, rejelea machapisho asilia."
+        ],
+        [
+          "Hatua muhimu za kihistoria",
+          "Hatua muhimu za kihistoria na miaka ya ushirikiano wa utafiti iliyoonyeshwa kwenye tovuti hii inaeleza historia iliyothibitishwa ya ushirikiano wa utafiti. Haithibitishi tarehe rasmi ya kuanzishwa kwa jina HACRC."
         ],
         [
           "Data na sampuli",
